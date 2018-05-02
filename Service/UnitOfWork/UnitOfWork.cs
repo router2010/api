@@ -1,0 +1,152 @@
+﻿using CommonTypes.Response;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Verisoft.EntityLibrary;
+using Verisoft.EntityLibrary.Model;
+using Verisoft.Modules.Services.Acquirer.Atom;
+using Verisoft.Modules.Services.BIN_;
+using Verisoft.Modules.Services.BIN_.Atom;
+using Verisoft.Modules.Services.CAPublicKeys;
+using Verisoft.Modules.Services.CAPublicKeys.Atom;
+using Verisoft.Modules.Services.Commission;
+using Verisoft.Modules.Services.Commission.Atom;
+using Verisoft.Modules.Services.Communication;
+using Verisoft.Modules.Services.Communication.Atom;
+using Verisoft.Modules.Services.Constant;
+using Verisoft.Modules.Services.Constant.Atom;
+using Verisoft.Modules.Services.Currency;
+using Verisoft.Modules.Services.Currency.Atom;
+using Verisoft.Modules.Services.EmvProfile;
+using Verisoft.Modules.Services.EmvProfile.Atom;
+using Verisoft.Modules.Services.Issuer;
+using Verisoft.Modules.Services.Issuer.Atom;
+using Verisoft.Modules.Services.Merchant;
+using Verisoft.Modules.Services.Merchant.Atom;
+using Verisoft.Modules.Services.NetworkMessage;
+using Verisoft.Modules.Services.NetworkMessage.Atom;
+using Verisoft.Modules.Services.Permission;
+using Verisoft.Modules.Services.Permission.Atom;
+using Verisoft.Modules.Services.Repository;
+using Verisoft.Modules.Services.Terminal;
+using Verisoft.Modules.Services.Terminal.Atom;
+using Verisoft.Modules.Services.TerminalAcquirer;
+using Verisoft.Modules.Services.TerminalAcquirer.Atom;
+using Verisoft.Modules.Services.User;
+using Verisoft.Modules.Services.User.Atom;
+
+namespace Verisoft.Modules.Services.UnitOfWork
+{
+    public class UnitOfWork : IUnitOfWork
+    {
+        private readonly StockTrackingEntities context;
+
+        private readonly Dictionary<Type, object> repositories = new Dictionary<Type, object>();
+
+        private IUserRepository _userRepository;
+        private IMerchantRepository _merchantRepository;
+        private ICommissionRepository _commissionRepository;
+        private ITerminalRepository _terminalRepository;
+        private ITerminalAcquirerRepository _terminalAcquirerRepository;
+        private IAcquirerRepository _acquirerRepository;
+        private IPermissionRepository _permissionRepository;
+        private IPermissionDataRepository _permissionDataRepository;
+        private IBinRepository _binRepository;
+        private IConstantRepository _constantRepository;
+        private IIssuerRepository _issuerRepository;
+        private ICommunicationRepository _communicationRepository;
+        private IEmvProfileRepository _emvProfileRepository;
+        private IMerchantCategoryCodeRepository _merchantCategoryCodeRepository;
+        private INetworkMessageRespository _networkMessageRespository;
+        private ICAPublicKeyRepository _caPublicKeyRepository;
+        private ICurrencyRepository _currencyRepository;
+
+        //private IPermissionPropertyRepository _permissionPropertyRepository;
+        //private IResponseDataRepository _responseDataRepository;
+        //private IContactInfoRepository _contactInfoRepository;
+
+        public IUserRepository UserRepository { get { return _userRepository ?? (_userRepository = new UserService(context)); } }
+        public IMerchantRepository MerchantRepository { get { return _merchantRepository ?? (_merchantRepository = new MerchantService(context)); } }
+        public ICommissionRepository CommissionRepository { get { return _commissionRepository ?? (_commissionRepository = new CommissionService(context)); } }
+        public ITerminalRepository TerminalRepository { get { return _terminalRepository ?? (_terminalRepository = new TerminalService(context)); } }
+        public ITerminalAcquirerRepository TerminalAcquirerRepository { get { return _terminalAcquirerRepository ?? (_terminalAcquirerRepository = new TerminalAcquirerService(context)); } }
+        public IAcquirerRepository AcquirerRepository { get { return _acquirerRepository ?? (_acquirerRepository = new AcquirerService(context)); } }
+        public IPermissionRepository PermissionRepository { get { return _permissionRepository ?? (_permissionRepository = new PermissionService(context)); } }
+        public IPermissionDataRepository PermissionDataRepository { get { return _permissionDataRepository ?? (_permissionDataRepository = new PermissionDataService(context)); } }
+        public IBinRepository BinRepository { get { return _binRepository ?? (_binRepository = new BinService(context)); } }
+        public IConstantRepository ConstantRepository { get { return _constantRepository ?? (_constantRepository = new ConstantService(context)); } }
+        public IIssuerRepository IssuerRepository { get { return _issuerRepository ?? (_issuerRepository = new IssuerService(context)); } }
+        public ICommunicationRepository CommunicationRepository { get { return _communicationRepository ?? (_communicationRepository = new CommunicationService(context)); } }
+        public IEmvProfileRepository EmvProfileRepository { get { return _emvProfileRepository ?? (_emvProfileRepository = new EmvProfileService(context)); } }
+        public IMerchantCategoryCodeRepository MerchantCategoryCodeRepository { get { return _merchantCategoryCodeRepository ?? (_merchantCategoryCodeRepository = new MerchantCategoryCodeService(context)); } }
+        public INetworkMessageRespository NetworkMessageRespository { get { return _networkMessageRespository ?? (_networkMessageRespository = new NetworkMessageService(context)); } }
+        public ICAPublicKeyRepository CaPublicKeyRepository { get { return _caPublicKeyRepository ?? (_caPublicKeyRepository = new CAPublicKeyService(context)); } }
+        public ICurrencyRepository CurrencyRepository { get { return _currencyRepository ?? (_currencyRepository = new CurrencyService(context)); } }
+
+        //public IPermissionPropertyRepository PermissionPropertyRepository { get { return _permissionPropertyRepository ?? (_permissionPropertyRepository = new PermissionPropertyService(context)); } }
+        //public IResponseDataRepository ResponseDataRepository { get { return _responseDataRepository ?? (_responseDataRepository = new ResponseDataService(context)); } }
+        //public IContactInfoRepository ContactInfoRepository { get { return _contactInfoRepository ?? (_contactInfoRepository = new ContactInfoService(context)); } }
+
+        public UnitOfWork()
+        {
+            context = new StockTrackingEntities();
+        }
+
+        public IGenericRepository<T> Repository<T>() where T : class
+        {
+            // It doesn't work if repositories is not static object...
+            if (repositories.Keys.Contains(typeof(T)))
+            {
+                return repositories[typeof(T)] as IGenericRepository<T>;
+            }
+            GenericRepository<T> repo = new GenericRepository<T>(context);
+            repositories.Add(typeof(T), repo);
+            return repo;
+        }
+
+        public ServicePrimitiveResponse Commit(int userId)
+        {
+            ServicePrimitiveResponse primitiveResponse = new ServicePrimitiveResponse();
+            try
+            {
+                primitiveResponse.EntityPrimaryKey = context.SaveChanges().ToString();
+                primitiveResponse.ResponseCode = CommonModules.CommonTypes.ResponseCode.SUCCESSFUL;
+            }
+            //catch (DbEntityValidationException dbEx)
+            //{
+            //    primitiveResponse.ResponseCode = ResponseCodes.DB_VALIDATION_ERROR;
+            //    //while (dbEx.InnerException != null)
+            //    primitiveResponse.InnerException = dbEx.InnerException;
+            //    throw new Exception(dbEx.DbEntityValidationExceptionToString(), dbEx);
+            //}
+            catch (Exception ex)
+            {
+                primitiveResponse.ResponseCode = CommonModules.CommonTypes.ResponseCode.DB_VALIDATION_ERROR;
+                //while (ex.InnerException != null)
+                primitiveResponse.InnerException = ex.InnerException;
+
+                throw new Exception("UnitOfWork Commit Method", ex);
+            }
+            return primitiveResponse;
+        }
+
+        private bool disposed;
+        protected virtual void Dispose(bool disposing)
+        {
+            if (!this.disposed)
+            {
+                if (disposing)
+                {
+                    context.Dispose();
+                }
+            }
+            this.disposed = true;
+        }
+
+        public void Dispose()
+        {
+            Dispose(true);
+            GC.SuppressFinalize(this);
+        }
+    }
+}

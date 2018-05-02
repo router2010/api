@@ -1,0 +1,73 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace CommonTypes
+{
+    public static class Enums
+    {
+        public enum Flag
+        {
+            ACTIVE = 1,
+            PASSIVE = 2,
+            INACTIVE = 1035
+        }
+
+        public enum PaymentDelayType
+        {
+            NextDay = 6,
+            NDaysLater = 7,
+            Weekly = 8
+        }
+
+        public enum UserType
+        {
+            Administrator = 19,
+            Normal = 20
+        }
+
+        public enum ObjectType
+        {
+            Merchant = 3,
+            Terminal = 4,
+            BIN = 1033,
+            TerminalAcquirer = 2040
+        }
+
+        public enum TableType
+        {
+            VTERM = 2045,
+            VEOD = 2055,
+            VCOM = 2056,
+            VBIN = 2057,
+            VEMVCON = 2058,
+            VEMVCAK = 3066
+        }
+
+        public enum ContactInfoType
+        {
+            General = 5
+        }
+
+        public enum PermissionType
+        {
+            Permission = 2050,
+            Option = 2051
+        }
+
+        public enum TerminalAcquirerStatus
+        {
+            Active = 2041,
+            Passive = 2043
+        }
+    }
+
+    public enum NotifyType
+    {
+        Success,
+        Error,
+        Warning
+    }
+}
