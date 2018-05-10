@@ -1,4 +1,3 @@
-C:\Users\emineelif.cinar\Desktop\Elif\CardIxTmsWebAPI\CommonType\obj\Debug\netcoreapp2.0\CommonType.csprojResolveAssemblyReference.cache
 C:\Users\emineelif.cinar\Desktop\Elif\CardIxTmsWebAPI\CommonType\obj\Debug\netcoreapp2.0\CommonType.csproj.CoreCompileInputs.cache
 C:\Users\emineelif.cinar\Desktop\Elif\CardIxTmsWebAPI\CommonType\obj\Debug\netcoreapp2.0\CommonType.AssemblyInfoInputs.cache
 C:\Users\emineelif.cinar\Desktop\Elif\CardIxTmsWebAPI\CommonType\obj\Debug\netcoreapp2.0\CommonType.AssemblyInfo.cs
@@ -10,3 +9,4 @@ C:\Users\emineelif.cinar\Desktop\Elif\CardIxTmsWebAPI\CommonType\bin\Debug\netco
 C:\Users\emineelif.cinar\Desktop\Elif\CardIxTmsWebAPI\CommonType\obj\Debug\netcoreapp2.0\CommonType.csproj.CopyComplete
 C:\Users\emineelif.cinar\Desktop\Elif\CardIxTmsWebAPI\CommonType\obj\Debug\netcoreapp2.0\CommonType.dll
 C:\Users\emineelif.cinar\Desktop\Elif\CardIxTmsWebAPI\CommonType\obj\Debug\netcoreapp2.0\CommonType.pdb
+C:\Users\emineelif.cinar\Desktop\Elif\CardIxTmsWebAPI\CommonType\obj\Debug\netcoreapp2.0\CommonType.csprojAssemblyReference.cache

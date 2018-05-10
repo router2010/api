@@ -10,9 +10,9 @@ C:\Users\emineelif.cinar\source\repos\CardIxTmsWebAPI\EntityLibrary\obj\Debug\ne
 C:\Users\emineelif.cinar\Desktop\Elif\CardIxTmsWebAPI\EntityLibrary\bin\Debug\netcoreapp2.0\Verisoft.EntityLibrary.deps.json
 C:\Users\emineelif.cinar\Desktop\Elif\CardIxTmsWebAPI\EntityLibrary\bin\Debug\netcoreapp2.0\Verisoft.EntityLibrary.dll
 C:\Users\emineelif.cinar\Desktop\Elif\CardIxTmsWebAPI\EntityLibrary\bin\Debug\netcoreapp2.0\Verisoft.EntityLibrary.pdb
-C:\Users\emineelif.cinar\Desktop\Elif\CardIxTmsWebAPI\EntityLibrary\obj\Debug\netcoreapp2.0\EntityLibrary.csprojResolveAssemblyReference.cache
 C:\Users\emineelif.cinar\Desktop\Elif\CardIxTmsWebAPI\EntityLibrary\obj\Debug\netcoreapp2.0\EntityLibrary.csproj.CoreCompileInputs.cache
 C:\Users\emineelif.cinar\Desktop\Elif\CardIxTmsWebAPI\EntityLibrary\obj\Debug\netcoreapp2.0\EntityLibrary.AssemblyInfoInputs.cache
 C:\Users\emineelif.cinar\Desktop\Elif\CardIxTmsWebAPI\EntityLibrary\obj\Debug\netcoreapp2.0\EntityLibrary.AssemblyInfo.cs
 C:\Users\emineelif.cinar\Desktop\Elif\CardIxTmsWebAPI\EntityLibrary\obj\Debug\netcoreapp2.0\Verisoft.EntityLibrary.dll
 C:\Users\emineelif.cinar\Desktop\Elif\CardIxTmsWebAPI\EntityLibrary\obj\Debug\netcoreapp2.0\Verisoft.EntityLibrary.pdb
+C:\Users\emineelif.cinar\Desktop\Elif\CardIxTmsWebAPI\EntityLibrary\obj\Debug\netcoreapp2.0\EntityLibrary.csprojAssemblyReference.cache

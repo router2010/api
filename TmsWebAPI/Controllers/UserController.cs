@@ -38,6 +38,8 @@ namespace TmsWebAPI.Controllers
 
 
         [HttpGet("{id:int}")]
+        [ProducesResponseType(200, Type = typeof(Acquirer))]
+        [ProducesResponseType(404)]
         public IActionResult Users(int id)
         {
             var user = _unitOfWork.UserRepository.FindFirstBy(r => r.UserId == id);
@@ -48,6 +50,8 @@ namespace TmsWebAPI.Controllers
         }
 
         [HttpPost]
+        [ProducesResponseType(201, Type = typeof(Acquirer))]
+        [ProducesResponseType(400)]
         public IActionResult Create([FromBody] UserEditModel model)
         {
             if (ModelState.IsValid)

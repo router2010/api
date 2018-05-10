@@ -5,11 +5,12 @@ using Verisoft.Modules.Services.UnitOfWork;
 using Verisoft.CommonModules.CommonTypes;
 using Verisoft.EntityLibrary.Model;
 using TmsWebAPI.Extensions.Acquirer;
-using System.Linq;
 using Microsoft.AspNetCore.Authorization;
+using System.Linq;
 
 namespace TmsWebAPI.Controllers
 {
+    [Authorize(Policy = "Member")]
     [Route("api/[controller]")]
     //[Authorize]
     public class AcquirerController : BaseController
@@ -42,6 +43,8 @@ namespace TmsWebAPI.Controllers
 
 
         [HttpGet("{id:int}")]
+        [ProducesResponseType(200, Type = typeof(Acquirer))]
+        [ProducesResponseType(404)]
         public IActionResult Acquirer(int id)
         {
             var acquirer = _unitOfWork.AcquirerRepository.FindFirstBy(r => r.AcquirerId == id);
@@ -52,6 +55,8 @@ namespace TmsWebAPI.Controllers
         }
 
         [HttpPost]
+        [ProducesResponseType(201, Type = typeof(Acquirer))]
+        [ProducesResponseType(400)]
         public IActionResult Create([FromBody] AcquirerEditModel model)
         {
             if (ModelState.IsValid)

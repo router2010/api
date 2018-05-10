@@ -16,7 +16,6 @@ C:\Users\emineelif.cinar\source\repos\CardIxTmsWebAPI\TmsWebAPI\bin\Debug\netcor
 C:\Users\emineelif.cinar\source\repos\CardIxTmsWebAPI\TmsWebAPI\bin\Debug\netcoreapp2.0\EntityLibrary.pdb
 C:\Users\emineelif.cinar\source\repos\CardIxTmsWebAPI\TmsWebAPI\bin\Debug\netcoreapp2.0\Service.pdb
 C:\Users\emineelif.cinar\source\repos\CardIxTmsWebAPI\TmsWebAPI\obj\Debug\netcoreapp2.0\TmsWebAPI.csproj.CopyComplete
-C:\Users\emineelif.cinar\Desktop\Elif\CardIxTmsWebAPI\TmsWebAPI\obj\Debug\netcoreapp2.0\TmsWebAPI.csprojResolveAssemblyReference.cache
 C:\Users\emineelif.cinar\Desktop\Elif\CardIxTmsWebAPI\TmsWebAPI\obj\Debug\netcoreapp2.0\TmsWebAPI.csproj.CoreCompileInputs.cache
 C:\Users\emineelif.cinar\Desktop\Elif\CardIxTmsWebAPI\TmsWebAPI\obj\Debug\netcoreapp2.0\TmsWebAPI.AssemblyInfoInputs.cache
 C:\Users\emineelif.cinar\Desktop\Elif\CardIxTmsWebAPI\TmsWebAPI\obj\Debug\netcoreapp2.0\TmsWebAPI.AssemblyInfo.cs
@@ -36,3 +35,4 @@ C:\Users\emineelif.cinar\Desktop\Elif\CardIxTmsWebAPI\TmsWebAPI\bin\Debug\netcor
 C:\Users\emineelif.cinar\Desktop\Elif\CardIxTmsWebAPI\TmsWebAPI\obj\Debug\netcoreapp2.0\TmsWebAPI.csproj.CopyComplete
 C:\Users\emineelif.cinar\Desktop\Elif\CardIxTmsWebAPI\TmsWebAPI\obj\Debug\netcoreapp2.0\TmsWebAPI.dll
 C:\Users\emineelif.cinar\Desktop\Elif\CardIxTmsWebAPI\TmsWebAPI\obj\Debug\netcoreapp2.0\TmsWebAPI.pdb
+C:\Users\emineelif.cinar\Desktop\Elif\CardIxTmsWebAPI\TmsWebAPI\obj\Debug\netcoreapp2.0\TmsWebAPI.csprojAssemblyReference.cache

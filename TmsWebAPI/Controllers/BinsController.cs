@@ -14,17 +14,17 @@ using Verisoft.Modules.Services.UnitOfWork;
 namespace TmsWebAPI.Controllers
 {
     [Route("api/[controller]")]
-    [Authorize]
-    public class BinController : BaseController
+   [Authorize]
+    public class BinsController : BaseController
     {
         private readonly IUnitOfWork _unitOfWork;
-        public BinController(IUnitOfWork unitOfWork)
+        public BinsController(IUnitOfWork unitOfWork)
         {
             _unitOfWork = unitOfWork;
         }
 
         [HttpGet]
-        public IActionResult Bin(DataSourceRequest command, BinSearchModel model)
+        public IActionResult Bins(DataSourceRequest command, BinSearchModel model)
         {
             var bins = _unitOfWork.BinRepository.GetAllBin(
                 pageIndex: command.Page - 1,

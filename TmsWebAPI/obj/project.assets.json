@@ -13313,6 +13313,7 @@
       "FluentValidation >= 7.5.2",
       "FluentValidation.AspNetCore >= 7.4.0",
       "Microsoft.AspNetCore.All >= 2.0.7",
+      "Microsoft.AspNetCore.Authentication.JwtBearer >= 2.0.3",
       "Microsoft.EntityFrameworkCore >= 2.0.2",
       "Microsoft.NETCore.App >= 2.0.0",
       "Microsoft.VisualStudio.Web.CodeGeneration.Design >= 2.0.3",
@@ -13323,7 +13324,6 @@
   },
   "packageFolders": {
     "C:\\Users\\emineelif.cinar\\.nuget\\packages\\": {},
-    "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackagesFallback\\": {},
     "C:\\Program Files\\dotnet\\sdk\\NuGetFallbackFolder": {}
   },
   "project": {
@@ -13336,13 +13336,11 @@
       "outputPath": "C:\\Users\\emineelif.cinar\\Desktop\\Elif\\CardIxTmsWebAPI\\TmsWebAPI\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
-        "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackagesFallback\\",
         "C:\\Program Files\\dotnet\\sdk\\NuGetFallbackFolder"
       ],
       "configFilePaths": [
         "C:\\Users\\emineelif.cinar\\AppData\\Roaming\\NuGet\\NuGet.Config",
-        "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config",
-        "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.Fallback.config"
+        "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
       ],
       "originalTargetFrameworks": [
         "netcoreapp2.0"
@@ -13397,6 +13395,10 @@
           "Microsoft.AspNetCore.All": {
             "target": "Package",
             "version": "[2.0.7, )"
+          },
+          "Microsoft.AspNetCore.Authentication.JwtBearer": {
+            "target": "Package",
+            "version": "[2.0.3, )"
           },
           "Microsoft.EntityFrameworkCore": {
             "target": "Package",

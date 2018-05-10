@@ -66,6 +66,7 @@ namespace TmsWebAPI
                            ValidateLifetime = true,
                            ValidateIssuerSigningKey = true,
 
+                           //ValidIssuer= jwtAppSettingOptions[nameof(JwtIssuerOptions.Issuer)]
                            ValidIssuer = "TmsWebAPI",
                            ValidAudience = "TmsWebAPI",
                            IssuerSigningKey = JwtSecurityKey.Create("wdcpr5Ff5YahZdc4gfubb7pDasU9yb78")
@@ -125,13 +126,7 @@ namespace TmsWebAPI
             {
                 app.UseDeveloperExceptionPage();
             }
-            //using (var serviceScope = app.ApplicationServices.GetService<IServiceScopeFactory>().CreateScope())
-            //{
-            //    var context = serviceScope.ServiceProvider.GetRequiredService<StockTrackingEntities>();
-            //    context.Database.EnsureCreated();
-            //}
-
-
+          
             app.UseStaticFiles();
             app.UseAuthentication();
 

@@ -12,7 +12,6 @@ C:\Users\emineelif.cinar\source\repos\CardIxTmsWebAPI\Service\obj\Debug\netcorea
 C:\Users\emineelif.cinar\source\repos\CardIxTmsWebAPI\Service\obj\Debug\netcoreapp2.0\Service.pdb
 C:\Users\emineelif.cinar\source\repos\CardIxTmsWebAPI\Service\bin\Debug\netcoreapp2.0\CommonType.dll
 C:\Users\emineelif.cinar\source\repos\CardIxTmsWebAPI\Service\bin\Debug\netcoreapp2.0\CommonType.pdb
-C:\Users\emineelif.cinar\Desktop\Elif\CardIxTmsWebAPI\Service\obj\Debug\netcoreapp2.0\Service.csprojResolveAssemblyReference.cache
 C:\Users\emineelif.cinar\Desktop\Elif\CardIxTmsWebAPI\Service\obj\Debug\netcoreapp2.0\Service.csproj.CoreCompileInputs.cache
 C:\Users\emineelif.cinar\Desktop\Elif\CardIxTmsWebAPI\Service\obj\Debug\netcoreapp2.0\Service.AssemblyInfoInputs.cache
 C:\Users\emineelif.cinar\Desktop\Elif\CardIxTmsWebAPI\Service\obj\Debug\netcoreapp2.0\Service.AssemblyInfo.cs
@@ -26,3 +25,4 @@ C:\Users\emineelif.cinar\Desktop\Elif\CardIxTmsWebAPI\Service\bin\Debug\netcorea
 C:\Users\emineelif.cinar\Desktop\Elif\CardIxTmsWebAPI\Service\obj\Debug\netcoreapp2.0\Service.csproj.CopyComplete
 C:\Users\emineelif.cinar\Desktop\Elif\CardIxTmsWebAPI\Service\obj\Debug\netcoreapp2.0\Verisoft.Modules.Services.dll
 C:\Users\emineelif.cinar\Desktop\Elif\CardIxTmsWebAPI\Service\obj\Debug\netcoreapp2.0\Verisoft.Modules.Services.pdb
+C:\Users\emineelif.cinar\Desktop\Elif\CardIxTmsWebAPI\Service\obj\Debug\netcoreapp2.0\Service.csprojAssemblyReference.cache

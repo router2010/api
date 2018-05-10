@@ -16,7 +16,7 @@ using Verisoft.Modules.Services.UnitOfWork;
 
 namespace TmsWebAPI.Controllers
 {
-    [Route("api/[controller]")]
+    [Route("api/[controller]/")]
     [Authorize]
     public class TerminalController : BaseController
     {
@@ -42,8 +42,8 @@ namespace TmsWebAPI.Controllers
             return Ok(terminals);
         }
 
-        [HttpGet]
-        public IActionResult Terminal(int id)
+        [HttpGet("{id:int}")]
+        public IActionResult Terminal( int id)
         {
             var terminal = _unitOfWork.TerminalRepository.FindFirstBy(r => r.TerminalId == id);
             if (terminal == null)

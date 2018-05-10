@@ -94,6 +94,6 @@ namespace TmsWebAPI.Controllers
             }
             return BadRequest(model);
         }
-        //TODO: GetConstantDetailForObject Metodu?
+       
     }
 }
