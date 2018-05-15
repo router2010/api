@@ -9,7 +9,7 @@ namespace Verisoft.Modules.Services.Currency.Atom
 {
     public class CurrencyService : GenericRepository<Verisoft.EntityLibrary.Model.Currency>, ICurrencyRepository
     {
-        public CurrencyService(StockTrackingEntities stockTrackingEntities) : base(stockTrackingEntities)
+        public CurrencyService(TmsContext stockTrackingEntities) : base(stockTrackingEntities)
         {
 
         }

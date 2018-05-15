@@ -1,5 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 
 namespace Verisoft.EntityLibrary.Model
 {
@@ -13,8 +13,14 @@ namespace Verisoft.EntityLibrary.Model
             TerminalAcquirerMap = new HashSet<TerminalAcquirerMap>();
         }
 
+        [Key]
         public int MccGroupId { get; set; }
+
+        [Required]
+        [StringLength(50)]
         public string Name { get; set; }
+
+        [StringLength(10)]
         public string ShortName { get; set; }
         public int Status { get; set; }
 

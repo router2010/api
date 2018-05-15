@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 
 namespace Verisoft.EntityLibrary.Model
 {
@@ -11,9 +12,13 @@ namespace Verisoft.EntityLibrary.Model
             PermissionProperty = new HashSet<PermissionProperty>();
         }
 
+        [Key]
         public int PermissionId { get; set; }
         public int PermissionTypeId { get; set; }
         public int ObjecttypeId { get; set; }
+
+        [Required]
+        [StringLength(100)]
         public string Name { get; set; }
         public int Displayorder { get; set; }
         public DateTime Insertdate { get; set; }

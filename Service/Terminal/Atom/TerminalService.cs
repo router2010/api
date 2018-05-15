@@ -10,7 +10,7 @@ namespace Verisoft.Modules.Services.Terminal.Atom
 {
     public class TerminalService : GenericRepository<Verisoft.EntityLibrary.Model.Terminal>, ITerminalRepository
     {
-        public TerminalService(StockTrackingEntities stockTrackingEntities) : base(stockTrackingEntities)
+        public TerminalService(TmsContext stockTrackingEntities) : base(stockTrackingEntities)
         {
 
         }

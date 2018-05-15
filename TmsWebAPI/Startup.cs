@@ -66,7 +66,6 @@ namespace TmsWebAPI
                            ValidateLifetime = true,
                            ValidateIssuerSigningKey = true,
 
-                           //ValidIssuer= jwtAppSettingOptions[nameof(JwtIssuerOptions.Issuer)]
                            ValidIssuer = "TmsWebAPI",
                            ValidAudience = "TmsWebAPI",
                            IssuerSigningKey = JwtSecurityKey.Create("wdcpr5Ff5YahZdc4gfubb7pDasU9yb78")
@@ -94,9 +93,8 @@ namespace TmsWebAPI
             });
 
             services.AddMvc();
-
-
             services.AddAutoMapper();
+
             AutoMapperConfiguration.Init();
 
             services.AddScoped<IUnitOfWork, UnitOfWork>();
@@ -111,7 +109,7 @@ namespace TmsWebAPI
             services.AddScoped<IEmvProfileRepository, EmvProfileService>();
             services.AddScoped<IIssuerRepository, IssuerService>();
             services.AddScoped<IMerchantRepository, MerchantService>();
-            services.AddScoped<INetworkMessageRespository, NetworkMessageService>();  //TODO:isim düzeltme yapılacak.
+            services.AddScoped<INetworkMessageRepository, NetworkMessageService>(); 
             services.AddScoped<IPermissionRepository, PermissionService>();
             services.AddScoped<IResponseCodeRepository, ResponseCodeService>();
             services.AddScoped<IResponseDataRepository, ResponseDataService>();

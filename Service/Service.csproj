@@ -8,7 +8,6 @@
 
   <ItemGroup>
     <Compile Remove="Repository\DbContextFactory.cs" />
-    <Compile Remove="Repository\EntityValidationLog.cs" />
   </ItemGroup>
 
   <ItemGroup>
@@ -46,6 +45,10 @@
       <AutoGen>True</AutoGen>
       <DependentUpon>SampleModelGeneratorConfig.tt</DependentUpon>
     </Compile>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Log\Model\" />
   </ItemGroup>
 
 </Project>

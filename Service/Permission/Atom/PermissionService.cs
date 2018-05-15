@@ -8,7 +8,7 @@ namespace Verisoft.Modules.Services.Permission.Atom
 {
     public class PermissionService : GenericRepository<Verisoft.EntityLibrary.Model.Permission>, IPermissionRepository
     {
-        public PermissionService(StockTrackingEntities stockTrackingEntities) : base(stockTrackingEntities)
+        public PermissionService(TmsContext stockTrackingEntities) : base(stockTrackingEntities)
         {
 
         }

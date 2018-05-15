@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 
 namespace Verisoft.EntityLibrary.Model
 {
@@ -42,11 +43,22 @@ namespace Verisoft.EntityLibrary.Model
             UserUsertype = new HashSet<User>();
         }
 
+        [Key]
         public int ConstantId { get; set; }
+
+        [Required]
+        [StringLength(32)]
         public string ConstantName { get; set; }
+
+        [StringLength(100)]
         public string ConstantValue { get; set; }
+
+        [Required]
+        [StringLength(100)]
         public string ConstantDisplay { get; set; }
         public short? Displayorder { get; set; }
+
+        [StringLength(100)]
         public string PageTitle { get; set; }
         public DateTime Insertdate { get; set; }
         public int InsertuserId { get; set; }

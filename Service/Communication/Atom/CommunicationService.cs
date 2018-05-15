@@ -8,7 +8,7 @@ namespace Verisoft.Modules.Services.Communication.Atom
 {
     public class CommunicationService : GenericRepository<Verisoft.EntityLibrary.Model.Communication>, ICommunicationRepository
     {
-        public CommunicationService(StockTrackingEntities stockTrackingEntities) : base(stockTrackingEntities)
+        public CommunicationService(TmsContext stockTrackingEntities) : base(stockTrackingEntities)
         {
         }
 

@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 
 namespace Verisoft.EntityLibrary.Model
 {
@@ -11,10 +12,21 @@ namespace Verisoft.EntityLibrary.Model
             TerminalAcquirerMap = new HashSet<TerminalAcquirerMap>();
         }
 
+        [Key]
         public int AcquirerId { get; set; }
+
+        [Required]
+        [StringLength(50)]
         public string Name { get; set; }
+
+        [StringLength(16)]
         public string DisplayName { get; set; }
+
+        [StringLength(16)]
         public string ShortName { get; set; }
+
+        [Required]
+        [StringLength(4)]
         public string AcquirerCode { get; set; }
         public DateTime Insertdate { get; set; }
         public int InsertuserId { get; set; }

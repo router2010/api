@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 
 namespace Verisoft.EntityLibrary.Model
 {
@@ -43,13 +44,32 @@ namespace Verisoft.EntityLibrary.Model
             TerminalLastupdateuser = new HashSet<Terminal>();
         }
 
+        [Key]
         public int UserId { get; set; }
         public int UsertypeId { get; set; }
+
+        [Required]
+        [StringLength(25)]
         public string Name { get; set; }
+
+        [Required]
+        [StringLength(25)]
         public string Surname { get; set; }
+
+        [Required]
+        [StringLength(25)]
         public string Suffix { get; set; }
+
+        [Required]
+        [StringLength(20)]
         public string Username { get; set; }
+
+        [Required]
+        [StringLength(255)]
         public string Password { get; set; }
+
+        [Required]
+        [StringLength(100)]
         public string Email { get; set; }
         public DateTime? Changepassworddate { get; set; }
         public DateTime Insertdate { get; set; }

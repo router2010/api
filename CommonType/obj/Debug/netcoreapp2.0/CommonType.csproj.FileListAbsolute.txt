@@ -4,9 +4,6 @@ C:\Users\emineelif.cinar\Desktop\Elif\CardIxTmsWebAPI\CommonType\obj\Debug\netco
 C:\Users\emineelif.cinar\Desktop\Elif\CardIxTmsWebAPI\CommonType\bin\Debug\netcoreapp2.0\CommonType.deps.json
 C:\Users\emineelif.cinar\Desktop\Elif\CardIxTmsWebAPI\CommonType\bin\Debug\netcoreapp2.0\CommonType.dll
 C:\Users\emineelif.cinar\Desktop\Elif\CardIxTmsWebAPI\CommonType\bin\Debug\netcoreapp2.0\CommonType.pdb
-C:\Users\emineelif.cinar\Desktop\Elif\CardIxTmsWebAPI\CommonType\bin\Debug\netcoreapp2.0\Microsoft.AspNetCore.Http.Abstractions.dll
-C:\Users\emineelif.cinar\Desktop\Elif\CardIxTmsWebAPI\CommonType\bin\Debug\netcoreapp2.0\Microsoft.AspNetCore.Http.Abstractions.xml
-C:\Users\emineelif.cinar\Desktop\Elif\CardIxTmsWebAPI\CommonType\obj\Debug\netcoreapp2.0\CommonType.csproj.CopyComplete
 C:\Users\emineelif.cinar\Desktop\Elif\CardIxTmsWebAPI\CommonType\obj\Debug\netcoreapp2.0\CommonType.dll
 C:\Users\emineelif.cinar\Desktop\Elif\CardIxTmsWebAPI\CommonType\obj\Debug\netcoreapp2.0\CommonType.pdb
 C:\Users\emineelif.cinar\Desktop\Elif\CardIxTmsWebAPI\CommonType\obj\Debug\netcoreapp2.0\CommonType.csprojAssemblyReference.cache

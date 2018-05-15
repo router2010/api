@@ -6,13 +6,12 @@ using Verisoft.CommonModules.CommonTypes;
 using Verisoft.EntityLibrary.Model;
 using TmsWebAPI.Extensions.Acquirer;
 using Microsoft.AspNetCore.Authorization;
-using System.Linq;
 
 namespace TmsWebAPI.Controllers
 {
-    [Authorize(Policy = "Member")]
+    //[Authorize(Policy = "Member")]
     [Route("api/[controller]")]
-    //[Authorize]
+    [Authorize]
     public class AcquirerController : BaseController
     {
         private readonly IUnitOfWork _unitOfWork;

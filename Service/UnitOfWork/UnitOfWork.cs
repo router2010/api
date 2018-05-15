@@ -3,7 +3,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Verisoft.EntityLibrary;
-using Verisoft.EntityLibrary.Model;
 using Verisoft.Modules.Services.Acquirer.Atom;
 using Verisoft.Modules.Services.BIN_;
 using Verisoft.Modules.Services.BIN_.Atom;
@@ -21,6 +20,8 @@ using Verisoft.Modules.Services.EmvProfile;
 using Verisoft.Modules.Services.EmvProfile.Atom;
 using Verisoft.Modules.Services.Issuer;
 using Verisoft.Modules.Services.Issuer.Atom;
+using Verisoft.Modules.Services.Log;
+using Verisoft.Modules.Services.Log.Atom;
 using Verisoft.Modules.Services.Merchant;
 using Verisoft.Modules.Services.Merchant.Atom;
 using Verisoft.Modules.Services.NetworkMessage;
@@ -39,7 +40,7 @@ namespace Verisoft.Modules.Services.UnitOfWork
 {
     public class UnitOfWork : IUnitOfWork
     {
-        private readonly StockTrackingEntities context;
+        private readonly TmsContext context;
 
         private readonly Dictionary<Type, object> repositories = new Dictionary<Type, object>();
 
@@ -57,9 +58,10 @@ namespace Verisoft.Modules.Services.UnitOfWork
         private ICommunicationRepository _communicationRepository;
         private IEmvProfileRepository _emvProfileRepository;
         private IMerchantCategoryCodeRepository _merchantCategoryCodeRepository;
-        private INetworkMessageRespository _networkMessageRespository;
+        private INetworkMessageRepository _networkMessageRespository;
         private ICAPublicKeyRepository _caPublicKeyRepository;
         private ICurrencyRepository _currencyRepository;
+        private ILogRepository _logRepository;
 
         //private IPermissionPropertyRepository _permissionPropertyRepository;
         //private IResponseDataRepository _responseDataRepository;
@@ -79,17 +81,16 @@ namespace Verisoft.Modules.Services.UnitOfWork
         public ICommunicationRepository CommunicationRepository { get { return _communicationRepository ?? (_communicationRepository = new CommunicationService(context)); } }
         public IEmvProfileRepository EmvProfileRepository { get { return _emvProfileRepository ?? (_emvProfileRepository = new EmvProfileService(context)); } }
         public IMerchantCategoryCodeRepository MerchantCategoryCodeRepository { get { return _merchantCategoryCodeRepository ?? (_merchantCategoryCodeRepository = new MerchantCategoryCodeService(context)); } }
-        public INetworkMessageRespository NetworkMessageRespository { get { return _networkMessageRespository ?? (_networkMessageRespository = new NetworkMessageService(context)); } }
         public ICAPublicKeyRepository CaPublicKeyRepository { get { return _caPublicKeyRepository ?? (_caPublicKeyRepository = new CAPublicKeyService(context)); } }
         public ICurrencyRepository CurrencyRepository { get { return _currencyRepository ?? (_currencyRepository = new CurrencyService(context)); } }
 
-        //public IPermissionPropertyRepository PermissionPropertyRepository { get { return _permissionPropertyRepository ?? (_permissionPropertyRepository = new PermissionPropertyService(context)); } }
-        //public IResponseDataRepository ResponseDataRepository { get { return _responseDataRepository ?? (_responseDataRepository = new ResponseDataService(context)); } }
-        //public IContactInfoRepository ContactInfoRepository { get { return _contactInfoRepository ?? (_contactInfoRepository = new ContactInfoService(context)); } }
+        public ILogRepository LogRepository { get { return _logRepository ?? (_logRepository = new LogService(context)); } }
+
+        public INetworkMessageRepository NetworkMessageRepository { get { return _networkMessageRespository ?? (_networkMessageRespository = new NetworkMessageService(context)); } }
 
         public UnitOfWork()
         {
-            context = new StockTrackingEntities();
+            context = new TmsContext();
         }
 
         public IGenericRepository<T> Repository<T>() where T : class

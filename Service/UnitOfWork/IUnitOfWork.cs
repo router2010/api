@@ -1,6 +1,5 @@
 ﻿using CommonTypes.Response;
 using System;
-using Verisoft.Modules.Services.Acquirer;
 using Verisoft.Modules.Services.BIN_;
 using Verisoft.Modules.Services.CAPublicKeys;
 using Verisoft.Modules.Services.Commission;
@@ -9,6 +8,7 @@ using Verisoft.Modules.Services.Constant;
 using Verisoft.Modules.Services.Currency;
 using Verisoft.Modules.Services.EmvProfile;
 using Verisoft.Modules.Services.Issuer;
+using Verisoft.Modules.Services.Log;
 using Verisoft.Modules.Services.Merchant;
 using Verisoft.Modules.Services.NetworkMessage;
 using Verisoft.Modules.Services.Permission;
@@ -35,13 +35,11 @@ namespace Verisoft.Modules.Services.UnitOfWork
         ICommunicationRepository CommunicationRepository { get; }
         IEmvProfileRepository EmvProfileRepository { get; }
         IMerchantCategoryCodeRepository MerchantCategoryCodeRepository { get; }
-        INetworkMessageRespository NetworkMessageRespository { get; }
+        INetworkMessageRepository NetworkMessageRepository { get; }
         ICAPublicKeyRepository CaPublicKeyRepository { get; }
         ICurrencyRepository CurrencyRepository { get; }
+        ILogRepository LogRepository { get; }
 
-        //IPermissionPropertyRepository PermissionPropertyRepository { get; }
-        //IResponseDataRepository ResponseDataRepository { get; }
-        //IContactInfoRepository ContactInfoRepository { get; }
 
         IGenericRepository<T> Repository<T>() where T : class;
         ServicePrimitiveResponse Commit(int userId);

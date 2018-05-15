@@ -14,7 +14,7 @@ using Verisoft.Modules.Services.UnitOfWork;
 namespace TmsWebAPI.Controllers
 {
     [Route("api/[controller]")]
-   [Authorize]
+    [Authorize]
     public class BinsController : BaseController
     {
         private readonly IUnitOfWork _unitOfWork;

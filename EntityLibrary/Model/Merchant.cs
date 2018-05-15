@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 
 namespace Verisoft.EntityLibrary.Model
 {
@@ -10,19 +11,41 @@ namespace Verisoft.EntityLibrary.Model
             Terminal = new HashSet<Terminal>();
         }
 
+        [Key]
         public int MerchantId { get; set; }
+
+        [Required]
+        [StringLength(15)]
         public string MerchantCode { get; set; }
+
+        [Required]
+        [StringLength(40)]
         public string Name { get; set; }
+
+        [Required]
+        [StringLength(40)]
         public string Dba { get; set; }
+        
         public int Mcg { get; set; }
+
+        [Required]
+        [StringLength(4)]
         public string Mcc { get; set; }
+
+        [StringLength(400)]
         public string Slogan { get; set; }
+
+        [StringLength(1000)]
         public string Message { get; set; }
         public DateTime? Startdate { get; set; }
         public DateTime? Enddate { get; set; }
+
+        [StringLength(1000)]
         public string OtherMessage { get; set; }
         public int PaymentDelayTypeId { get; set; }
         public short? PaymentTypeValue { get; set; }
+
+        [StringLength(50)]
         public string AccountNumber { get; set; }
         public DateTime Insertdate { get; set; }
         public int InsertuserId { get; set; }

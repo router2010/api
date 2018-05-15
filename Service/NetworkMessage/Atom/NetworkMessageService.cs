@@ -7,9 +7,9 @@ using Verisoft.Modules.Services.Repository;
 
 namespace Verisoft.Modules.Services.NetworkMessage.Atom
 {
-    public class NetworkMessageService : GenericRepository<NetworkMessages>, INetworkMessageRespository
+    public class NetworkMessageService : GenericRepository<NetworkMessages>, INetworkMessageRepository
     {
-        public NetworkMessageService(StockTrackingEntities stockTrackingEntities) : base(stockTrackingEntities)
+        public NetworkMessageService(TmsContext stockTrackingEntities) : base(stockTrackingEntities)
         {
         }
 

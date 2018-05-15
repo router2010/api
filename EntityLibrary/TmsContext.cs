@@ -3,7 +3,7 @@ using Verisoft.EntityLibrary.Model;
 
 namespace Verisoft.EntityLibrary
 {
-    public partial class StockTrackingEntities : DbContext
+    public partial class TmsContext : DbContext
     {
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {

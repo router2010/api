@@ -6,7 +6,7 @@ namespace Verisoft.Modules.Services.Merchant.Atom
 {
     public class MerchantCategoryCodeService : GenericRepository<MerchantCategoryCode>, IMerchantCategoryCodeRepository
     {
-        public MerchantCategoryCodeService(StockTrackingEntities stockTrackingEntities) : base(stockTrackingEntities)
+        public MerchantCategoryCodeService(TmsContext stockTrackingEntities) : base(stockTrackingEntities)
         {
 
         } 

@@ -8,7 +8,7 @@ namespace Verisoft.Modules.Services.User.Atom
 {
     public class UserService : GenericRepository<Verisoft.EntityLibrary.Model.User>, IUserRepository
     {
-        public UserService(StockTrackingEntities stockTrackingEntities) : base(stockTrackingEntities)
+        public UserService(TmsContext stockTrackingEntities) : base(stockTrackingEntities)
         {
 
         }
