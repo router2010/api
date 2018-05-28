@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Authorization;
+﻿using CommonModules.CommonType;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Security.Bearer.Helpers;
 using TmsWebAPI.Models.Token;
@@ -7,7 +8,6 @@ using Verisoft.Modules.Services.UnitOfWork;
 
 namespace TmsWebAPI.Controllers
 {
-    //[Route("token")]
     [AllowAnonymous()]
     public class TokenController : Controller
     {
@@ -21,11 +21,11 @@ namespace TmsWebAPI.Controllers
         [HttpPost]
         public IActionResult CreateToken([FromBody]TokenRequest model)
         {
-            var user = _unitOfWork.Repository<User>().FindFirstBy(r => r.Username == model.Username && r.Password == model.Password);
-            if (user == null)
-                return Unauthorized();
+            var user = _unitOfWork.Repository<User>().FindFirstBy(r => r.Username == model.Username); 
 
-            var token = new JwtTokenBuilder()
+            if (user != null && PasswordHash.ValidatePassword(model.Password, user.Password))
+            {
+                var token = new JwtTokenBuilder()
                                 .AddSecurityKey(JwtSecurityKey.Create("wdcpr5Ff5YahZdc4gfubb7pDasU9yb78"))
                                 .AddSubject(user.Username)
                                 .AddIssuer("TmsWebAPI")
@@ -34,7 +34,9 @@ namespace TmsWebAPI.Controllers
                                 .AddExpiry(1)
                                 .Build();
 
-            return Ok(token.Value);
+                return Ok(token.Value);
+            }
+            return Unauthorized();
         }
     }
 }

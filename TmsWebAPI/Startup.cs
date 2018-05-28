@@ -6,7 +6,10 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.IdentityModel.Tokens;
 using Security.Bearer.Helpers;
+using Swashbuckle.AspNetCore.Swagger;
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 using TmsWebAPI.Infrastructure;
 using Verisoft.Modules.Services;
@@ -95,6 +98,28 @@ namespace TmsWebAPI
             services.AddMvc();
             services.AddAutoMapper();
 
+            // Register the Swagger generator, defining 1 or more Swagger documents
+            services.AddSwaggerGen(c =>
+            {
+                c.SwaggerDoc("v1", new Info
+                {
+                    Version = "v1",
+                    Title = "CardIxTms",
+                    Description = "Swagger",
+                    TermsOfService = "CardIxTms Swagger -Verisoft",
+                    Contact = new Contact
+                    {
+                        Name = "Verisoft",
+                        Email = string.Empty,
+                        Url = "www.verisoft.com"
+                    }
+                });
+                c.AddSecurityDefinition("Bearer", new ApiKeyScheme { In = "header", Description = "Please enter JWT with Bearer into field", Name = "Authorization", Type = "apiKey" });
+                c.AddSecurityRequirement(new Dictionary<string, IEnumerable<string>> {
+                { "Bearer", Enumerable.Empty<string>() },
+            });
+            });
+
             AutoMapperConfiguration.Init();
 
             services.AddScoped<IUnitOfWork, UnitOfWork>();
@@ -127,6 +152,16 @@ namespace TmsWebAPI
           
             app.UseStaticFiles();
             app.UseAuthentication();
+
+            // Enable middleware to serve generated Swagger as a JSON endpoint.
+            app.UseSwagger();
+
+            // Enable middleware to serve swagger-ui (HTML, JS, CSS, etc.), 
+            // specifying the Swagger JSON endpoint.
+            app.UseSwaggerUI(c =>
+            {
+                c.SwaggerEndpoint("/swagger/v1/swagger.json", "My API V1");
+            });
 
             app.UseMvc(routes =>
             {

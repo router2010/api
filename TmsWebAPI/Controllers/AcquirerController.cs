@@ -24,10 +24,6 @@ namespace TmsWebAPI.Controllers
         [HttpGet]
         public IActionResult Acquirer(DataSourceRequest command, AcquirerSearchModel model)
         {
-            //var user = User;
-            //var username = user.Identity.Name;
-            //var userId = int.Parse(user.Claims.FirstOrDefault(x => x.Type == "MembershipId").Value);
-
             var acquirers = _unitOfWork.AcquirerRepository.GetAllAcquirer(
                 pageIndex: command.Page - 1,
                 pageSize: command.PageSize,
@@ -49,7 +45,7 @@ namespace TmsWebAPI.Controllers
             var acquirer = _unitOfWork.AcquirerRepository.FindFirstBy(r => r.AcquirerId == id);
             if (acquirer == null)
                 return BadRequest();
-            
+
             return Ok(acquirer);
         }
 

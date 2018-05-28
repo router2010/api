@@ -2,7 +2,7 @@
 {
     public class AcquirerGridModel
     {
-        public int ACQUIRER_ID { get; set; }
+        public int AcquirerId { get; set; }
 
         public string NAME { get; set; }
 
