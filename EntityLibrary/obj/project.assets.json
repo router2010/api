@@ -3348,11 +3348,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\emineelif.cinar\\Desktop\\Elif\\CardIxTmsWebAPI\\EntityLibrary\\EntityLibrary.csproj",
+      "projectUniqueName": "D:\\Projects\\CardIxTmsWebAPI\\EntityLibrary\\EntityLibrary.csproj",
       "projectName": "Verisoft.EntityLibrary",
-      "projectPath": "C:\\Users\\emineelif.cinar\\Desktop\\Elif\\CardIxTmsWebAPI\\EntityLibrary\\EntityLibrary.csproj",
+      "projectPath": "D:\\Projects\\CardIxTmsWebAPI\\EntityLibrary\\EntityLibrary.csproj",
       "packagesPath": "C:\\Users\\emineelif.cinar\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\emineelif.cinar\\Desktop\\Elif\\CardIxTmsWebAPI\\EntityLibrary\\obj\\",
+      "outputPath": "D:\\Projects\\CardIxTmsWebAPI\\EntityLibrary\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files\\dotnet\\sdk\\NuGetFallbackFolder"

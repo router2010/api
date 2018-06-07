@@ -7883,7 +7883,7 @@
       ]
     },
     "System.ValueTuple/4.3.0": {
-      "sha512": "cNLEvBX3d6MMQRZe3SMFNukVbitDAEpVZO17qa0/2FHxZ7Y7PpFRpr6m2615XYM/tYYYf0B+WyHNujqIw8Luwg==",
+      "sha512": "KnJme8TrcJ0YLl7j7Jkfdt2XTQBRhSUPf7H45syTEKmJOxienBG8rD3oLrMf4jn4OnKC1HYAl7KxT/nz/FxSIw==",
       "type": "package",
       "path": "system.valuetuple/4.3.0",
       "files": [
@@ -8172,11 +8172,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\emineelif.cinar\\Desktop\\Elif\\CardIxTmsWebAPI\\Service\\Service.csproj",
+      "projectUniqueName": "D:\\Projects\\CardIxTmsWebAPI\\Service\\Service.csproj",
       "projectName": "Verisoft.Modules.Services",
-      "projectPath": "C:\\Users\\emineelif.cinar\\Desktop\\Elif\\CardIxTmsWebAPI\\Service\\Service.csproj",
+      "projectPath": "D:\\Projects\\CardIxTmsWebAPI\\Service\\Service.csproj",
       "packagesPath": "C:\\Users\\emineelif.cinar\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\emineelif.cinar\\Desktop\\Elif\\CardIxTmsWebAPI\\Service\\obj\\",
+      "outputPath": "D:\\Projects\\CardIxTmsWebAPI\\Service\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files\\dotnet\\sdk\\NuGetFallbackFolder"
@@ -8195,11 +8195,11 @@
       "frameworks": {
         "netcoreapp2.0": {
           "projectReferences": {
-            "C:\\Users\\emineelif.cinar\\Desktop\\Elif\\CardIxTmsWebAPI\\CommonType\\CommonType.csproj": {
-              "projectPath": "C:\\Users\\emineelif.cinar\\Desktop\\Elif\\CardIxTmsWebAPI\\CommonType\\CommonType.csproj"
+            "D:\\Projects\\CardIxTmsWebAPI\\CommonType\\CommonType.csproj": {
+              "projectPath": "D:\\Projects\\CardIxTmsWebAPI\\CommonType\\CommonType.csproj"
             },
-            "C:\\Users\\emineelif.cinar\\Desktop\\Elif\\CardIxTmsWebAPI\\EntityLibrary\\EntityLibrary.csproj": {
-              "projectPath": "C:\\Users\\emineelif.cinar\\Desktop\\Elif\\CardIxTmsWebAPI\\EntityLibrary\\EntityLibrary.csproj"
+            "D:\\Projects\\CardIxTmsWebAPI\\EntityLibrary\\EntityLibrary.csproj": {
+              "projectPath": "D:\\Projects\\CardIxTmsWebAPI\\EntityLibrary\\EntityLibrary.csproj"
             }
           }
         }

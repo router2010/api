@@ -1,4 +1,6 @@
-﻿namespace Log
+﻿using System;
+
+namespace Log
 {
     public interface ILogger
     {
@@ -6,9 +8,9 @@
         void Warn(string message);
         void Debug(string message);
         void Error(string message);
-        void Error(string message, System.Exception exception);
-        void Error(System.Exception exception);
+        void Error(string message, Exception exception);
+        void Error(Exception exception);
         void Fatal(string message);
-        void Fatal(System.Exception exception);
+        void Fatal(Exception exception);
     }
 }

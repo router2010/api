@@ -1,5 +1,9 @@
 ﻿using Microsoft.AspNetCore;
 using Microsoft.AspNetCore.Hosting;
+using System;
+using Microsoft.Extensions.Logging;
+using NLog.Web;
+
 
 namespace TmsWebAPI
 {
@@ -13,6 +17,12 @@ namespace TmsWebAPI
         public static IWebHost BuildWebHost(string[] args) =>
             WebHost.CreateDefaultBuilder(args)
                 .UseStartup<Startup>()
-                .Build();
+            .ConfigureLogging(logging =>
+            {
+                logging.ClearProviders();
+                logging.SetMinimumLevel(LogLevel.Trace);
+            })
+            .UseNLog()  // NLog: setup NLog for Dependency injection
+            .Build();
     }
 }

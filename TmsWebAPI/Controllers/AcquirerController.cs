@@ -11,7 +11,7 @@ namespace TmsWebAPI.Controllers
 {
     //[Authorize(Policy = "Member")]
     [Route("api/[controller]")]
-    [Authorize]
+    //[Authorize]
     public class AcquirerController : BaseController
     {
         private readonly IUnitOfWork _unitOfWork;

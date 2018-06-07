@@ -4,9 +4,6 @@ namespace CommonTypes.PushService
 {
     public class Pushover : IPushService
     {
-        
-        public object ConfigManager { get; private set; }
-
         public void ClientOnUploadValuesCompleted(object sender, UploadValuesCompletedEventArgs uploadValuesCompletedEventArgs)
         {
             //var result = Encoding.ASCII.GetString(uploadValuesCompletedEventArgs.Result);

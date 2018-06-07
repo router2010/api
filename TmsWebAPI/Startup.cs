@@ -1,4 +1,5 @@
 ﻿using AutoMapper;
+using Log;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
@@ -32,6 +33,8 @@ using Verisoft.Modules.Services.EmvProfile;
 using Verisoft.Modules.Services.EmvProfile.Atom;
 using Verisoft.Modules.Services.Issuer;
 using Verisoft.Modules.Services.Issuer.Atom;
+using Verisoft.Modules.Services.Log;
+using Verisoft.Modules.Services.Log.Atom;
 using Verisoft.Modules.Services.Merchant;
 using Verisoft.Modules.Services.Merchant.Atom;
 using Verisoft.Modules.Services.NetworkMessage;
@@ -138,6 +141,8 @@ namespace TmsWebAPI
             services.AddScoped<IPermissionRepository, PermissionService>();
             services.AddScoped<IResponseCodeRepository, ResponseCodeService>();
             services.AddScoped<IResponseDataRepository, ResponseDataService>();
+            services.AddScoped<ILogRepository, LogService>();
+            services.AddSingleton<ILogger, NLogLogger>();
 
         }
 
@@ -165,7 +170,7 @@ namespace TmsWebAPI
 
             app.UseMvc(routes =>
             {
-                routes.MapRoute("default", "{controller=Terminal}/{action=Index}/{id?}");
+                routes.MapRoute("default", "{controller=Acquirer}/{action=Index}/{id?}");
             });
         }
     }

@@ -1,11 +1,10 @@
-﻿using NLog;
-using System;
+﻿using System;
 
 namespace Log
 {
     public class NLogLogger : ILogger
     {
-        private static readonly Logger _logger = NLog.LogManager.GetCurrentClassLogger();
+        private static readonly NLog.Logger _logger = NLog.LogManager.GetCurrentClassLogger();
         public void Debug(string message)
         {
             _logger.Debug(message);
@@ -18,7 +17,6 @@ namespace Log
 
         public void Error(string message, Exception exception)
         {
-            //Error(LogUtility.BuildExceptionMessage(x));
             //_logger.Error(message, exception);
         }
 

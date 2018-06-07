@@ -12,3 +12,12 @@ C:\Users\emineelif.cinar\Desktop\Elif\CardIxTmsWebAPI\Security.Bearer.Helpers\ob
 C:\Users\emineelif.cinar\Desktop\Elif\CardIxTmsWebAPI\Security.Bearer.Helpers\obj\Debug\netcoreapp2.0\Security.Bearer.Helpers.csproj.CopyComplete
 C:\Users\emineelif.cinar\Desktop\Elif\CardIxTmsWebAPI\Security.Bearer.Helpers\obj\Debug\netcoreapp2.0\Security.Bearer.Helpers.dll
 C:\Users\emineelif.cinar\Desktop\Elif\CardIxTmsWebAPI\Security.Bearer.Helpers\obj\Debug\netcoreapp2.0\Security.Bearer.Helpers.pdb
+D:\Projects\CardIxTmsWebAPI\Security.Bearer.Helpers\bin\Debug\netcoreapp2.0\Security.Bearer.Helpers.deps.json
+D:\Projects\CardIxTmsWebAPI\Security.Bearer.Helpers\bin\Debug\netcoreapp2.0\Security.Bearer.Helpers.dll
+D:\Projects\CardIxTmsWebAPI\Security.Bearer.Helpers\bin\Debug\netcoreapp2.0\Security.Bearer.Helpers.pdb
+D:\Projects\CardIxTmsWebAPI\Security.Bearer.Helpers\obj\Debug\netcoreapp2.0\Security.Bearer.Helpers.csprojAssemblyReference.cache
+D:\Projects\CardIxTmsWebAPI\Security.Bearer.Helpers\obj\Debug\netcoreapp2.0\Security.Bearer.Helpers.csproj.CoreCompileInputs.cache
+D:\Projects\CardIxTmsWebAPI\Security.Bearer.Helpers\obj\Debug\netcoreapp2.0\Security.Bearer.Helpers.AssemblyInfoInputs.cache
+D:\Projects\CardIxTmsWebAPI\Security.Bearer.Helpers\obj\Debug\netcoreapp2.0\Security.Bearer.Helpers.AssemblyInfo.cs
+D:\Projects\CardIxTmsWebAPI\Security.Bearer.Helpers\obj\Debug\netcoreapp2.0\Security.Bearer.Helpers.dll
+D:\Projects\CardIxTmsWebAPI\Security.Bearer.Helpers\obj\Debug\netcoreapp2.0\Security.Bearer.Helpers.pdb

@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Logging;
 using TmsWebAPI.Extensions.User;
 using Verisoft.Applications.BackOffice.Models;
 using Verisoft.Applications.BackOffice.Models.User;
@@ -14,10 +15,10 @@ namespace TmsWebAPI.Controllers
     public class UserController : BaseController
     {
         private readonly IUnitOfWork _unitOfWork;
+       
         public UserController(IUnitOfWork unitOfWork)
         {
-            _unitOfWork = unitOfWork;
-
+            _unitOfWork = unitOfWork;       
         }
 
         [HttpGet]
@@ -85,7 +86,5 @@ namespace TmsWebAPI.Controllers
             }
             return BadRequest(model);
         }
-
-
     }
 }
