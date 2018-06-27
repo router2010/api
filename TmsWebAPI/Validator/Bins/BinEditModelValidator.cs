@@ -9,7 +9,6 @@ namespace Verisoft.Applications.BackOffice.Validator.Bins
     {
         public BinEditModelValidator()
         {
-            //var binRepository = DependencyResolver.Current.GetService<IBinRepository>();
 
             RuleFor(r => r.ISSUER_ID)
                 .NotNull()
@@ -39,9 +38,6 @@ namespace Verisoft.Applications.BackOffice.Validator.Bins
                 .Length(0, 50)
                 .WithMessage("You max enter 50 character for name.");
 
-            //RuleFor(c => c.NAME)
-            //    .Must((model, name) => IsValidUniqueBinName(model, binRepository))
-            //    .WithMessage("This name already exists.");
 
             RuleFor(r => r.BIN_NUMBER)
                 .NotNull()
@@ -50,10 +46,6 @@ namespace Verisoft.Applications.BackOffice.Validator.Bins
             RuleFor(r => r.BIN_NUMBER)
                 .Length(0, 6)
                 .WithMessage("You max enter 6 character for BIN.");
-
-            //RuleFor(c => c.BIN_NUMBER)
-            //    .Must((model, binNumber) => IsValidUniqueBinNumber(model, binRepository))
-            //    .WithMessage("This BIN already exists.");
 
             RuleFor(c => c.BIN_NUMBER)
                 .Matches("^[0-9]+$")

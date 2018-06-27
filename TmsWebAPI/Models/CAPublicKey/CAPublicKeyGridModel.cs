@@ -2,15 +2,15 @@
 {
     public class CAPublicKeyGridModel
     {
-        public int CA_PUBLIC_KEYS_ID { get; set; }
+        public int CaPublicKeysId { get; set; }
 
-        public string NAME { get; set; }
+        public string Name { get; set; }
         
-        public string CAPK_RID { get; set; }
+        public string CapkRid { get; set; }
 
-        public string CAPK_INDEX { get; set; }
+        public string CapkIndex { get; set; }
 
-        public string CAPK_EXPONENT { get; set; }
+        public string CapkExponent { get; set; }
 
         public string STATUS { get; set; }
     }

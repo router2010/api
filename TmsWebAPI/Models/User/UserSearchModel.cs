@@ -6,10 +6,10 @@ namespace Verisoft.Applications.BackOffice.Models.User
 {
     public class UserSearchModel : BaseModel
     {
-        public UserSearchModel()
-        {
-            USERTYPE_LIST = new List<SelectListItem>();
-        }
+        //public UserSearchModel()
+        //{
+        //    USERTYPE_LIST = new List<SelectListItem>();
+        //}
 
         [DisplayName("Name")]
         public string NAME { get; set; }
@@ -26,6 +26,6 @@ namespace Verisoft.Applications.BackOffice.Models.User
         [DisplayName("User Type")]
         public int? USERTYPE_ID { get; set; }
 
-        public IList<SelectListItem> USERTYPE_LIST { get; set; }
+        //public IList<SelectListItem> USERTYPE_LIST { get; set; }
     }
 }

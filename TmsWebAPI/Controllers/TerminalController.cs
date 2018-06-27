@@ -39,6 +39,7 @@ namespace TmsWebAPI.Controllers
                 storeNo: model.STORE_NO,
                 ecrNo: model.ECR_NO,
                 status: model.STATUS);
+            
             return Ok(terminals);
         }
 

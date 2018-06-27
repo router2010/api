@@ -9,8 +9,6 @@ namespace Verisoft.Applications.BackOffice.Validator.Communication
     {
         public CommunicationEditModelValidator()
         {
-          //  var communicationRepository = DependencyResolver.Current.GetService<ICommunicationRepository>();
-
             RuleFor(r => r.NAME)
                 .NotNull()
                 .WithMessage("Name required.");
@@ -18,10 +16,6 @@ namespace Verisoft.Applications.BackOffice.Validator.Communication
             RuleFor(r => r.NAME)
                 .Length(0, 50)
                 .WithMessage("You max enter 50 character for name.");
-
-            //RuleFor(c => c.NAME)
-            //    .Must((model, name) => IsValidUniqueBinName(model, communicationRepository))
-            //    .WithMessage("This name already exists.");
 
             RuleFor(r => r.ETHERNET_AUTH_HOST_IP1)
                 .NotNull()

@@ -9,10 +9,10 @@ namespace Verisoft.Applications.BackOffice.Models.User
     [Validator(typeof(UserEditModelValidator))]
     public class UserEditModel : BaseModel
     {
-        public UserEditModel()
-        {
-            USERTYPE_LIST = new List<SelectListItem>();
-        }
+        //public UserEditModel()
+        //{
+        //    USERTYPE_LIST = new List<SelectListItem>();
+        //}
         public int USER_ID { get; set; }
 
         [DisplayName("Name")]
@@ -36,6 +36,6 @@ namespace Verisoft.Applications.BackOffice.Models.User
         [DisplayName("User Type")]
         public int? USERTYPE_ID { get; set; }
 
-        public IList<SelectListItem> USERTYPE_LIST { get; set; }
+       // public IList<SelectListItem> USERTYPE_LIST { get; set; }
     }
 }

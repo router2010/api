@@ -9,7 +9,6 @@ using Microsoft.AspNetCore.Authorization;
 
 namespace TmsWebAPI.Controllers
 {
-    //[Authorize(Policy = "Member")]
     [Route("api/[controller]")]
     //[Authorize]
     public class AcquirerController : BaseController

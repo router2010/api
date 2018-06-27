@@ -6,10 +6,10 @@ namespace Verisoft.Applications.BackOffice.Models.Terminal
 {
     public class TerminalSearchModel : BaseModel
     {
-        public TerminalSearchModel()
-        {
-            MERCHANT_LIST = new List<SelectListItem>();
-        }
+        //public TerminalSearchModel()
+        //{
+        //    MERCHANT_LIST = new List<SelectListItem>();
+        //}
 
         [DisplayName("Terminal Code")]
         public string TERMINAL_CODE { get; set; }
@@ -20,7 +20,7 @@ namespace Verisoft.Applications.BackOffice.Models.Terminal
         [DisplayName("Merchant")]
         public int? MERCHANT_ID { get; set; }
 
-        public IList<SelectListItem> MERCHANT_LIST { get; set; }
+       // public IList<SelectListItem> MERCHANT_LIST { get; set; }
 
         [DisplayName("Store No")]
         public string STORE_NO { get; set; }

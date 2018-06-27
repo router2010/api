@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
 
 namespace Verisoft.EntityLibrary.Model
 {
@@ -15,6 +14,8 @@ namespace Verisoft.EntityLibrary.Model
             BinSharedBrand = new HashSet<Bin>();
             BinStatusNavigation = new HashSet<Bin>();
             CaPublicKeys = new HashSet<CaPublicKeys>();
+            Category = new HashSet<Category>();
+            Chain = new HashSet<Chain>();
             CommissionBrand = new HashSet<Commission>();
             CommissionProductType = new HashSet<Commission>();
             Communication = new HashSet<Communication>();
@@ -33,6 +34,7 @@ namespace Verisoft.EntityLibrary.Model
             PermissionPermissionType = new HashSet<Permission>();
             PermissionProperty = new HashSet<PermissionProperty>();
             PermissionStatusNavigation = new HashSet<Permission>();
+            Product = new HashSet<Product>();
             ResponseData = new HashSet<ResponseData>();
             TerminalAcquirerMapBrandShareNavigation = new HashSet<TerminalAcquirerMap>();
             TerminalAcquirerMapStatusNavigation = new HashSet<TerminalAcquirerMap>();
@@ -43,22 +45,11 @@ namespace Verisoft.EntityLibrary.Model
             UserUsertype = new HashSet<User>();
         }
 
-        [Key]
         public int ConstantId { get; set; }
-
-        [Required]
-        [StringLength(32)]
         public string ConstantName { get; set; }
-
-        [StringLength(100)]
         public string ConstantValue { get; set; }
-
-        [Required]
-        [StringLength(100)]
         public string ConstantDisplay { get; set; }
         public short? Displayorder { get; set; }
-
-        [StringLength(100)]
         public string PageTitle { get; set; }
         public DateTime Insertdate { get; set; }
         public int InsertuserId { get; set; }
@@ -76,6 +67,8 @@ namespace Verisoft.EntityLibrary.Model
         public ICollection<Bin> BinSharedBrand { get; set; }
         public ICollection<Bin> BinStatusNavigation { get; set; }
         public ICollection<CaPublicKeys> CaPublicKeys { get; set; }
+        public ICollection<Category> Category { get; set; }
+        public ICollection<Chain> Chain { get; set; }
         public ICollection<Commission> CommissionBrand { get; set; }
         public ICollection<Commission> CommissionProductType { get; set; }
         public ICollection<Communication> Communication { get; set; }
@@ -94,6 +87,7 @@ namespace Verisoft.EntityLibrary.Model
         public ICollection<Permission> PermissionPermissionType { get; set; }
         public ICollection<PermissionProperty> PermissionProperty { get; set; }
         public ICollection<Permission> PermissionStatusNavigation { get; set; }
+        public ICollection<Product> Product { get; set; }
         public ICollection<ResponseData> ResponseData { get; set; }
         public ICollection<TerminalAcquirerMap> TerminalAcquirerMapBrandShareNavigation { get; set; }
         public ICollection<TerminalAcquirerMap> TerminalAcquirerMapStatusNavigation { get; set; }

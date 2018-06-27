@@ -21,7 +21,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Authentication", "Authentic
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Security.Bearer.Helpers", "Security.Bearer.Helpers\Security.Bearer.Helpers.csproj", "{0F6E0A87-87B1-46F5-9C0C-4021A55505B0}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Log", "Log\Log.csproj", "{74BD46C4-0D18-4F24-8A7B-B4B0A30AAA62}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Log", "Log\Log.csproj", "{74BD46C4-0D18-4F24-8A7B-B4B0A30AAA62}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

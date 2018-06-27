@@ -9,7 +9,6 @@ namespace Verisoft.Applications.BackOffice.Validator.Acquirer
     {
         public AcquirerEditModelValidator()
         {
-            //var acquirerRepository = DependencyResolver.Current.GetService<IAcquirerRepository>();
 
             RuleFor(r => r.NAME)
                 .NotNull()
@@ -18,10 +17,6 @@ namespace Verisoft.Applications.BackOffice.Validator.Acquirer
             RuleFor(r => r.NAME)
                 .Length(0, 50)
                 .WithMessage("You max enter 50 character for name.");
-
-            //RuleFor(c => c.NAME)
-            //    .Must((model, name) => IsValidUniqueAcqurierName(model, acquirerRepository))
-            //    .WithMessage("This name already exists.");
 
             RuleFor(r => r.DISPLAY_NAME)
                 .NotNull()
@@ -50,10 +45,6 @@ namespace Verisoft.Applications.BackOffice.Validator.Acquirer
             RuleFor(c => c.ACQUIRER_CODE)
                 .Matches("^[0-9]+$")
                 .WithMessage("This code must be numeric.");
-
-            //RuleFor(c => c.ACQUIRER_CODE)
-            //    .Must((model, accquirerCode) => IsValidUniqueAcquirerCode(model, acquirerRepository))
-            //    .WithMessage("This code already exists.");
 
             RuleFor(r => r.STATUS)
                 .NotNull()

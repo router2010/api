@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
 
 namespace Verisoft.EntityLibrary.Model
 {
@@ -12,59 +11,27 @@ namespace Verisoft.EntityLibrary.Model
             TerminalAcquirerMap = new HashSet<TerminalAcquirerMap>();
         }
 
-        [Key]
         public int TerminalId { get; set; }
-
-        [Required]
-        [StringLength(15)]
         public string TerminalCode { get; set; }
         public int MerchantId { get; set; }
         public int CommunicationId { get; set; }
         public int Mcg { get; set; }
-
-        [Required]
-        [StringLength(4)]
         public string Mcc { get; set; }
-
-        [StringLength(20)]
         public string StoreNo { get; set; }
-
-        [StringLength(20)]
         public string EcrNo { get; set; }
-
-        [StringLength(40)]
         public string SlipName { get; set; }
-
-        [StringLength(40)]
         public string Slogan { get; set; }
-
-        [StringLength(40)]
         public string Logo { get; set; }
-
-        [StringLength(1000)]
         public string Message { get; set; }
         public DateTime? Startdate { get; set; }
         public DateTime? Enddate { get; set; }
         public int ModelId { get; set; }
-
-        [Required]
-        [StringLength(50)]
         public string SerialNo { get; set; }
         public DateTime? InstallationDate { get; set; }
-
-        [StringLength(50)]
         public string Ksn { get; set; }
-
-        [StringLength(50)]
         public string Tpk { get; set; }
-
-        [StringLength(6)]
         public string Bat { get; set; }
-
-        [StringLength(5)]
         public string Seq { get; set; }
-
-        [StringLength(6)]
         public string Stan { get; set; }
         public decimal? MinAmount { get; set; }
         public decimal? MaxAmount { get; set; }
@@ -111,11 +78,7 @@ namespace Verisoft.EntityLibrary.Model
         public int? AutoEodMaxHandshaleTryCount { get; set; }
         public int? AutoEodMaxHandshalePeriod { get; set; }
         public int? WaitingTimeAfterManualEod { get; set; }
-
-        [StringLength(6)]
         public string TmkIdPrefix { get; set; }
-
-        [StringLength(8)]
         public string TmkIdSeq { get; set; }
         public DateTime Insertdate { get; set; }
         public int InsertuserId { get; set; }

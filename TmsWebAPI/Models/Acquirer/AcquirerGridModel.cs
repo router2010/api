@@ -10,7 +10,7 @@
 
         public string SHORT_NAME { get; set; }
 
-        public string ACQUIRER_CODE { get; set; }
+        public string AcquirerCode { get; set; }
 
         public string STATUS { get; set; }
     }

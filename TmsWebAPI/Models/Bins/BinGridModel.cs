@@ -14,9 +14,9 @@
 
         public string CARD_TYPE { get; set; }
 
-        public string NAME { get; set; }
+        public string Name { get; set; }
 
-        public string BIN_NUMBER { get; set; }
+        public string BinNumber { get; set; }
 
         public string STATUS { get; set; }
     }

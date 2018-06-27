@@ -1,20 +1,13 @@
 ﻿using System;
-using System.ComponentModel.DataAnnotations;
+using System.Collections.Generic;
 
 namespace Verisoft.EntityLibrary.Model
 {
     public partial class PermissionProperty
     {
-        [Key]
         public int PermissionPropertyId { get; set; }
         public int PermissionId { get; set; }
-
-        [Required]
-        [StringLength(100)]
         public string Name { get; set; }
-
-        [Required]
-        [StringLength(5)]
         public string Value { get; set; }
         public DateTime Insertdate { get; set; }
         public int InsertuserId { get; set; }

@@ -1,11 +1,10 @@
 ﻿using System;
-using System.ComponentModel.DataAnnotations;
+using System.Collections.Generic;
 
 namespace Verisoft.EntityLibrary.Model
 {
     public partial class Commission
     {
-        [Key]
         public int CommissionId { get; set; }
         public int ObjecttypeId { get; set; }
         public int ObjectId { get; set; }

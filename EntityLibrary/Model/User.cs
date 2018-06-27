@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
 
 namespace Verisoft.EntityLibrary.Model
 {
@@ -15,6 +14,10 @@ namespace Verisoft.EntityLibrary.Model
             BinLastupdateuser = new HashSet<Bin>();
             CaPublicKeysInsertuser = new HashSet<CaPublicKeys>();
             CaPublicKeysLastupdateuser = new HashSet<CaPublicKeys>();
+            CategoryInsertuser = new HashSet<Category>();
+            CategoryLastupdateuser = new HashSet<Category>();
+            ChainInsertuser = new HashSet<Chain>();
+            ChainLastupdateuser = new HashSet<Chain>();
             CommissionInsertuser = new HashSet<Commission>();
             CommissionLastupdateuser = new HashSet<Commission>();
             CommunicationInsertuser = new HashSet<Communication>();
@@ -31,11 +34,15 @@ namespace Verisoft.EntityLibrary.Model
             IssuerLastupdateuser = new HashSet<Issuer>();
             MerchantInsertuser = new HashSet<Merchant>();
             MerchantLastupdateuser = new HashSet<Merchant>();
+            MerchantProductInsertuser = new HashSet<MerchantProduct>();
+            MerchantProductLastupdateuser = new HashSet<MerchantProduct>();
             PermissionData = new HashSet<PermissionData>();
             PermissionInsertuser = new HashSet<Permission>();
             PermissionLastupdateuser = new HashSet<Permission>();
             PermissionPropertyInsertuser = new HashSet<PermissionProperty>();
             PermissionPropertyLastupdateuser = new HashSet<PermissionProperty>();
+            ProductInsertuser = new HashSet<Product>();
+            ProductLastupdateuser = new HashSet<Product>();
             ResponseDataInsertuser = new HashSet<ResponseData>();
             ResponseDataLastupdateuser = new HashSet<ResponseData>();
             TerminalAcquirerMapInsertuser = new HashSet<TerminalAcquirerMap>();
@@ -44,32 +51,13 @@ namespace Verisoft.EntityLibrary.Model
             TerminalLastupdateuser = new HashSet<Terminal>();
         }
 
-        [Key]
         public int UserId { get; set; }
         public int UsertypeId { get; set; }
-
-        [Required]
-        [StringLength(25)]
         public string Name { get; set; }
-
-        [Required]
-        [StringLength(25)]
         public string Surname { get; set; }
-
-        [Required]
-        [StringLength(25)]
         public string Suffix { get; set; }
-
-        [Required]
-        [StringLength(20)]
         public string Username { get; set; }
-
-        [Required]
-        [StringLength(255)]
         public string Password { get; set; }
-
-        [Required]
-        [StringLength(100)]
         public string Email { get; set; }
         public DateTime? Changepassworddate { get; set; }
         public DateTime Insertdate { get; set; }
@@ -87,6 +75,10 @@ namespace Verisoft.EntityLibrary.Model
         public ICollection<Bin> BinLastupdateuser { get; set; }
         public ICollection<CaPublicKeys> CaPublicKeysInsertuser { get; set; }
         public ICollection<CaPublicKeys> CaPublicKeysLastupdateuser { get; set; }
+        public ICollection<Category> CategoryInsertuser { get; set; }
+        public ICollection<Category> CategoryLastupdateuser { get; set; }
+        public ICollection<Chain> ChainInsertuser { get; set; }
+        public ICollection<Chain> ChainLastupdateuser { get; set; }
         public ICollection<Commission> CommissionInsertuser { get; set; }
         public ICollection<Commission> CommissionLastupdateuser { get; set; }
         public ICollection<Communication> CommunicationInsertuser { get; set; }
@@ -103,11 +95,15 @@ namespace Verisoft.EntityLibrary.Model
         public ICollection<Issuer> IssuerLastupdateuser { get; set; }
         public ICollection<Merchant> MerchantInsertuser { get; set; }
         public ICollection<Merchant> MerchantLastupdateuser { get; set; }
+        public ICollection<MerchantProduct> MerchantProductInsertuser { get; set; }
+        public ICollection<MerchantProduct> MerchantProductLastupdateuser { get; set; }
         public ICollection<PermissionData> PermissionData { get; set; }
         public ICollection<Permission> PermissionInsertuser { get; set; }
         public ICollection<Permission> PermissionLastupdateuser { get; set; }
         public ICollection<PermissionProperty> PermissionPropertyInsertuser { get; set; }
         public ICollection<PermissionProperty> PermissionPropertyLastupdateuser { get; set; }
+        public ICollection<Product> ProductInsertuser { get; set; }
+        public ICollection<Product> ProductLastupdateuser { get; set; }
         public ICollection<ResponseData> ResponseDataInsertuser { get; set; }
         public ICollection<ResponseData> ResponseDataLastupdateuser { get; set; }
         public ICollection<TerminalAcquirerMap> TerminalAcquirerMapInsertuser { get; set; }

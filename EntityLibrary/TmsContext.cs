@@ -13,11 +13,22 @@ namespace Verisoft.EntityLibrary
             }
         }
 
+        public TmsContext()
+        {
+        }
+
+        public TmsContext(DbContextOptions<TmsContext> options)
+            : base(options)
+        {
+        }
+
         public virtual DbSet<Acquirer> Acquirer { get; set; }
         public virtual DbSet<AuditLog> AuditLog { get; set; }
         public virtual DbSet<AuditLogDetail> AuditLogDetail { get; set; }
         public virtual DbSet<Bin> Bin { get; set; }
         public virtual DbSet<CaPublicKeys> CaPublicKeys { get; set; }
+        public virtual DbSet<Category> Category { get; set; }
+        public virtual DbSet<Chain> Chain { get; set; }
         public virtual DbSet<Commission> Commission { get; set; }
         public virtual DbSet<Communication> Communication { get; set; }
         public virtual DbSet<Constant> Constant { get; set; }
@@ -29,11 +40,14 @@ namespace Verisoft.EntityLibrary
         public virtual DbSet<Merchant> Merchant { get; set; }
         public virtual DbSet<MerchantCategoryCode> MerchantCategoryCode { get; set; }
         public virtual DbSet<MerchantCategoryGroup> MerchantCategoryGroup { get; set; }
+        public virtual DbSet<MerchantProduct> MerchantProduct { get; set; }
+        public virtual DbSet<MigrationHistory> MigrationHistory { get; set; }
         public virtual DbSet<NetworkMessages> NetworkMessages { get; set; }
         public virtual DbSet<NlogHistory> NlogHistory { get; set; }
         public virtual DbSet<Permission> Permission { get; set; }
         public virtual DbSet<PermissionData> PermissionData { get; set; }
         public virtual DbSet<PermissionProperty> PermissionProperty { get; set; }
+        public virtual DbSet<Product> Product { get; set; }
         public virtual DbSet<ResponseCodes> ResponseCodes { get; set; }
         public virtual DbSet<ResponseData> ResponseData { get; set; }
         public virtual DbSet<Terminal> Terminal { get; set; }
@@ -113,10 +127,7 @@ namespace Verisoft.EntityLibrary
                     .HasColumnName("EVENTTYPE")
                     .HasMaxLength(10);
 
-                entity.Property(e => e.PrimaryKeyId)
-                    .IsRequired()
-                    .HasColumnName("PRIMARY_KEY_ID")
-                    .HasMaxLength(256);
+                entity.Property(e => e.PrimaryKeyId).HasColumnName("PRIMARY_KEY_ID");
 
                 entity.Property(e => e.Typefullname)
                     .IsRequired()
@@ -246,6 +257,7 @@ namespace Verisoft.EntityLibrary
                 entity.HasOne(d => d.StatusNavigation)
                     .WithMany(p => p.BinStatusNavigation)
                     .HasForeignKey(d => d.Status)
+                    .OnDelete(DeleteBehavior.ClientSetNull)
                     .HasConstraintName("FK_BIN_STATUS");
             });
 
@@ -324,6 +336,107 @@ namespace Verisoft.EntityLibrary
                     .HasForeignKey(d => d.Status)
                     .OnDelete(DeleteBehavior.ClientSetNull)
                     .HasConstraintName("FK_CA _PUBLIC_KEYS_STATUS");
+            });
+
+            modelBuilder.Entity<Category>(entity =>
+            {
+                entity.ToTable("CATEGORY", "CARDIX");
+
+                entity.Property(e => e.CategoryId).HasColumnName("CATEGORY_ID");
+
+                entity.Property(e => e.Displayorder).HasColumnName("DISPLAYORDER");
+
+                entity.Property(e => e.Insertdate)
+                    .HasColumnName("INSERTDATE")
+                    .HasColumnType("datetime");
+
+                entity.Property(e => e.InsertuserId).HasColumnName("INSERTUSER_ID");
+
+                entity.Property(e => e.Lastupdatedate)
+                    .HasColumnName("LASTUPDATEDATE")
+                    .HasColumnType("datetime");
+
+                entity.Property(e => e.LastupdateuserId).HasColumnName("LASTUPDATEUSER_ID");
+
+                entity.Property(e => e.Name)
+                    .IsRequired()
+                    .HasColumnName("NAME")
+                    .HasMaxLength(50);
+
+                entity.Property(e => e.Picture)
+                    .HasColumnName("PICTURE")
+                    .HasMaxLength(250);
+
+                entity.Property(e => e.Status).HasColumnName("STATUS");
+
+                entity.HasOne(d => d.Insertuser)
+                    .WithMany(p => p.CategoryInsertuser)
+                    .HasForeignKey(d => d.InsertuserId)
+                    .OnDelete(DeleteBehavior.ClientSetNull)
+                    .HasConstraintName("FK_CATEGORY_INSERTUSER");
+
+                entity.HasOne(d => d.Lastupdateuser)
+                    .WithMany(p => p.CategoryLastupdateuser)
+                    .HasForeignKey(d => d.LastupdateuserId)
+                    .HasConstraintName("FK_CATEGORY_LASTUPDATEUSER");
+
+                entity.HasOne(d => d.StatusNavigation)
+                    .WithMany(p => p.Category)
+                    .HasForeignKey(d => d.Status)
+                    .OnDelete(DeleteBehavior.ClientSetNull)
+                    .HasConstraintName("FK_CATEGORY_STATUS");
+            });
+
+            modelBuilder.Entity<Chain>(entity =>
+            {
+                entity.ToTable("CHAIN", "CARDIX");
+
+                entity.HasIndex(e => e.InsertuserId)
+                    .HasName("IX_INSERTUSER_ID");
+
+                entity.HasIndex(e => e.LastupdateuserId)
+                    .HasName("IX_LASTUPDATEUSER_ID");
+
+                entity.HasIndex(e => e.Status)
+                    .HasName("IX_STATUS");
+
+                entity.Property(e => e.ChainId).HasColumnName("CHAIN_ID");
+
+                entity.Property(e => e.Insertdate)
+                    .HasColumnName("INSERTDATE")
+                    .HasColumnType("datetime");
+
+                entity.Property(e => e.InsertuserId).HasColumnName("INSERTUSER_ID");
+
+                entity.Property(e => e.Lastupdatedate)
+                    .HasColumnName("LASTUPDATEDATE")
+                    .HasColumnType("datetime");
+
+                entity.Property(e => e.LastupdateuserId).HasColumnName("LASTUPDATEUSER_ID");
+
+                entity.Property(e => e.Name)
+                    .IsRequired()
+                    .HasColumnName("NAME")
+                    .HasMaxLength(40);
+
+                entity.Property(e => e.Status).HasColumnName("STATUS");
+
+                entity.HasOne(d => d.Insertuser)
+                    .WithMany(p => p.ChainInsertuser)
+                    .HasForeignKey(d => d.InsertuserId)
+                    .OnDelete(DeleteBehavior.ClientSetNull)
+                    .HasConstraintName("FK_CARDIX.CHAIN_CARDIX.USER_INSERTUSER_ID");
+
+                entity.HasOne(d => d.Lastupdateuser)
+                    .WithMany(p => p.ChainLastupdateuser)
+                    .HasForeignKey(d => d.LastupdateuserId)
+                    .HasConstraintName("FK_CARDIX.CHAIN_CARDIX.USER_LASTUPDATEUSER_ID");
+
+                entity.HasOne(d => d.StatusNavigation)
+                    .WithMany(p => p.Chain)
+                    .HasForeignKey(d => d.Status)
+                    .OnDelete(DeleteBehavior.ClientSetNull)
+                    .HasConstraintName("FK_CARDIX.CHAIN_CARDIX.CONSTANT_STATUS");
             });
 
             modelBuilder.Entity<Commission>(entity =>
@@ -607,7 +720,7 @@ namespace Verisoft.EntityLibrary
 
                 entity.Property(e => e.Fax)
                     .HasColumnName("FAX")
-                    .HasMaxLength(10);
+                    .HasMaxLength(30);
 
                 entity.Property(e => e.Firstname)
                     .HasColumnName("FIRSTNAME")
@@ -639,7 +752,7 @@ namespace Verisoft.EntityLibrary
 
                 entity.Property(e => e.Phone)
                     .HasColumnName("PHONE")
-                    .HasMaxLength(10);
+                    .HasMaxLength(30);
 
                 entity.Property(e => e.Postcode)
                     .HasColumnName("POSTCODE")
@@ -655,7 +768,8 @@ namespace Verisoft.EntityLibrary
 
                 entity.Property(e => e.Taxnumber)
                     .HasColumnName("TAXNUMBER")
-                    .HasColumnType("char(10)");
+                    .HasMaxLength(10)
+                    .IsUnicode(false);
 
                 entity.Property(e => e.Taxoffice)
                     .HasColumnName("TAXOFFICE")
@@ -976,8 +1090,9 @@ namespace Verisoft.EntityLibrary
                     .HasColumnName("ACCOUNT_NUMBER")
                     .HasMaxLength(50);
 
+                entity.Property(e => e.ChainId).HasColumnName("CHAIN_ID");
+
                 entity.Property(e => e.Dba)
-                    .IsRequired()
                     .HasColumnName("DBA")
                     .HasMaxLength(40);
 
@@ -1000,14 +1115,16 @@ namespace Verisoft.EntityLibrary
                 entity.Property(e => e.Mcc)
                     .IsRequired()
                     .HasColumnName("MCC")
-                    .HasColumnType("char(4)");
+                    .HasMaxLength(4)
+                    .IsUnicode(false);
 
                 entity.Property(e => e.Mcg).HasColumnName("MCG");
 
                 entity.Property(e => e.MerchantCode)
                     .IsRequired()
                     .HasColumnName("MERCHANT_CODE")
-                    .HasColumnType("char(15)");
+                    .HasMaxLength(15)
+                    .IsUnicode(false);
 
                 entity.Property(e => e.Message)
                     .HasColumnName("MESSAGE")
@@ -1036,6 +1153,11 @@ namespace Verisoft.EntityLibrary
 
                 entity.Property(e => e.Status).HasColumnName("STATUS");
 
+                entity.HasOne(d => d.Chain)
+                    .WithMany(p => p.Merchant)
+                    .HasForeignKey(d => d.ChainId)
+                    .HasConstraintName("FK_MERCHANT_CHAIN");
+
                 entity.HasOne(d => d.Insertuser)
                     .WithMany(p => p.MerchantInsertuser)
                     .HasForeignKey(d => d.InsertuserId)
@@ -1050,13 +1172,11 @@ namespace Verisoft.EntityLibrary
                 entity.HasOne(d => d.McgNavigation)
                     .WithMany(p => p.Merchant)
                     .HasForeignKey(d => d.Mcg)
-                    .OnDelete(DeleteBehavior.ClientSetNull)
                     .HasConstraintName("FK_MERCHANT_MERCHANT_CATEGORY_GROUP");
 
                 entity.HasOne(d => d.PaymentDelayType)
                     .WithMany(p => p.MerchantPaymentDelayType)
                     .HasForeignKey(d => d.PaymentDelayTypeId)
-                    .OnDelete(DeleteBehavior.ClientSetNull)
                     .HasConstraintName("FK_MERCHANT_PAYMENT_DELAY_TYPE");
 
                 entity.HasOne(d => d.StatusNavigation)
@@ -1123,6 +1243,91 @@ namespace Verisoft.EntityLibrary
                     .HasForeignKey(d => d.Status)
                     .OnDelete(DeleteBehavior.ClientSetNull)
                     .HasConstraintName("FK_MERCHANT_CATEGORY_GROUP_STATUS");
+            });
+
+            modelBuilder.Entity<MerchantProduct>(entity =>
+            {
+                entity.HasKey(e => new { e.MerchantId, e.CategoryId, e.ProductId });
+
+                entity.ToTable("MERCHANT_PRODUCT", "CARDIX");
+
+                entity.HasIndex(e => e.CategoryId)
+                    .HasName("IX_CATEGORY_ID");
+
+                entity.HasIndex(e => e.InsertuserId)
+                    .HasName("IX_INSERTUSER_ID");
+
+                entity.HasIndex(e => e.LastupdateuserId)
+                    .HasName("IX_LASTUPDATEUSER_ID");
+
+                entity.HasIndex(e => e.MerchantId)
+                    .HasName("IX_MERCHANT_ID");
+
+                entity.HasIndex(e => e.ProductId)
+                    .HasName("IX_PRODUCT_ID");
+
+                entity.Property(e => e.MerchantId).HasColumnName("MERCHANT_ID");
+
+                entity.Property(e => e.CategoryId).HasColumnName("CATEGORY_ID");
+
+                entity.Property(e => e.ProductId).HasColumnName("PRODUCT_ID");
+
+                entity.Property(e => e.Insertdate)
+                    .HasColumnName("INSERTDATE")
+                    .HasColumnType("datetime");
+
+                entity.Property(e => e.InsertuserId).HasColumnName("INSERTUSER_ID");
+
+                entity.Property(e => e.Lastupdatedate)
+                    .HasColumnName("LASTUPDATEDATE")
+                    .HasColumnType("datetime");
+
+                entity.Property(e => e.LastupdateuserId).HasColumnName("LASTUPDATEUSER_ID");
+
+                entity.Property(e => e.Price).HasColumnName("PRICE");
+
+                entity.HasOne(d => d.Category)
+                    .WithMany(p => p.MerchantProduct)
+                    .HasForeignKey(d => d.CategoryId)
+                    .HasConstraintName("FK_CARDIX.MERCHANT_PRODUCT_CARDIX.CATEGORY_CATEGORY_ID");
+
+                entity.HasOne(d => d.Insertuser)
+                    .WithMany(p => p.MerchantProductInsertuser)
+                    .HasForeignKey(d => d.InsertuserId)
+                    .OnDelete(DeleteBehavior.ClientSetNull)
+                    .HasConstraintName("FK_CARDIX.MERCHANT_PRODUCT_CARDIX.USER_INSERTUSER_ID");
+
+                entity.HasOne(d => d.Lastupdateuser)
+                    .WithMany(p => p.MerchantProductLastupdateuser)
+                    .HasForeignKey(d => d.LastupdateuserId)
+                    .HasConstraintName("FK_CARDIX.MERCHANT_PRODUCT_CARDIX.USER_LASTUPDATEUSER_ID");
+
+                entity.HasOne(d => d.Merchant)
+                    .WithMany(p => p.MerchantProduct)
+                    .HasForeignKey(d => d.MerchantId)
+                    .HasConstraintName("FK_CARDIX.MERCHANT_PRODUCT_CARDIX.MERCHANT_MERCHANT_ID");
+
+                entity.HasOne(d => d.Product)
+                    .WithMany(p => p.MerchantProduct)
+                    .HasForeignKey(d => d.ProductId)
+                    .HasConstraintName("FK_CARDIX.MERCHANT_PRODUCT_CARDIX.PRODUCT_PRODUCT_ID");
+            });
+
+            modelBuilder.Entity<MigrationHistory>(entity =>
+            {
+                entity.HasKey(e => new { e.MigrationId, e.ContextKey });
+
+                entity.ToTable("__MigrationHistory");
+
+                entity.Property(e => e.MigrationId).HasMaxLength(150);
+
+                entity.Property(e => e.ContextKey).HasMaxLength(300);
+
+                entity.Property(e => e.Model).IsRequired();
+
+                entity.Property(e => e.ProductVersion)
+                    .IsRequired()
+                    .HasMaxLength(32);
             });
 
             modelBuilder.Entity<NetworkMessages>(entity =>
@@ -1408,6 +1613,84 @@ namespace Verisoft.EntityLibrary
                     .HasConstraintName("FK_PERMISSION_PROPERTY_STATUS");
             });
 
+            modelBuilder.Entity<Product>(entity =>
+            {
+                entity.ToTable("PRODUCT", "CARDIX");
+
+                entity.Property(e => e.ProductId).HasColumnName("PRODUCT_ID");
+
+                entity.Property(e => e.Calorie).HasColumnName("CALORIE");
+
+                entity.Property(e => e.CategoryId).HasColumnName("CATEGORY_ID");
+
+                entity.Property(e => e.Displayorder).HasColumnName("DISPLAYORDER");
+
+                entity.Property(e => e.Insertdate)
+                    .HasColumnName("INSERTDATE")
+                    .HasColumnType("datetime");
+
+                entity.Property(e => e.InsertuserId).HasColumnName("INSERTUSER_ID");
+
+                entity.Property(e => e.Lastupdatedate)
+                    .HasColumnName("LASTUPDATEDATE")
+                    .HasColumnType("datetime");
+
+                entity.Property(e => e.LastupdateuserId).HasColumnName("LASTUPDATEUSER_ID");
+
+                entity.Property(e => e.Name)
+                    .IsRequired()
+                    .HasColumnName("NAME")
+                    .HasMaxLength(50);
+
+                entity.Property(e => e.Picture)
+                    .HasColumnName("PICTURE")
+                    .HasMaxLength(250);
+
+                entity.Property(e => e.Price).HasColumnName("PRICE");
+
+                entity.Property(e => e.ProductCode)
+                    .IsRequired()
+                    .HasColumnName("PRODUCT_CODE")
+                    .HasMaxLength(50);
+
+                entity.Property(e => e.ShortName)
+                    .IsRequired()
+                    .HasColumnName("SHORT_NAME")
+                    .HasMaxLength(25);
+
+                entity.Property(e => e.Status).HasColumnName("STATUS");
+
+                entity.Property(e => e.TaxRate).HasColumnName("TAX_RATE");
+
+                entity.Property(e => e.Upc)
+                    .IsRequired()
+                    .HasColumnName("UPC")
+                    .HasMaxLength(12);
+
+                entity.HasOne(d => d.Category)
+                    .WithMany(p => p.Product)
+                    .HasForeignKey(d => d.CategoryId)
+                    .OnDelete(DeleteBehavior.ClientSetNull)
+                    .HasConstraintName("FK_PRODUCT_CATEGORY");
+
+                entity.HasOne(d => d.Insertuser)
+                    .WithMany(p => p.ProductInsertuser)
+                    .HasForeignKey(d => d.InsertuserId)
+                    .OnDelete(DeleteBehavior.ClientSetNull)
+                    .HasConstraintName("FK_PRODUCT_INSERTUSER");
+
+                entity.HasOne(d => d.Lastupdateuser)
+                    .WithMany(p => p.ProductLastupdateuser)
+                    .HasForeignKey(d => d.LastupdateuserId)
+                    .HasConstraintName("FK_PRODUCT_LASTUPDATEUSER");
+
+                entity.HasOne(d => d.StatusNavigation)
+                    .WithMany(p => p.Product)
+                    .HasForeignKey(d => d.Status)
+                    .OnDelete(DeleteBehavior.ClientSetNull)
+                    .HasConstraintName("FK_PRODUCT_STATUS");
+            });
+
             modelBuilder.Entity<ResponseCodes>(entity =>
             {
                 entity.HasKey(e => e.ResponseCodeId);
@@ -1587,7 +1870,8 @@ namespace Verisoft.EntityLibrary
                 entity.Property(e => e.Mcc)
                     .IsRequired()
                     .HasColumnName("MCC")
-                    .HasColumnType("char(4)");
+                    .HasMaxLength(4)
+                    .IsUnicode(false);
 
                 entity.Property(e => e.Mcg).HasColumnName("MCG");
 
@@ -1771,19 +2055,22 @@ namespace Verisoft.EntityLibrary
                 entity.Property(e => e.AcquirerMerchantNo)
                     .IsRequired()
                     .HasColumnName("ACQUIRER_MERCHANT_NO")
-                    .HasColumnType("char(15)");
+                    .HasMaxLength(15)
+                    .IsUnicode(false);
 
                 entity.Property(e => e.AcquirerTerminalCode)
                     .IsRequired()
                     .HasColumnName("ACQUIRER_TERMINAL_CODE")
-                    .HasColumnType("char(8)");
+                    .HasMaxLength(8)
+                    .IsUnicode(false);
 
                 entity.Property(e => e.BrandShare).HasColumnName("BRAND_SHARE");
 
                 entity.Property(e => e.DefaultCurrency)
                     .IsRequired()
                     .HasColumnName("DEFAULT_CURRENCY")
-                    .HasColumnType("char(3)");
+                    .HasMaxLength(3)
+                    .IsUnicode(false);
 
                 entity.Property(e => e.DoktorPosKdvOrani)
                     .HasColumnName("DOKTOR_POS_KDV_ORANI")
@@ -1808,7 +2095,8 @@ namespace Verisoft.EntityLibrary
                 entity.Property(e => e.Mcc)
                     .IsRequired()
                     .HasColumnName("MCC")
-                    .HasColumnType("char(4)");
+                    .HasMaxLength(4)
+                    .IsUnicode(false);
 
                 entity.Property(e => e.Mcg).HasColumnName("MCG");
 
@@ -1820,7 +2108,8 @@ namespace Verisoft.EntityLibrary
                 entity.Property(e => e.MerchantPhone)
                     .IsRequired()
                     .HasColumnName("MERCHANT_PHONE")
-                    .HasColumnType("char(10)");
+                    .HasMaxLength(10)
+                    .IsUnicode(false);
 
                 entity.Property(e => e.MerchantSlipAddress)
                     .IsRequired()
@@ -1843,41 +2132,48 @@ namespace Verisoft.EntityLibrary
 
                 entity.Property(e => e.Rfu)
                     .HasColumnName("RFU")
-                    .HasColumnType("char(1)");
+                    .HasMaxLength(1)
+                    .IsUnicode(false);
 
                 entity.Property(e => e.SocialSecurityNumber)
                     .IsRequired()
                     .HasColumnName("SOCIAL_SECURITY_NUMBER")
-                    .HasColumnType("char(11)");
+                    .HasMaxLength(11)
+                    .IsUnicode(false);
 
                 entity.Property(e => e.Status).HasColumnName("STATUS");
 
                 entity.Property(e => e.Taxnumber)
                     .IsRequired()
                     .HasColumnName("TAXNUMBER")
-                    .HasColumnType("char(10)");
+                    .HasMaxLength(10)
+                    .IsUnicode(false);
 
                 entity.Property(e => e.Taxoffice)
                     .IsRequired()
                     .HasColumnName("TAXOFFICE")
-                    .HasColumnType("char(20)");
+                    .HasMaxLength(20)
+                    .IsUnicode(false);
 
                 entity.Property(e => e.Tcc)
                     .IsRequired()
                     .HasColumnName("TCC")
-                    .HasColumnType("char(2)");
+                    .HasMaxLength(2)
+                    .IsUnicode(false);
 
                 entity.Property(e => e.TerminalAutorisationPhone)
                     .IsRequired()
                     .HasColumnName("TERMINAL_AUTORISATION_PHONE")
-                    .HasColumnType("char(10)");
+                    .HasMaxLength(10)
+                    .IsUnicode(false);
 
                 entity.Property(e => e.TerminalId).HasColumnName("TERMINAL_ID");
 
                 entity.Property(e => e.TerminalSupportPhone)
                     .IsRequired()
                     .HasColumnName("TERMINAL_SUPPORT_PHONE")
-                    .HasColumnType("char(10)");
+                    .HasMaxLength(10)
+                    .IsUnicode(false);
 
                 entity.HasOne(d => d.Acquirer)
                     .WithMany(p => p.TerminalAcquirerMap)
@@ -1911,6 +2207,7 @@ namespace Verisoft.EntityLibrary
                 entity.HasOne(d => d.StatusNavigation)
                     .WithMany(p => p.TerminalAcquirerMapStatusNavigation)
                     .HasForeignKey(d => d.Status)
+                    .OnDelete(DeleteBehavior.ClientSetNull)
                     .HasConstraintName("FK_TERMINAL_ACQUIRER_MAP_STATUS");
 
                 entity.HasOne(d => d.Terminal)
