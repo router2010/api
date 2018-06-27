@@ -32,9 +32,6 @@ namespace TmsWebAPI.Controllers
 
             return Ok(merchantproducts);
 
-            // return Ok(merchantproducts.ToList());
-            // return Ok(merchantproducts.ToGridModel());
-
         }
 
         [HttpGet("{id:int}")]
