@@ -10,6 +10,7 @@ using Verisoft.Modules.Services.EmvProfile;
 using Verisoft.Modules.Services.Issuer;
 using Verisoft.Modules.Services.Log;
 using Verisoft.Modules.Services.Merchant;
+using Verisoft.Modules.Services.MerchantProduct;
 using Verisoft.Modules.Services.NetworkMessage;
 using Verisoft.Modules.Services.Permission;
 using Verisoft.Modules.Services.Repository;
@@ -39,6 +40,7 @@ namespace Verisoft.Modules.Services.UnitOfWork
         ICAPublicKeyRepository CaPublicKeyRepository { get; }
         ICurrencyRepository CurrencyRepository { get; }
         ILogRepository LogRepository { get; }
+        IMerchantProductRepository MerchantProductRepository { get; }
 
 
         IGenericRepository<T> Repository<T>() where T : class;

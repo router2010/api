@@ -1,5 +1,4 @@
-﻿using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using TmsWebAPI.Extensions.Log;
 using TmsWebAPI.Models.Log;
 using Verisoft.Applications.BackOffice.Models;
@@ -8,7 +7,7 @@ using Verisoft.Modules.Services.UnitOfWork;
 namespace TmsWebAPI.Controllers
 {
     [Route("api/[controller]")]
-    [Authorize]
+    //[Authorize]
     public class LogController : BaseController
     {
         private readonly IUnitOfWork _unitOfWork;

@@ -1,5 +1,4 @@
-﻿using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using TmsWebAPI.Extensions.Constant;
 using Verisoft.Applications.BackOffice.Models;
 using Verisoft.Applications.BackOffice.Models.Constant;
@@ -9,7 +8,7 @@ using Verisoft.Modules.Services.UnitOfWork;
 namespace TmsWebAPI.Controllers
 {
     [Route("api/[controller]")]
-    [Authorize]
+    //[Authorize]
     public class ConstantController : BaseController
     {
         private readonly IUnitOfWork _unitOfWork;

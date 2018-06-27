@@ -13,15 +13,16 @@ namespace Verisoft.Modules.Services.MerchantProduct.Atom
 
         }
 
-        public PagedList<MerchantProductModel> GetAllMerchantCategory(int pageIndex = 0, int pageSize = int.MaxValue, int merchantId = 0)
+        public PagedList<MerchantProductModel> GetAllMerchantCategory(int merchantId=0, int categoryId=0, int displayOrder = 0, int pageIndex = 0, string name=null, string picture = null,int pageSize = int.MaxValue)
         {
             var query = (from merchantProduct in Context.MerchantProduct
                          join category in Context.Category on merchantProduct.CategoryId equals category.CategoryId
                          where merchantProduct.MerchantId == merchantId
                          select new MerchantProductModel
                          {
+                             MerchantId= merchantProduct.MerchantId,
                              CategoryId = category.CategoryId,
-                             Name  = category.Name,
+                             Name = category.Name,
                              Displayorder = category.Displayorder,
                              Picture = category.Picture
                          }).OrderByDescending(r => r.CategoryId);

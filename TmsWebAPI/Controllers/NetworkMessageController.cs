@@ -1,5 +1,4 @@
-﻿using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using Verisoft.Applications.BackOffice.Models;
 using Verisoft.Applications.BackOffice.Models.NetworkMessage;
 using Verisoft.Modules.Services.UnitOfWork;
@@ -7,7 +6,7 @@ using Verisoft.Modules.Services.UnitOfWork;
 namespace TmsWebAPI.Controllers
 {
     [Route("api/[controller]")]
-    [Authorize]
+    //[Authorize]
     public class NetworkMessageController : BaseController
     {
         private readonly IUnitOfWork _unitOfWork;

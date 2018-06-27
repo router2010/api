@@ -5,7 +5,6 @@ namespace TmsWebAPI.Controllers
 {
     public class BaseController : Controller
     {
-
         public override void OnActionExecuting(ActionExecutingContext filterContext)
         {
             base.OnActionExecuting(filterContext);

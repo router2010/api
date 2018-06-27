@@ -1,5 +1,4 @@
 ﻿using CommonTypes;
-using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using TmsWebAPI.Extensions.Commission;
 using TmsWebAPI.Extensions.ContactInfo;
@@ -17,7 +16,7 @@ using Verisoft.Modules.Services.UnitOfWork;
 namespace TmsWebAPI.Controllers
 {
     [Route("api/[controller]/")]
-    [Authorize]
+    //[Authorize]
     public class TerminalController : BaseController
     {
         private readonly IUnitOfWork _unitOfWork;

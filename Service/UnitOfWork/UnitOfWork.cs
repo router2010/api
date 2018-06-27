@@ -24,6 +24,8 @@ using Verisoft.Modules.Services.Log;
 using Verisoft.Modules.Services.Log.Atom;
 using Verisoft.Modules.Services.Merchant;
 using Verisoft.Modules.Services.Merchant.Atom;
+using Verisoft.Modules.Services.MerchantProduct;
+using Verisoft.Modules.Services.MerchantProduct.Atom;
 using Verisoft.Modules.Services.NetworkMessage;
 using Verisoft.Modules.Services.NetworkMessage.Atom;
 using Verisoft.Modules.Services.Permission;
@@ -62,6 +64,7 @@ namespace Verisoft.Modules.Services.UnitOfWork
         private ICAPublicKeyRepository _caPublicKeyRepository;
         private ICurrencyRepository _currencyRepository;
         private ILogRepository _logRepository;
+        private IMerchantProductRepository _merchantProductRepository;
 
         //private IPermissionPropertyRepository _permissionPropertyRepository;
         //private IResponseDataRepository _responseDataRepository;
@@ -87,6 +90,8 @@ namespace Verisoft.Modules.Services.UnitOfWork
         public ILogRepository LogRepository { get { return _logRepository ?? (_logRepository = new LogService(context)); } }
 
         public INetworkMessageRepository NetworkMessageRepository { get { return _networkMessageRespository ?? (_networkMessageRespository = new NetworkMessageService(context)); } }
+
+        public IMerchantProductRepository MerchantProductRepository { get { return _merchantProductRepository ?? (_merchantProductRepository = new MerchantProductService(context)); } }
 
         public UnitOfWork()
         {

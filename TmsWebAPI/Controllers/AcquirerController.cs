@@ -5,7 +5,6 @@ using Verisoft.Modules.Services.UnitOfWork;
 using Verisoft.CommonModules.CommonTypes;
 using Verisoft.EntityLibrary.Model;
 using TmsWebAPI.Extensions.Acquirer;
-using Microsoft.AspNetCore.Authorization;
 
 namespace TmsWebAPI.Controllers
 {

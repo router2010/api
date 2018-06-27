@@ -2,7 +2,7 @@
 
 namespace TmsWebAPI.Controllers
 {
-    public class CategoryController : Controller
+    public class CategoryController : BaseController
     {
       
     }
