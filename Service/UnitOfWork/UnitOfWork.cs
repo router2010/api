@@ -8,6 +8,8 @@ using Verisoft.Modules.Services.BIN_;
 using Verisoft.Modules.Services.BIN_.Atom;
 using Verisoft.Modules.Services.CAPublicKeys;
 using Verisoft.Modules.Services.CAPublicKeys.Atom;
+using Verisoft.Modules.Services.Category;
+using Verisoft.Modules.Services.Category.Atom;
 using Verisoft.Modules.Services.Commission;
 using Verisoft.Modules.Services.Commission.Atom;
 using Verisoft.Modules.Services.Communication;
@@ -30,6 +32,8 @@ using Verisoft.Modules.Services.NetworkMessage;
 using Verisoft.Modules.Services.NetworkMessage.Atom;
 using Verisoft.Modules.Services.Permission;
 using Verisoft.Modules.Services.Permission.Atom;
+using Verisoft.Modules.Services.Product;
+using Verisoft.Modules.Services.Product.Atom;
 using Verisoft.Modules.Services.Repository;
 using Verisoft.Modules.Services.Terminal;
 using Verisoft.Modules.Services.Terminal.Atom;
@@ -65,6 +69,8 @@ namespace Verisoft.Modules.Services.UnitOfWork
         private ICurrencyRepository _currencyRepository;
         private ILogRepository _logRepository;
         private IMerchantProductRepository _merchantProductRepository;
+        private ICategoryRepository _categoryRepository;
+        private IProductRepository _productRepository;
 
         //private IPermissionPropertyRepository _permissionPropertyRepository;
         //private IResponseDataRepository _responseDataRepository;
@@ -92,6 +98,10 @@ namespace Verisoft.Modules.Services.UnitOfWork
         public INetworkMessageRepository NetworkMessageRepository { get { return _networkMessageRespository ?? (_networkMessageRespository = new NetworkMessageService(context)); } }
 
         public IMerchantProductRepository MerchantProductRepository { get { return _merchantProductRepository ?? (_merchantProductRepository = new MerchantProductService(context)); } }
+
+        public ICategoryRepository CategoryRepository { get { return _categoryRepository ?? (_categoryRepository = new CategoryService(context)); } }
+
+        public IProductRepository ProductRepository { get { return _productRepository ?? (_productRepository = new ProductService(context)); } }
 
         public UnitOfWork()
         {

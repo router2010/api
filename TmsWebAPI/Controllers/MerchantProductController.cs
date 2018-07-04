@@ -31,7 +31,6 @@ namespace TmsWebAPI.Controllers
                 displayOrder: model.Displayorder);
 
             return Ok(merchantproducts);
-
         }
 
         [HttpGet("{id:int}")]
@@ -82,8 +81,5 @@ namespace TmsWebAPI.Controllers
 
             return BadRequest(model);
         }
-
-
-
     }
 }

@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 
 namespace Verisoft.EntityLibrary.Model
+
 {
     public partial class Constant
     {
@@ -38,6 +39,8 @@ namespace Verisoft.EntityLibrary.Model
             ResponseData = new HashSet<ResponseData>();
             TerminalAcquirerMapBrandShareNavigation = new HashSet<TerminalAcquirerMap>();
             TerminalAcquirerMapStatusNavigation = new HashSet<TerminalAcquirerMap>();
+            TerminalDeviceDeviceTypeNavigation = new HashSet<TerminalDevice>();
+            TerminalDeviceStatusNavigation = new HashSet<TerminalDevice>();
             TerminalModel = new HashSet<Terminal>();
             TerminalPaymentDelayType = new HashSet<Terminal>();
             TerminalStatusNavigation = new HashSet<Terminal>();
@@ -91,6 +94,8 @@ namespace Verisoft.EntityLibrary.Model
         public ICollection<ResponseData> ResponseData { get; set; }
         public ICollection<TerminalAcquirerMap> TerminalAcquirerMapBrandShareNavigation { get; set; }
         public ICollection<TerminalAcquirerMap> TerminalAcquirerMapStatusNavigation { get; set; }
+        public ICollection<TerminalDevice> TerminalDeviceDeviceTypeNavigation { get; set; }
+        public ICollection<TerminalDevice> TerminalDeviceStatusNavigation { get; set; }
         public ICollection<Terminal> TerminalModel { get; set; }
         public ICollection<Terminal> TerminalPaymentDelayType { get; set; }
         public ICollection<Terminal> TerminalStatusNavigation { get; set; }

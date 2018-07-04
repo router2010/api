@@ -52,7 +52,9 @@ namespace Verisoft.EntityLibrary
         public virtual DbSet<ResponseData> ResponseData { get; set; }
         public virtual DbSet<Terminal> Terminal { get; set; }
         public virtual DbSet<TerminalAcquirerMap> TerminalAcquirerMap { get; set; }
+        public virtual DbSet<TerminalDevice> TerminalDevice { get; set; }
         public virtual DbSet<User> User { get; set; }
+
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -170,6 +172,9 @@ namespace Verisoft.EntityLibrary
             {
                 entity.ToTable("BIN", "CARDIX");
 
+                entity.HasIndex(e => e.Status)
+                    .HasName("IX_STATUS");
+
                 entity.Property(e => e.BinId).HasColumnName("BIN_ID");
 
                 entity.Property(e => e.AcquirerId).HasColumnName("ACQUIRER_ID");
@@ -257,8 +262,7 @@ namespace Verisoft.EntityLibrary
                 entity.HasOne(d => d.StatusNavigation)
                     .WithMany(p => p.BinStatusNavigation)
                     .HasForeignKey(d => d.Status)
-                    .OnDelete(DeleteBehavior.ClientSetNull)
-                    .HasConstraintName("FK_BIN_STATUS");
+                    .HasConstraintName("FK_CARDIX.BIN_CARDIX.CONSTANT_STATUS");
             });
 
             modelBuilder.Entity<CaPublicKeys>(entity =>
@@ -2048,6 +2052,9 @@ namespace Verisoft.EntityLibrary
             {
                 entity.ToTable("TERMINAL_ACQUIRER_MAP", "CARDIX");
 
+                entity.HasIndex(e => e.Status)
+                    .HasName("IX_STATUS");
+
                 entity.Property(e => e.TerminalAcquirerMapId).HasColumnName("TERMINAL_ACQUIRER_MAP_ID");
 
                 entity.Property(e => e.AcquirerId).HasColumnName("ACQUIRER_ID");
@@ -2215,6 +2222,56 @@ namespace Verisoft.EntityLibrary
                     .HasForeignKey(d => d.TerminalId)
                     .OnDelete(DeleteBehavior.ClientSetNull)
                     .HasConstraintName("FK_TERMINAL_ACQUIRER_MAP_TERMINAL");
+            });
+
+            modelBuilder.Entity<TerminalDevice>(entity =>
+            {
+                entity.ToTable("TERMINAL_DEVICE", "CARDIX");
+
+                entity.HasIndex(e => e.DeviceType)
+                    .HasName("IX_DEVICE_TYPE");
+
+                entity.HasIndex(e => e.Status)
+                    .HasName("IX_STATUS");
+
+                entity.HasIndex(e => e.TerminalId)
+                    .HasName("IX_TERMINAL_ID");
+
+                entity.Property(e => e.TerminalDeviceId).HasColumnName("TERMINAL_DEVICE_ID");
+
+                entity.Property(e => e.DeviceSerialNo).HasColumnName("DEVICE_SERIAL_NO");
+
+                entity.Property(e => e.DeviceType).HasColumnName("DEVICE_TYPE");
+
+                entity.Property(e => e.Insertdate)
+                    .HasColumnName("INSERTDATE")
+                    .HasColumnType("datetime");
+
+                entity.Property(e => e.Lastupdatedate)
+                    .HasColumnName("LASTUPDATEDATE")
+                    .HasColumnType("datetime");
+
+                entity.Property(e => e.Status).HasColumnName("STATUS");
+
+                entity.Property(e => e.TerminalId).HasColumnName("TERMINAL_ID");
+
+                entity.HasOne(d => d.DeviceTypeNavigation)
+                    .WithMany(p => p.TerminalDeviceDeviceTypeNavigation)
+                    .HasForeignKey(d => d.DeviceType)
+                    .OnDelete(DeleteBehavior.ClientSetNull)
+                    .HasConstraintName("FK_CARDIX.TERMINAL_DEVICE_CARDIX.CONSTANT_DEVICE_TYPE");
+
+                entity.HasOne(d => d.StatusNavigation)
+                    .WithMany(p => p.TerminalDeviceStatusNavigation)
+                    .HasForeignKey(d => d.Status)
+                    .OnDelete(DeleteBehavior.ClientSetNull)
+                    .HasConstraintName("FK_CARDIX.TERMINAL_DEVICE_CARDIX.CONSTANT_STATUS");
+
+                entity.HasOne(d => d.Terminal)
+                    .WithMany(p => p.TerminalDevice)
+                    .HasForeignKey(d => d.TerminalId)
+                    .OnDelete(DeleteBehavior.ClientSetNull)
+                    .HasConstraintName("FK_CARDIX.TERMINAL_DEVICE_CARDIX.TERMINAL_TERMINAL_ID");
             });
 
             modelBuilder.Entity<User>(entity =>
