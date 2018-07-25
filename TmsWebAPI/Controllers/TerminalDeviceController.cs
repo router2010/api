@@ -22,7 +22,7 @@ namespace TmsWebAPI.Controllers
             var terminal = _unitOfWork.TerminalRepository.GetTerminalByTerminalCodeAndSerialNo(terminalCode, serialNo);
 
             if (terminal == null)
-                return BadRequest();
+                return Ok("No Active Terminal");
 
             var terminalDevice = terminal.TerminalDevice.Where(x => x.DeviceType == deviceType && x.DeviceSerialNo == deviceSerialNo).FirstOrDefault();
 

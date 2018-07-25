@@ -68,14 +68,28 @@ namespace Verisoft.Modules.Services.Terminal.Atom
         {
             var terminal = Context.Terminal
                 .Include(p => p.TerminalDevice)
-                .Include(p => p.TerminalAcquirerMap).ThenInclude(s => s.Acquirer)
+                //.Include(p => p.TerminalAcquirerMap).ThenInclude(s => s.Acquirer)
                 .Where(r => r.TerminalCode == terminalCode && r.SerialNo == serialNo && r.Status == 1).FirstOrDefault();
 
-            if (terminal == null)
-                terminal = Context.Terminal
-                .Include(p => p.TerminalDevice)
-                .Include(p => p.TerminalAcquirerMap).ThenInclude(s => s.Acquirer)
-                .Where(r => r.TerminalCode == terminalCode && r.SerialNo == serialNo).FirstOrDefault();
+            if (terminal != null)
+            {
+                var mapQuery = (from terminalAcquirer in Context.TerminalAcquirerMap
+                                where terminalAcquirer.TerminalId == terminal.TerminalId && terminalAcquirer.AcquirerTerminalCode == terminalCode
+                                select terminalAcquirer).OrderByDescending(r => r.TerminalAcquirerMapId);
+
+                terminal.TerminalAcquirerMap = mapQuery.ToList();
+
+                var acquirerQuery = (from Acquirer in Context.Acquirer
+                                     where Acquirer.AcquirerId == terminal.TerminalAcquirerMap.FirstOrDefault().AcquirerId
+                                     select Acquirer);
+
+                terminal.TerminalAcquirerMap.FirstOrDefault().Acquirer = acquirerQuery.FirstOrDefault();
+            }
+
+            //else if (terminal == null)
+            //    terminal = Context.Terminal
+            //    .Include(p => p.TerminalAcquirerMap).ThenInclude(s => s.Acquirer)
+            //    .Where(r => r.TerminalCode == terminalCode && r.SerialNo == serialNo).FirstOrDefault();
            
             return terminal;
         }
