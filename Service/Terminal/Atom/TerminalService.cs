@@ -66,10 +66,18 @@ namespace Verisoft.Modules.Services.Terminal.Atom
 
         public EntityLibrary.Model.Terminal GetTerminalByTerminalCodeAndSerialNo(string terminalCode, string serialNo)
         {
-            return Context.Terminal
+            var terminal = Context.Terminal
+                .Include(p => p.TerminalDevice)
+                .Include(p => p.TerminalAcquirerMap).ThenInclude(s => s.Acquirer)
+                .Where(r => r.TerminalCode == terminalCode && r.SerialNo == serialNo && r.Status == 1).FirstOrDefault();
+
+            if (terminal == null)
+                terminal = Context.Terminal
                 .Include(p => p.TerminalDevice)
                 .Include(p => p.TerminalAcquirerMap).ThenInclude(s => s.Acquirer)
                 .Where(r => r.TerminalCode == terminalCode && r.SerialNo == serialNo).FirstOrDefault();
+           
+            return terminal;
         }
     }
 }
