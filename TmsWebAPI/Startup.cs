@@ -108,6 +108,7 @@ namespace TmsWebAPI
                 });
 
 
+            services.Configure<SmtpSettings>(Configuration.GetSection("SmtpSettings"));
 
             services.AddAutoMapper();
 

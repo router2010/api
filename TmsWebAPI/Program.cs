@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Hosting;
 using System;
 using Microsoft.Extensions.Logging;
 using NLog.Web;
-
+using System.IO;
 
 namespace TmsWebAPI
 {
@@ -23,6 +23,9 @@ namespace TmsWebAPI
                 logging.SetMinimumLevel(LogLevel.Trace);
             })
             .UseNLog()  // NLog: setup NLog for Dependency injection
+            .UseKestrel()
+            .UseContentRoot(Directory.GetCurrentDirectory())
+             .UseIISIntegration()
             .Build();
     }
 }

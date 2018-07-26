@@ -11,7 +11,7 @@ using TmsWebAPI.Models.Transaction;
 namespace TmsWebAPI.Controllers
 {
     [Route("api/[controller]")]
-    public class MailSenderController : Controller
+    public class MailSenderController : BaseController
     {
          private SmtpSettings _smtpSettings { get; set; }
 
