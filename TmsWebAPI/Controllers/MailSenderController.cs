@@ -1,27 +1,43 @@
-﻿using System;
+﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Options;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Net;
 using System.Net.Mail;
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.Extensions.Options;
+using TmsWebAPI.Extensions.Currency;
 using TmsWebAPI.Infrastructure;
 using TmsWebAPI.Models.Transaction;
+using Verisoft.Applications.BackOffice.Models;
+using Verisoft.Applications.BackOffice.Models.Acquirer;
+using Verisoft.Applications.BackOffice.Models.Currency;
+using Verisoft.CommonModules.CommonTypes;
+using Verisoft.EntityLibrary.Model;
+using Verisoft.Modules.Services.UnitOfWork;
 
 namespace TmsWebAPI.Controllers
 {
     [Route("api/[controller]")]
+    //[Authorize]
     public class MailSenderController : BaseController
     {
-         private SmtpSettings _smtpSettings { get; set; }
+        private readonly IUnitOfWork _unitOfWork;
+        private SmtpSettings _smtpSettings { get; set; }
 
-        public MailSenderController(IOptions<SmtpSettings> smtpSettings)
+        public MailSenderController(IUnitOfWork unitOfWork, IOptions<SmtpSettings> smtpSettings)
         {
+            _unitOfWork = unitOfWork;
             _smtpSettings = smtpSettings.Value;
         }
 
+        [HttpGet]
+        public IActionResult MailSender(DataSourceRequest command, AcquirerSearchModel model)
+        {
+            return Ok();
+        }
+
         [HttpPost]
-        public IActionResult Post(TransactionModel model, string receiverEmailAddress, string password)
+        public IActionResult Create([FromBody]TransactionModel model, string receiverEmailAddress, string password)
         {
             if (password != "Verisoft1881")
                 return Unauthorized();
@@ -49,7 +65,7 @@ namespace TmsWebAPI.Controllers
             htmlTemplate = htmlTemplate.Replace("@Model.ResponseCode", model.ResponseCode);
             htmlTemplate = htmlTemplate.Replace("@Model.ResultofResponseCode", model.ResponseCode);
 
-            var smtp = new EmailSender(_smtpSettings)
+            var smtp = new Infrastructure.EmailSender(_smtpSettings)
             {
                 Enablessl = _smtpSettings.SSLUsage,
                 Ishtml = true,
@@ -72,7 +88,6 @@ namespace TmsWebAPI.Controllers
                 return new StatusCodeResult((int)HttpStatusCode.InternalServerError);
             }
         }
-
 
         [HttpPost]
         public IActionResult EOD([FromBody]EODModel model)
@@ -107,7 +122,7 @@ namespace TmsWebAPI.Controllers
 
             htmlTemplate = htmlTemplate.Replace("@Model.Body", eodTr);
 
-            var smtp = new EmailSender(_smtpSettings)
+            var smtp = new Infrastructure.EmailSender(_smtpSettings)
             {
                 Enablessl = _smtpSettings.SSLUsage,
                 Ishtml = true,
