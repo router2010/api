@@ -25,3 +25,12 @@ D:\Projects\CardIxTmsWebAPI\EntityLibrary\obj\Debug\netcoreapp2.0\EntityLibrary.
 D:\Projects\CardIxTmsWebAPI\EntityLibrary\obj\Debug\netcoreapp2.0\EntityLibrary.AssemblyInfo.cs
 D:\Projects\CardIxTmsWebAPI\EntityLibrary\obj\Debug\netcoreapp2.0\Verisoft.EntityLibrary.dll
 D:\Projects\CardIxTmsWebAPI\EntityLibrary\obj\Debug\netcoreapp2.0\Verisoft.EntityLibrary.pdb
+C:\Users\Recep\Desktop\Project\tms-web-api\EntityLibrary\bin\Debug\netcoreapp2.0\Verisoft.EntityLibrary.deps.json
+C:\Users\Recep\Desktop\Project\tms-web-api\EntityLibrary\bin\Debug\netcoreapp2.0\Verisoft.EntityLibrary.dll
+C:\Users\Recep\Desktop\Project\tms-web-api\EntityLibrary\bin\Debug\netcoreapp2.0\Verisoft.EntityLibrary.pdb
+C:\Users\Recep\Desktop\Project\tms-web-api\EntityLibrary\obj\Debug\netcoreapp2.0\EntityLibrary.csprojAssemblyReference.cache
+C:\Users\Recep\Desktop\Project\tms-web-api\EntityLibrary\obj\Debug\netcoreapp2.0\EntityLibrary.csproj.CoreCompileInputs.cache
+C:\Users\Recep\Desktop\Project\tms-web-api\EntityLibrary\obj\Debug\netcoreapp2.0\EntityLibrary.AssemblyInfoInputs.cache
+C:\Users\Recep\Desktop\Project\tms-web-api\EntityLibrary\obj\Debug\netcoreapp2.0\EntityLibrary.AssemblyInfo.cs
+C:\Users\Recep\Desktop\Project\tms-web-api\EntityLibrary\obj\Debug\netcoreapp2.0\Verisoft.EntityLibrary.dll
+C:\Users\Recep\Desktop\Project\tms-web-api\EntityLibrary\obj\Debug\netcoreapp2.0\Verisoft.EntityLibrary.pdb

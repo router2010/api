@@ -17,7 +17,6 @@ namespace Verisoft.Applications.BackOffice.Models.Constant
         public string CONSTANT_DISPLAY { get; set; }
 
         [DisplayName("Display order")]
-        [UIHint("Int32Nullable")]
         public int? DISPLAYORDER { get; set; }
 
         public string PAGE_TITLE { get; set; }

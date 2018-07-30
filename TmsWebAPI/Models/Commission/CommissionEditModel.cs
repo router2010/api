@@ -23,7 +23,6 @@ namespace Verisoft.Applications.BackOffice.Models.Commission
 
         public string BRAND_NAME { get; set; }
 
-        [UIHint("DecimalNullable")]
         public decimal? THRESHOLD { get; set; }
 
         public IList<ProductTypeEditModel> ProductTypes { get; set; }
@@ -37,7 +36,6 @@ namespace Verisoft.Applications.BackOffice.Models.Commission
 
         public string PRODUCT_TYPE_NAME { get; set; }
 
-        [UIHint("DecimalNullable")]
         public decimal? COMMISSION_RATE { get; set; }
     }
 }

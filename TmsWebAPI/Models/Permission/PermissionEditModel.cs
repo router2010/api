@@ -27,7 +27,6 @@ namespace Verisoft.Applications.BackOffice.Models.Permission
         public string NAME { get; set; }
 
         [DisplayName("Display order")]
-        [UIHint("Int32Nullable")]
         public int? DISPLAYORDER { get; set; }
 
         public IList<PermissionPropertyEditModel> PERMISSION_PROPERTIES { get; set; }

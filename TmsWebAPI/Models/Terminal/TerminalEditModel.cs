@@ -72,11 +72,9 @@ namespace Verisoft.Applications.BackOffice.Models.Terminal
         public string MESSAGE { get; set; }
 
         [DisplayName("Between")]
-        [UIHint("DateNullable")]
         public DateTime? STARTDATE { get; set; }
 
         [DisplayName("Between")]
-        [UIHint("DateNullable")]
         public DateTime? ENDDATE { get; set; }
 
         [DisplayName("Terminal Model")]
@@ -249,26 +247,21 @@ namespace Verisoft.Applications.BackOffice.Models.Terminal
         //public int? MAXIMUM_CONTACT_STATISTICS_INFORMATION_ACCUMULATION { get; set; }
 
         [DisplayName("Max. Transaction Count in Batch")]
-        [UIHint("Int32Nullable")]
         public int? MAX_TRANSACTION_COUNT_IN_BATCH { get; set; }
 
         [DisplayName("Daily End Of Day")]
         public bool AUTOMATIC_EOD { get; set; }
         
         [DisplayName("Daily End Of Day Time")]
-        [UIHint("TimeNullable")]
         public TimeSpan? AUTOMATIC_EOD_TIME { get; set; }
 
         [DisplayName("Daily End Of Day Handshake Try Count")]
-        [UIHint("Int32Nullable")]
         public int? AUTO_EOD_MAX_HANDSHALE_TRY_COUNT { get; set; }
 
         [DisplayName("Daily End Of Day Handshake Period")]
-        [UIHint("Int32Nullable")]
         public int? AUTO_EOD_MAX_HANDSHALE_PERIOD { get; set; }
 
         [DisplayName("Waiting Time After Manual End of Day")]
-        [UIHint("Int32Nullable")]
         public int? WAITING_TIME_AFTER_MANUAL_EOD { get; set; }
 
         [DisplayName("TMK ID Prefix")]

@@ -71,7 +71,6 @@ namespace Verisoft.Applications.BackOffice.Models.EmvProfile
         public string TERMINAL_APPLICATION_VERSION_NUMBER { get; set; }
 
         [DisplayName("EMV Terminal Floor Limit")]
-        [UIHint("DecimalNullable")]
         public decimal? EMV_TERMINAL_FLOOR_LIMIT { get; set; }
 
         [DisplayName("Application Selection Indicator")]

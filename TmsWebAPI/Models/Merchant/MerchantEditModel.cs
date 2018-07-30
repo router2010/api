@@ -50,9 +50,7 @@ namespace Verisoft.Applications.BackOffice.Models.Merchant
         public string MESSAGE { get; set; }
 
         [DisplayName("Between")]
-        [UIHint("DateNullable")]
         public DateTime? STARTDATE { get; set; }
-        [UIHint("DateNullable")]
         public DateTime? ENDDATE { get; set; }
 
         [DisplayName("Else")]
@@ -63,7 +61,6 @@ namespace Verisoft.Applications.BackOffice.Models.Merchant
 
         public IList<SelectListItem> PAYMENT_DELAY_TYPE_LIST { get; set; }
 
-        [UIHint("Int32Nullable")]
         public int? PAYMENT_TYPE_VALUE { get; set; }
 
         [DisplayName("A/C #")]
