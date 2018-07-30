@@ -43,9 +43,6 @@ namespace TmsWebAPI.Controllers
                 _unitOfWork.Commit(3); //TODO: UserID dinamik yapılacak.
             }
 
-
-            var terminalAcquirerMaps = terminal.TerminalAcquirerMap.Where(x => x.Status == (int)Enums.TerminalAcquirerStatus.Active).ToList();
-
             VTermModel vtermModel = new VTermModel
             {
                 RFU = "3132333435363738",
@@ -53,7 +50,7 @@ namespace TmsWebAPI.Controllers
                 STAN = string.IsNullOrEmpty(terminal.Stan) ? "000000" : terminal.Stan.PadLeft(6, '0'),
             };
 
-            foreach (var item in terminalAcquirerMaps)
+            foreach (var item in terminal.TerminalAcquirerMap)
             {
                 vtermModel.TerminalAcquirerModels.Add(new TerminalAcquirerModel
                 {
