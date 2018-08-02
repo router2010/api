@@ -1,0 +1,18 @@
+﻿using System.Collections.Generic;
+
+namespace TmsWebAPI.Models.VTermModel
+{
+    public class VTermModel
+    {
+        public VTermModel()
+        {
+            TerminalAcquirerModels = new List<TerminalAcquirerModel>();
+        }
+        public string RFU { get; set; }
+        public string BATCHNO { get; set; }
+        public string STAN { get; set; }
+
+        public IList<TerminalAcquirerModel> TerminalAcquirerModels { get; set; }
+
+    }
+}

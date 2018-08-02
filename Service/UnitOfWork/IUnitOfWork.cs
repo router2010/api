@@ -2,6 +2,7 @@
 using System;
 using Verisoft.Modules.Services.BIN_;
 using Verisoft.Modules.Services.CAPublicKeys;
+using Verisoft.Modules.Services.Category;
 using Verisoft.Modules.Services.Commission;
 using Verisoft.Modules.Services.Communication;
 using Verisoft.Modules.Services.Constant;
@@ -13,6 +14,7 @@ using Verisoft.Modules.Services.Merchant;
 using Verisoft.Modules.Services.MerchantProduct;
 using Verisoft.Modules.Services.NetworkMessage;
 using Verisoft.Modules.Services.Permission;
+using Verisoft.Modules.Services.Product;
 using Verisoft.Modules.Services.Repository;
 using Verisoft.Modules.Services.Terminal;
 using Verisoft.Modules.Services.TerminalAcquirer;
@@ -41,7 +43,8 @@ namespace Verisoft.Modules.Services.UnitOfWork
         ICurrencyRepository CurrencyRepository { get; }
         ILogRepository LogRepository { get; }
         IMerchantProductRepository MerchantProductRepository { get; }
-
+        ICategoryRepository CategoryRepository { get; }
+        IProductRepository ProductRepository { get; }
 
         IGenericRepository<T> Repository<T>() where T : class;
         ServicePrimitiveResponse Commit(int userId);

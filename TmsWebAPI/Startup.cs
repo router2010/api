@@ -1,11 +1,13 @@
 ﻿using AutoMapper;
-using Log;
+//using Log;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.IdentityModel.Tokens;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Serialization;
 using Security.Bearer.Helpers;
 using Swashbuckle.AspNetCore.Swagger;
 using System;
@@ -98,7 +100,16 @@ namespace TmsWebAPI
                     policy => policy.RequireClaim("MembershipId"));
             });
 
-            services.AddMvc();
+            services.AddMvc()
+                .AddJsonOptions(options =>
+                {
+                    options.SerializerSettings.NullValueHandling = NullValueHandling.Ignore;
+                    options.SerializerSettings.ContractResolver = new DefaultContractResolver();
+                });
+
+            services.AddOptions();
+            services.Configure<SmtpSettings>(Configuration.GetSection("SmtpSettings"));
+
             services.AddAutoMapper();
 
             // Register the Swagger generator, defining 1 or more Swagger documents
@@ -137,12 +148,12 @@ namespace TmsWebAPI
             services.AddScoped<IEmvProfileRepository, EmvProfileService>();
             services.AddScoped<IIssuerRepository, IssuerService>();
             services.AddScoped<IMerchantRepository, MerchantService>();
-            services.AddScoped<INetworkMessageRepository, NetworkMessageService>(); 
+            services.AddScoped<INetworkMessageRepository, NetworkMessageService>();
             services.AddScoped<IPermissionRepository, PermissionService>();
             services.AddScoped<IResponseCodeRepository, ResponseCodeService>();
             services.AddScoped<IResponseDataRepository, ResponseDataService>();
             services.AddScoped<ILogRepository, LogService>();
-            services.AddSingleton<ILogger, NLogLogger>();
+            //services.AddSingleton<ILogger, NLogLogger>();
 
         }
 
@@ -150,11 +161,11 @@ namespace TmsWebAPI
         // This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
         public void Configure(IApplicationBuilder app, IHostingEnvironment env)
         {
-            if (env.IsDevelopment())
-            {
-                app.UseDeveloperExceptionPage();
-            }
-          
+            //if (env.IsDevelopment())
+            //{
+            app.UseDeveloperExceptionPage();
+            //}
+
             app.UseStaticFiles();
             app.UseAuthentication();
 

@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 
 namespace Verisoft.EntityLibrary.Model
+
 {
     public partial class Terminal
     {
@@ -9,6 +10,7 @@ namespace Verisoft.EntityLibrary.Model
         {
             ResponseData = new HashSet<ResponseData>();
             TerminalAcquirerMap = new HashSet<TerminalAcquirerMap>();
+            TerminalDevice = new HashSet<TerminalDevice>();
         }
 
         public int TerminalId { get; set; }
@@ -96,5 +98,6 @@ namespace Verisoft.EntityLibrary.Model
         public Constant StatusNavigation { get; set; }
         public ICollection<ResponseData> ResponseData { get; set; }
         public ICollection<TerminalAcquirerMap> TerminalAcquirerMap { get; set; }
+        public ICollection<TerminalDevice> TerminalDevice { get; set; }
     }
 }

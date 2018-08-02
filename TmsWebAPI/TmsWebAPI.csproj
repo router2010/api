@@ -3,6 +3,8 @@
   <PropertyGroup>
     <TargetFramework>netcoreapp2.1</TargetFramework>
     <UserSecretsId>9b98899a-0d89-48b6-ad6f-a66039e6da01</UserSecretsId>
+    <RuntimeFrameworkName>Microsoft.AspNetCore.App</RuntimeFrameworkName>
+    <RuntimeFrameworkVersion>2.1</RuntimeFrameworkVersion>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
@@ -10,7 +12,10 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Folder Include="wwwroot\" />
+    <Compile Remove="wwwroot\**" />
+    <Content Remove="wwwroot\**" />
+    <EmbeddedResource Remove="wwwroot\**" />
+    <None Remove="wwwroot\**" />
   </ItemGroup>
 
   <ItemGroup>
@@ -29,7 +34,6 @@
   <ItemGroup>
     <ProjectReference Include="..\CommonType\CommonType.csproj" />
     <ProjectReference Include="..\EntityLibrary\EntityLibrary.csproj" />
-    <ProjectReference Include="..\Log\Log.csproj" />
     <ProjectReference Include="..\Security.Bearer.Helpers\Security.Bearer.Helpers.csproj" />
     <ProjectReference Include="..\Service\Service.csproj" />
 	<PackageReference Include="AutoMapper.Extensions.Microsoft.DependencyInjection" Version="4.0.0" />

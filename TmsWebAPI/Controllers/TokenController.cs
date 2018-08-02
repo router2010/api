@@ -1,5 +1,5 @@
 ﻿using CommonModules.CommonType;
-using Log;
+//using Log;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Security.Bearer.Helpers;
@@ -13,12 +13,12 @@ namespace TmsWebAPI.Controllers
     public class TokenController : Controller
     {
         private readonly IUnitOfWork _unitOfWork;
-        private readonly ILogger _logger;
+        //private readonly ILogger _logger;
 
-        public TokenController(IUnitOfWork unitOfWork, ILogger logger)
+        public TokenController(IUnitOfWork unitOfWork/*, ILogger logger*/)
         {
             _unitOfWork = unitOfWork;
-            _logger = logger;
+            //_logger = logger;
         }
 
         [HttpPost]
