@@ -2,12 +2,12 @@
 {
     public class ProductModel
     {
-        public int CategoryId { get; set; }
-        public string CategoryName { get; set; }
-        public int ProductId { get; set; }
-        public string ProductName { get; set; }
-        public string ProductShortName { get; set; }
-        public decimal Price { get; set; }
-        public string Picture { get; set; }
+        public int categoryId { get; set; }
+        public string categoryName { get; set; }
+        public int productId { get; set; }
+        public string productName { get; set; }
+        public string productShortName { get; set; }
+        public decimal price { get; set; }
+        public string picture { get; set; }
     }
 }

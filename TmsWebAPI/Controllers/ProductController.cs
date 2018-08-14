@@ -30,7 +30,7 @@ namespace TmsWebAPI.Controllers
             {
                 foreach (var item in products)
                 {
-                    item.Picture = string.Format($"http://cardixtms.verisoft.com/Content/Files/Images/" + item.Picture);
+                    item.picture = string.Format($"http://cardixtms.verisoft.com/Content/Files/Images/" + item.picture);
                 }
             }
 

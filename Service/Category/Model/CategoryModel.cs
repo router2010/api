@@ -2,9 +2,9 @@
 {
     public class CategoryModel
     {
-        public int CategoryId { get; set; }
-        public string Name { get; set; }
-        public string Picture { get; set; }
-        public int Displayorder { get; set; }
+        public int categoryId { get; set; }
+        public string name { get; set; }
+        public string picture { get; set; }
+        public int displayorder { get; set; }
     }
 }
