@@ -1,7 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using System.Linq;
 using Verisoft.Applications.BackOffice.Models;
-using Verisoft.Modules.Services.Product.Model;
 using Verisoft.Modules.Services.UnitOfWork;
 
 namespace TmsWebAPI.Controllers
