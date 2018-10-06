@@ -27,11 +27,11 @@ namespace Verisoft.Modules.Services.Category.Atom
                          group category by category into category
                          select new CategoryModel
                          {
-                             CategoryId = category.Key.CategoryId,
-                             Name = category.Key.Name,
-                             Displayorder = category.Key.Displayorder,
-                             Picture = category.Key.Picture,
-                         }).OrderByDescending(r => r.CategoryId);
+                             categoryId = category.Key.CategoryId,
+                             name = category.Key.Name,
+                             displayorder = category.Key.Displayorder,
+                             picture = category.Key.Picture,
+                         }).OrderByDescending(r => r.categoryId);
 
             return new PagedList<CategoryModel>(query, pageIndex, pageSize);
         }

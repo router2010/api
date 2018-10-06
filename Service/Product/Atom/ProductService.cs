@@ -27,14 +27,14 @@ namespace Verisoft.Modules.Services.Product.Atom
                          where merchantCategory.CategoryId == categoryId && terminal.TerminalCode == terminalCode
                          select new ProductModel
                          {
-                             CategoryId = category.CategoryId,
-                             CategoryName = category.Name,
-                             ProductId = product.ProductId,
-                             ProductName = product.Name,
-                             ProductShortName = product.ShortName,
-                             Price = merchantCategory.Price,
-                             Picture = product.Picture,
-                         }).OrderByDescending(r => r.CategoryId);
+                             categoryId = category.CategoryId,
+                             categoryName = category.Name,
+                             productId = product.ProductId,
+                             productName = product.Name,
+                             productShortName = product.ShortName,
+                             price = merchantCategory.Price,
+                             picture = product.Picture,
+                         }).OrderByDescending(r => r.categoryId);
 
             return new PagedList<ProductModel>(query, pageIndex, pageSize);
         }
