@@ -93,6 +93,5 @@ namespace TmsWebAPI.Controllers
             }
             return BadRequest(model);
         }
-       
     }
 }

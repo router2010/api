@@ -1,6 +1,7 @@
 ﻿using CommonTypes;
 using Microsoft.AspNetCore.Mvc;
 using System;
+using System.Net;
 using TmsWebAPI.Models.Sms;
 using Verisoft.EntityLibrary.Model;
 using Verisoft.Modules.Services.UnitOfWork;
@@ -54,7 +55,7 @@ namespace TmsWebAPI.Controllers
             }
             catch (Exception e)
             {
-                return BadRequest(e.Message);
+                return new StatusCodeResult((int)HttpStatusCode.InternalServerError);
             }
         }
     }

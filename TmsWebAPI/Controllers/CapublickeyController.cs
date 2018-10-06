@@ -68,7 +68,6 @@ namespace TmsWebAPI.Controllers
 
             }
             return BadRequest(model);
-
         }
 
         [HttpPut("{id:int}")]
@@ -93,7 +92,6 @@ namespace TmsWebAPI.Controllers
 
             }
             return BadRequest(model);
-
         }
     }
 }

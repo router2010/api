@@ -55,9 +55,7 @@ namespace TmsWebAPI.Controllers
 
                 var servicePrimitiveResponse = _unitOfWork.Commit(UserProfile.Current.UserID);
                 if (servicePrimitiveResponse.ResponseCode == ResponseCode.SUCCESSFUL)
-                {
                     return Issuer(issuer.IssuerId);
-                }
             }
             return BadRequest(model);
         }
@@ -75,9 +73,8 @@ namespace TmsWebAPI.Controllers
 
             var servicePrimitiveResponse = _unitOfWork.Commit(UserProfile.Current.UserID);
             if (servicePrimitiveResponse.ResponseCode == ResponseCode.SUCCESSFUL)
-            {
                 return Issuer(issuer.InsertuserId);
-            }
+
             return BadRequest();
         }
     }

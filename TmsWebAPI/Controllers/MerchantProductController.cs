@@ -54,10 +54,7 @@ namespace TmsWebAPI.Controllers
 
                 var servicePrimitiveResponse = _unitOfWork.Commit(UserProfile.Current.UserID);
                 if (servicePrimitiveResponse.ResponseCode == ResponseCode.SUCCESSFUL)
-                {
                     return MerchantProduct(merchantproduct.MerchantId);
-                }
-                //ErrorNotification(servicePrimitiveResponse.InnerException.Message);
             }
             return BadRequest(model);
         }
@@ -75,9 +72,7 @@ namespace TmsWebAPI.Controllers
 
             var servicePrimitiveResponse = _unitOfWork.Commit(UserProfile.Current.UserID);
             if (servicePrimitiveResponse.ResponseCode == ResponseCode.SUCCESSFUL)
-            {
                 return MerchantProduct(merchantproduct.MerchantId);
-            }
 
             return BadRequest(model);
         }

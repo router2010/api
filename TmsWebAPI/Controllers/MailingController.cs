@@ -26,7 +26,6 @@ namespace TmsWebAPI.Controllers
                 level: model.LEVEL);
 
             return Ok(logs.ToGridModel());
-
         }
     }
 }

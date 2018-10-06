@@ -51,10 +51,7 @@ namespace TmsWebAPI.Controllers
                 _unitOfWork.Repository<Communication>().Add(communication);
                 var servicePrimitiveResponse = _unitOfWork.Commit(UserProfile.Current.UserID);
                 if (servicePrimitiveResponse.ResponseCode == ResponseCode.SUCCESSFUL)
-                {
                     return Communication(communication.CommunicationId);
-                }
-
             }
             return BadRequest(model);
         }
