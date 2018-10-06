@@ -1,5 +1,4 @@
 ﻿using FluentValidation.Attributes;
-using System.ComponentModel;
 using Verisoft.Applications.BackOffice.Validator.PermissionProperty;
 
 namespace Verisoft.Applications.BackOffice.Models.PermissionProperty
@@ -11,7 +10,6 @@ namespace Verisoft.Applications.BackOffice.Models.PermissionProperty
 
         public int PERMISSION_ID { get; set; }
 
-        [DisplayName("Name")]
         public string NAME { get; set; }
 
         public string VALUE { get; set; }

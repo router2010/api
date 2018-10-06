@@ -46,7 +46,7 @@ namespace Verisoft.Modules.Services.UnitOfWork
 {
     public class UnitOfWork : IUnitOfWork
     {
-        private readonly TmsContext context;
+        private readonly TmsContext _context;
 
         private readonly Dictionary<Type, object> repositories = new Dictionary<Type, object>();
 
@@ -76,36 +76,36 @@ namespace Verisoft.Modules.Services.UnitOfWork
         //private IResponseDataRepository _responseDataRepository;
         //private IContactInfoRepository _contactInfoRepository;
 
-        public IUserRepository UserRepository { get { return _userRepository ?? (_userRepository = new UserService(context)); } }
-        public IMerchantRepository MerchantRepository { get { return _merchantRepository ?? (_merchantRepository = new MerchantService(context)); } }
-        public ICommissionRepository CommissionRepository { get { return _commissionRepository ?? (_commissionRepository = new CommissionService(context)); } }
-        public ITerminalRepository TerminalRepository { get { return _terminalRepository ?? (_terminalRepository = new TerminalService(context)); } }
-        public ITerminalAcquirerRepository TerminalAcquirerRepository { get { return _terminalAcquirerRepository ?? (_terminalAcquirerRepository = new TerminalAcquirerService(context)); } }
-        public IAcquirerRepository AcquirerRepository { get { return _acquirerRepository ?? (_acquirerRepository = new AcquirerService(context)); } }
-        public IPermissionRepository PermissionRepository { get { return _permissionRepository ?? (_permissionRepository = new PermissionService(context)); } }
-        public IPermissionDataRepository PermissionDataRepository { get { return _permissionDataRepository ?? (_permissionDataRepository = new PermissionDataService(context)); } }
-        public IBinRepository BinRepository { get { return _binRepository ?? (_binRepository = new BinService(context)); } }
-        public IConstantRepository ConstantRepository { get { return _constantRepository ?? (_constantRepository = new ConstantService(context)); } }
-        public IIssuerRepository IssuerRepository { get { return _issuerRepository ?? (_issuerRepository = new IssuerService(context)); } }
-        public ICommunicationRepository CommunicationRepository { get { return _communicationRepository ?? (_communicationRepository = new CommunicationService(context)); } }
-        public IEmvProfileRepository EmvProfileRepository { get { return _emvProfileRepository ?? (_emvProfileRepository = new EmvProfileService(context)); } }
-        public IMerchantCategoryCodeRepository MerchantCategoryCodeRepository { get { return _merchantCategoryCodeRepository ?? (_merchantCategoryCodeRepository = new MerchantCategoryCodeService(context)); } }
-        public ICAPublicKeyRepository CaPublicKeyRepository { get { return _caPublicKeyRepository ?? (_caPublicKeyRepository = new CAPublicKeyService(context)); } }
-        public ICurrencyRepository CurrencyRepository { get { return _currencyRepository ?? (_currencyRepository = new CurrencyService(context)); } }
+        public IUserRepository UserRepository { get { return _userRepository ?? (_userRepository = new UserService(_context)); } }
+        public IMerchantRepository MerchantRepository { get { return _merchantRepository ?? (_merchantRepository = new MerchantService(_context)); } }
+        public ICommissionRepository CommissionRepository { get { return _commissionRepository ?? (_commissionRepository = new CommissionService(_context)); } }
+        public ITerminalRepository TerminalRepository { get { return _terminalRepository ?? (_terminalRepository = new TerminalService(_context)); } }
+        public ITerminalAcquirerRepository TerminalAcquirerRepository { get { return _terminalAcquirerRepository ?? (_terminalAcquirerRepository = new TerminalAcquirerService(_context)); } }
+        public IAcquirerRepository AcquirerRepository { get { return _acquirerRepository ?? (_acquirerRepository = new AcquirerService(_context)); } }
+        public IPermissionRepository PermissionRepository { get { return _permissionRepository ?? (_permissionRepository = new PermissionService(_context)); } }
+        public IPermissionDataRepository PermissionDataRepository { get { return _permissionDataRepository ?? (_permissionDataRepository = new PermissionDataService(_context)); } }
+        public IBinRepository BinRepository { get { return _binRepository ?? (_binRepository = new BinService(_context)); } }
+        public IConstantRepository ConstantRepository { get { return _constantRepository ?? (_constantRepository = new ConstantService(_context)); } }
+        public IIssuerRepository IssuerRepository { get { return _issuerRepository ?? (_issuerRepository = new IssuerService(_context)); } }
+        public ICommunicationRepository CommunicationRepository { get { return _communicationRepository ?? (_communicationRepository = new CommunicationService(_context)); } }
+        public IEmvProfileRepository EmvProfileRepository { get { return _emvProfileRepository ?? (_emvProfileRepository = new EmvProfileService(_context)); } }
+        public IMerchantCategoryCodeRepository MerchantCategoryCodeRepository { get { return _merchantCategoryCodeRepository ?? (_merchantCategoryCodeRepository = new MerchantCategoryCodeService(_context)); } }
+        public ICAPublicKeyRepository CaPublicKeyRepository { get { return _caPublicKeyRepository ?? (_caPublicKeyRepository = new CAPublicKeyService(_context)); } }
+        public ICurrencyRepository CurrencyRepository { get { return _currencyRepository ?? (_currencyRepository = new CurrencyService(_context)); } }
 
-        public ILogRepository LogRepository { get { return _logRepository ?? (_logRepository = new LogService(context)); } }
+        public ILogRepository LogRepository { get { return _logRepository ?? (_logRepository = new LogService(_context)); } }
 
-        public INetworkMessageRepository NetworkMessageRepository { get { return _networkMessageRespository ?? (_networkMessageRespository = new NetworkMessageService(context)); } }
+        public INetworkMessageRepository NetworkMessageRepository { get { return _networkMessageRespository ?? (_networkMessageRespository = new NetworkMessageService(_context)); } }
 
-        public IMerchantProductRepository MerchantProductRepository { get { return _merchantProductRepository ?? (_merchantProductRepository = new MerchantProductService(context)); } }
+        public IMerchantProductRepository MerchantProductRepository { get { return _merchantProductRepository ?? (_merchantProductRepository = new MerchantProductService(_context)); } }
 
-        public ICategoryRepository CategoryRepository { get { return _categoryRepository ?? (_categoryRepository = new CategoryService(context)); } }
+        public ICategoryRepository CategoryRepository { get { return _categoryRepository ?? (_categoryRepository = new CategoryService(_context)); } }
 
-        public IProductRepository ProductRepository { get { return _productRepository ?? (_productRepository = new ProductService(context)); } }
+        public IProductRepository ProductRepository { get { return _productRepository ?? (_productRepository = new ProductService(_context)); } }
 
-        public UnitOfWork()
+        public UnitOfWork(TmsContext context)
         {
-            context = new TmsContext();
+            _context = context;
         }
 
         public IGenericRepository<T> Repository<T>() where T : class
@@ -115,7 +115,7 @@ namespace Verisoft.Modules.Services.UnitOfWork
             {
                 return repositories[typeof(T)] as IGenericRepository<T>;
             }
-            GenericRepository<T> repo = new GenericRepository<T>(context);
+            GenericRepository<T> repo = new GenericRepository<T>(_context);
             repositories.Add(typeof(T), repo);
             return repo;
         }
@@ -125,7 +125,7 @@ namespace Verisoft.Modules.Services.UnitOfWork
             ServicePrimitiveResponse primitiveResponse = new ServicePrimitiveResponse();
             try
             {
-                primitiveResponse.EntityPrimaryKey = context.SaveChanges().ToString();
+                primitiveResponse.EntityPrimaryKey = _context.SaveChanges().ToString();
                 primitiveResponse.ResponseCode = CommonModules.CommonTypes.ResponseCode.SUCCESSFUL;
             }
             //catch (DbEntityValidationException dbEx)
@@ -153,7 +153,7 @@ namespace Verisoft.Modules.Services.UnitOfWork
             {
                 if (disposing)
                 {
-                    context.Dispose();
+                    _context.Dispose();
                 }
             }
             this.disposed = true;

@@ -5,21 +5,9 @@ namespace Verisoft.EntityLibrary
 {
     public partial class TmsContext : DbContext
     {
-        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        public TmsContext(DbContextOptions<TmsContext> options) : base(options)
         {
-            if (!optionsBuilder.IsConfigured)
-            {
-                optionsBuilder.UseSqlServer(@"data source=212.174.107.55;initial catalog=CARDIXNET_TMS;persist security info=True;user id=sa;password=Wasd123Jkl456?;MultipleActiveResultSets=True;");
-            }
-        }
 
-        public TmsContext()
-        {
-        }
-
-        public TmsContext(DbContextOptions<TmsContext> options)
-            : base(options)
-        {
         }
 
         public virtual DbSet<Acquirer> Acquirer { get; set; }
@@ -54,7 +42,6 @@ namespace Verisoft.EntityLibrary
         public virtual DbSet<TerminalAcquirerMap> TerminalAcquirerMap { get; set; }
         public virtual DbSet<TerminalDevice> TerminalDevice { get; set; }
         public virtual DbSet<User> User { get; set; }
-
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
