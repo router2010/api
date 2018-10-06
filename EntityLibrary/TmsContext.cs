@@ -42,6 +42,8 @@ namespace Verisoft.EntityLibrary
         public virtual DbSet<TerminalAcquirerMap> TerminalAcquirerMap { get; set; }
         public virtual DbSet<TerminalDevice> TerminalDevice { get; set; }
         public virtual DbSet<User> User { get; set; }
+        public virtual DbSet<Sms> Sms { get; set; }
+
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -2261,6 +2263,11 @@ namespace Verisoft.EntityLibrary
                     .HasConstraintName("FK_CARDIX.TERMINAL_DEVICE_CARDIX.TERMINAL_TERMINAL_ID");
             });
 
+            modelBuilder.Entity<Sms>(entity =>
+            {
+                entity.ToTable("SMS", "NOTIFICATION");
+            });
+        
             modelBuilder.Entity<User>(entity =>
             {
                 entity.ToTable("USER", "CARDIX");

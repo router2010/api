@@ -49,6 +49,7 @@
 
   <ItemGroup>
     <Folder Include="Log\Model\" />
+    <Folder Include="Sms\" />
   </ItemGroup>
 
 </Project>

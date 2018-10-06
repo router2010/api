@@ -38,8 +38,12 @@
     <ProjectReference Include="..\Service\Service.csproj" />
 	  <PackageReference Include="AutoMapper.Extensions.Microsoft.DependencyInjection" Version="4.0.0" />
     <PackageReference Include="FluentValidation.AspNetCore" Version="7.6.0" />
-    <PackageReference Include="NLog.Web.AspNetCore" Version="4.5.4" />
+    <PackageReference Include="NLog.Web.AspNetCore" Version="4.7.0" />
     <PackageReference Include="Swashbuckle.AspNetCore" Version="2.5.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Extensions\Sms\" />
   </ItemGroup>
 
 </Project>

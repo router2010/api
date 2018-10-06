@@ -38,10 +38,20 @@ namespace TmsWebAPI.Controllers
             htmlTemplate = htmlTemplate.Replace("@Model.Batch", model.Batch);
             htmlTemplate = htmlTemplate.Replace("@Model.Stan", model.Stan);
             htmlTemplate = htmlTemplate.Replace("@Model.TerminalId", model.TerminalId);
+
+            if (!string.IsNullOrEmpty(model.InvoiceNumber))
+            {
+                string invoiceTemplate = "<tr style=\"height: 23px;\"><td style=\"height: 23px; width: 175px;\"> Invoice Number:</td><td style=\"height: 23px; width: 175px;\">" + model.InvoiceNumber + "</td></tr>";
+                htmlTemplate = htmlTemplate.Replace("@Model.InvoiceNumber", invoiceTemplate);
+            }
+            else
+                htmlTemplate = htmlTemplate.Replace("@Model.InvoiceNumber", string.Empty);
+
+
             htmlTemplate = htmlTemplate.Replace("@Model.TxType", model.TxType);
             htmlTemplate = htmlTemplate.Replace("@Model.TxResult", model.TxResult);
             htmlTemplate = htmlTemplate.Replace("@Model.TransactionAmount", model.TransactionAmount);
-            htmlTemplate = htmlTemplate.Replace("@Model.Curreny", model.Curreny);
+            htmlTemplate = htmlTemplate.Replace("@Model.Currency", model.Curreny);
             htmlTemplate = htmlTemplate.Replace("@Model.CardAppName", model.CardAppName);
             htmlTemplate = htmlTemplate.Replace("@Model.PAN", model.PAN);
             htmlTemplate = htmlTemplate.Replace("@Model.SwipeMode", model.SwipeMode);

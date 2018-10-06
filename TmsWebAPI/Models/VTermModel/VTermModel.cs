@@ -11,6 +11,7 @@ namespace TmsWebAPI.Models.VTermModel
         public string RFU { get; set; }
         public string BATCHNO { get; set; }
         public string STAN { get; set; }
+        public string EMAIL { get; set; }
 
         public IList<TerminalAcquirerModel> TerminalAcquirerModels { get; set; }
 
