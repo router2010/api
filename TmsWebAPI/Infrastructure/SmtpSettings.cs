@@ -8,5 +8,6 @@
         public string Password { get; set; }
         public string DisplayName { get; set; }
         public bool SSLUsage { get; set; }
+        public int SenderId { get; set; }
     }
 }

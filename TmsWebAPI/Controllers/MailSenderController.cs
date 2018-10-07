@@ -1,12 +1,11 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Options;
 using System;
-using System.Collections.Generic;
 using System.IO;
 using System.Net;
-using System.Net.Mail;
 using TmsWebAPI.Infrastructure;
 using TmsWebAPI.Models.Transaction;
+using Verisoft.Modules.Services.UnitOfWork;
 
 namespace TmsWebAPI.Controllers
 {
@@ -15,14 +14,16 @@ namespace TmsWebAPI.Controllers
     public class MailSenderController : BaseController
     {
         private SmtpSettings _smtpSettings { get; set; }
+        private readonly IUnitOfWork _unitOfWork;
 
-        public MailSenderController(IOptions<SmtpSettings> smtpSettings)
+        public MailSenderController(IOptions<SmtpSettings> smtpSettings, IUnitOfWork unitOfWork)
         {
             _smtpSettings = smtpSettings.Value;
+            _unitOfWork = unitOfWork;
         }
 
-        [HttpPost]
-        public IActionResult Purchase([FromBody]TransactionModel model, string receiverEmailAddress, string password)
+        [HttpPost("Purchase")]
+        public IActionResult Purchase(string receiverEmailAddress, string password, [FromBody]TransactionModel model)
         {
             if (password != "Verisoft1881")
                 return Unauthorized();
@@ -61,23 +62,22 @@ namespace TmsWebAPI.Controllers
             htmlTemplate = htmlTemplate.Replace("@Model.ResponseCode", model.ResponseCode);
             htmlTemplate = htmlTemplate.Replace("@Model.ResultofResponseCode", model.ResponseCode);
 
-            var smtp = new EmailSender(_smtpSettings)
+            Verisoft.EntityLibrary.Model.Email mail = new Verisoft.EntityLibrary.Model.Email
             {
-                Enablessl = _smtpSettings.SSLUsage,
-                Ishtml = true,
-                Subject = "Transaction Details",
-                Body = htmlTemplate,
-
-                To = new List<MailAddress>
-                {
-                    new MailAddress(receiverEmailAddress),
-                },
-                From = new MailAddress(_smtpSettings.EmailAddress, _smtpSettings.DisplayName)
+                EMAILSENDER_ID = _smtpSettings.SenderId,
+                PRIORITY = 1,
+                RECEIVER = receiverEmailAddress,
+                SUBJECT = "Transaction Details",
+                CONTENT = htmlTemplate,
+                STATUS = 0,
+                INSERTDATE = DateTime.Now
             };
+
+            _unitOfWork.Repository<Verisoft.EntityLibrary.Model.Email>().Add(mail);
             try
             {
-                smtp.Send();
-                return Ok();
+                _unitOfWork.Commit(3);
+                return Ok(mail.EMAIL_ID);
             }
             catch (Exception ex)
             {
@@ -85,7 +85,7 @@ namespace TmsWebAPI.Controllers
             }
         }
 
-        [HttpPost]
+        [HttpPost("EOD")]
         public IActionResult EOD([FromBody]EODModel model)
         {
             if (model.password != "Verisoft1881")
@@ -137,23 +137,22 @@ namespace TmsWebAPI.Controllers
             htmlTemplate = htmlTemplate.Replace("@Model.Body", eodTr);
             htmlTemplate = htmlTemplate.Replace("@Model.BottomMessage", bottomMessage);
 
-            var smtp = new EmailSender(_smtpSettings)
+            Verisoft.EntityLibrary.Model.Email mail = new Verisoft.EntityLibrary.Model.Email
             {
-                Enablessl = _smtpSettings.SSLUsage,
-                Ishtml = true,
-                Subject = "Transaction Details",
-                Body = htmlTemplate,
-
-                To = new List<MailAddress>
-                {
-                    new MailAddress(model.receiverEmailAddress)
-                },
-                From = new MailAddress(_smtpSettings.EmailAddress, _smtpSettings.DisplayName)
+                EMAILSENDER_ID = _smtpSettings.SenderId,
+                PRIORITY = 1,
+                RECEIVER = model.receiverEmailAddress,
+                SUBJECT = "Transaction Details",
+                CONTENT = htmlTemplate,
+                STATUS = 0,
+                INSERTDATE = DateTime.Now
             };
+
+            _unitOfWork.Repository<Verisoft.EntityLibrary.Model.Email>().Add(mail);
             try
             {
-                smtp.Send();
-                return Ok();
+                _unitOfWork.Commit(3);
+                return Ok(mail.EMAIL_ID);
             }
             catch (Exception ex)
             {

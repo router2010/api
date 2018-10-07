@@ -18,8 +18,8 @@ namespace TmsWebAPI.Controllers
         }
 
         [HttpPost]
-        [ProducesResponseType(201, Type = typeof(SmsModel))]
-        [ProducesResponseType(400)]
+        //[ProducesResponseType(201, Type = typeof(SmsModel))]
+        //[ProducesResponseType(400)]
         public IActionResult Create(string password, [FromBody] SmsModel model)
         {
             if (password != "Verisoft1881")

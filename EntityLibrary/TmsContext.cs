@@ -43,6 +43,7 @@ namespace Verisoft.EntityLibrary
         public virtual DbSet<TerminalDevice> TerminalDevice { get; set; }
         public virtual DbSet<User> User { get; set; }
         public virtual DbSet<Sms> Sms { get; set; }
+        public virtual DbSet<Email> Email { get; set; }
 
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -2267,7 +2268,12 @@ namespace Verisoft.EntityLibrary
             {
                 entity.ToTable("SMS", "NOTIFICATION");
             });
-        
+
+            modelBuilder.Entity<Email>(entity =>
+            {
+                entity.ToTable("EMAIL", "NOTIFICATION");
+            });
+
             modelBuilder.Entity<User>(entity =>
             {
                 entity.ToTable("USER", "CARDIX");
