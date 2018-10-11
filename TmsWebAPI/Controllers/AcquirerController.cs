@@ -5,6 +5,7 @@ using Verisoft.Modules.Services.UnitOfWork;
 using Verisoft.CommonModules.CommonTypes;
 using Verisoft.EntityLibrary.Model;
 using TmsWebAPI.Extensions.Acquirer;
+using System;
 
 namespace TmsWebAPI.Controllers
 {
@@ -22,6 +23,8 @@ namespace TmsWebAPI.Controllers
         [HttpGet]
         public IActionResult Acquirer(DataSourceRequest command, AcquirerSearchModel model)
         {
+            //throw new Exception("Exception");
+
             var acquirers = _unitOfWork.AcquirerRepository.GetAllAcquirer(
                 pageIndex: command.Page - 1,
                 pageSize: command.PageSize,
@@ -33,7 +36,6 @@ namespace TmsWebAPI.Controllers
 
             return Ok(acquirers.ToGridModel());
         }
-
 
         [HttpGet("{id:int}")]
         [ProducesResponseType(200, Type = typeof(Acquirer))]
@@ -69,14 +71,15 @@ namespace TmsWebAPI.Controllers
         {
             var acquirerEdit = _unitOfWork.Repository<Acquirer>().FindFirstBy(r => r.AcquirerId == id);
             if (acquirerEdit == null)
-                return BadRequest();
+                return NoContent();
 
             var acquirer = model.ToEntity(acquirerEdit);
             _unitOfWork.Repository<Acquirer>().Edit(acquirer);
 
             var servicePrimitiveResponse = _unitOfWork.Commit(UserProfile.Current.UserID);
             if (servicePrimitiveResponse.ResponseCode == ResponseCode.SUCCESSFUL)
-                return Acquirer(acquirer.AcquirerId);
+                //return Acquirer(acquirer.AcquirerId);
+                return Created(Url.RouteUrl(acquirer.AcquirerId), acquirer.AcquirerId);
 
             return BadRequest(model);
         }

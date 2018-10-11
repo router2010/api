@@ -9,12 +9,14 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.IdentityModel.Tokens;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Serialization;
+using NLog;
 using Security.Bearer.Helpers;
 using Swashbuckle.AspNetCore.Swagger;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using Microsoft.AspNetCore.Mvc;
 using TmsWebAPI.Infrastructure;
 using Verisoft.EntityLibrary;
 using Verisoft.Modules.Services;
@@ -55,9 +57,21 @@ namespace TmsWebAPI
 {
     public class Startup
     {
-        public Startup(IConfiguration configuration)
+        //private readonly int? _httpsPort;
+
+        public Startup(IConfiguration configuration, IHostingEnvironment env)
         {
             Configuration = configuration;
+
+            //if (env.IsDevelopment())
+            //{
+            //    var launchJsonConfig = new ConfigurationBuilder()
+            //        .SetBasePath(env.ContentRootPath)
+            //        .AddJsonFile("Properties\\launchsettings.json")
+            //        .Build();
+
+            //    _httpsPort = launchJsonConfig.GetValue<int>("iisSettings:iisExpress:sslPort");
+            //}
         }
 
         public IConfiguration Configuration { get; }
@@ -96,17 +110,25 @@ namespace TmsWebAPI
                        };
                    });
 
+            services.AddRouting(opt => opt.LowercaseUrls = true);
+
             services.AddAuthorization(options =>
             {
                 options.AddPolicy("Member", policy => policy.RequireClaim("MembershipId"));
             });
 
-            services.AddMvc()
-                .AddJsonOptions(options =>
-                {
-                    options.SerializerSettings.NullValueHandling = NullValueHandling.Ignore;
-                    options.SerializerSettings.ContractResolver = new DefaultContractResolver();
-                });
+            services.AddMvc(opt =>
+            {
+
+                //opt.SslPort = _httpsPort;
+                // Force the clients for https
+                //opt.Filters.Add(typeof(RequireHttpsAttribute));
+
+            }).AddJsonOptions(options =>
+            {
+                options.SerializerSettings.NullValueHandling = NullValueHandling.Ignore;
+                options.SerializerSettings.ContractResolver = new DefaultContractResolver();
+            });
 
             services.AddOptions();
             services.Configure<SmtpSettings>(Configuration.GetSection("SmtpSettings"));
@@ -154,7 +176,7 @@ namespace TmsWebAPI
             services.AddScoped<IResponseCodeRepository, ResponseCodeService>();
             services.AddScoped<IResponseDataRepository, ResponseDataService>();
             services.AddScoped<ILogRepository, LogService>();
-            //services.AddSingleton<ILogger, NLogLogger>();
+            services.AddSingleton<Log.ILogger, Log.NLogLogger>();
 
         }
 
@@ -179,6 +201,9 @@ namespace TmsWebAPI
             {
                 c.SwaggerEndpoint("/swagger/v1/swagger.json", "My API V1");
             });
+
+            var jsonExceptionMiddleware = new JsonExceptionMiddleware(app.ApplicationServices.GetRequiredService<IHostingEnvironment>(), app.ApplicationServices.GetRequiredService<Log.ILogger>());
+            app.UseExceptionHandler(new ExceptionHandlerOptions { ExceptionHandler = jsonExceptionMiddleware.Invoke });
 
             app.UseMvc(routes =>
             {

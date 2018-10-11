@@ -15,11 +15,13 @@ namespace TmsWebAPI.Controllers
     {
         private SmtpSettings _smtpSettings { get; set; }
         private readonly IUnitOfWork _unitOfWork;
+        private readonly Log.ILogger _logger;
 
-        public MailSenderController(IOptions<SmtpSettings> smtpSettings, IUnitOfWork unitOfWork)
+        public MailSenderController(IOptions<SmtpSettings> smtpSettings, IUnitOfWork unitOfWork, Log.ILogger logger)
         {
             _smtpSettings = smtpSettings.Value;
             _unitOfWork = unitOfWork;
+            _logger = logger;
         }
 
         [HttpPost("Purchase")]
@@ -81,6 +83,7 @@ namespace TmsWebAPI.Controllers
             }
             catch (Exception ex)
             {
+                _logger.Error(ex);
                 return new StatusCodeResult((int)HttpStatusCode.InternalServerError);
             }
         }
@@ -156,6 +159,7 @@ namespace TmsWebAPI.Controllers
             }
             catch (Exception ex)
             {
+                _logger.Error(ex);
                 return new StatusCodeResult((int)HttpStatusCode.InternalServerError);
             }
         }

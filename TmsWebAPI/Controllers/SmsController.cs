@@ -1,5 +1,6 @@
 ﻿using CommonTypes;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Logging;
 using System;
 using System.Net;
 using TmsWebAPI.Models.Sms;
@@ -12,9 +13,11 @@ namespace TmsWebAPI.Controllers
     public class SmsController : BaseController
     {
         private readonly IUnitOfWork _unitOfWork;
-        public SmsController(IUnitOfWork unitOfWork)
+        private readonly Log.ILogger _logger;
+        public SmsController(IUnitOfWork unitOfWork, Log.ILogger logger)
         {
             _unitOfWork = unitOfWork;
+            _logger = logger;
         }
 
         [HttpPost]
@@ -25,10 +28,10 @@ namespace TmsWebAPI.Controllers
             if (password != "Verisoft1881")
                 return Unauthorized();
 
-            var terminal = _unitOfWork.TerminalRepository.FindFirstBy(r => r.TerminalCode == model.terminalCode && r.Status == (int)Enums.Flag.ACTIVE);
+            var terminal = _unitOfWork.TerminalRepository.FindFirstBy(r => r.TerminalCode == model.terminalCode && r.Status == 1);
 
             if (terminal == null)
-                return NotFound("Terminal not found");
+                return NotFound("Terminal not found"); //return NoContent();
 
             try
             {
@@ -55,6 +58,7 @@ namespace TmsWebAPI.Controllers
             }
             catch (Exception e)
             {
+                _logger.Error(e);
                 return new StatusCodeResult((int)HttpStatusCode.InternalServerError);
             }
         }

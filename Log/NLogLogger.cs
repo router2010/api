@@ -17,7 +17,7 @@ namespace Log
 
         public void Error(string message, Exception exception)
         {
-            //_logger.Error(message, exception);
+            _logger.Error(message, exception);
         }
 
         public void Error(Exception exception)

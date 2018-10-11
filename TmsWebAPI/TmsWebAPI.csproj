@@ -34,6 +34,7 @@
   <ItemGroup>
     <ProjectReference Include="..\CommonType\CommonType.csproj" />
     <ProjectReference Include="..\EntityLibrary\EntityLibrary.csproj" />
+    <ProjectReference Include="..\Log\Log.csproj" />
     <ProjectReference Include="..\Security.Bearer.Helpers\Security.Bearer.Helpers.csproj" />
     <ProjectReference Include="..\Service\Service.csproj" />
 	  <PackageReference Include="AutoMapper.Extensions.Microsoft.DependencyInjection" Version="5.0.1" />
@@ -43,6 +44,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Folder Include="Content\Log\" />
     <Folder Include="Extensions\Sms\" />
   </ItemGroup>
 
