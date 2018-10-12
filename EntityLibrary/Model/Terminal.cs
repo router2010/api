@@ -11,6 +11,8 @@ namespace Verisoft.EntityLibrary.Model
             ResponseData = new HashSet<ResponseData>();
             TerminalAcquirerMap = new HashSet<TerminalAcquirerMap>();
             TerminalDevice = new HashSet<TerminalDevice>();
+            Sms = new HashSet<Sms>();
+            Email = new HashSet<Email>();
         }
 
         public int TerminalId { get; set; }
@@ -99,5 +101,8 @@ namespace Verisoft.EntityLibrary.Model
         public ICollection<ResponseData> ResponseData { get; set; }
         public ICollection<TerminalAcquirerMap> TerminalAcquirerMap { get; set; }
         public ICollection<TerminalDevice> TerminalDevice { get; set; }
+        public ICollection<Sms> Sms { get; set; }
+
+        public ICollection<Email> Email { get; set; }
     }
 }

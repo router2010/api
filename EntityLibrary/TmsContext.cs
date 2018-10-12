@@ -2267,11 +2267,23 @@ namespace Verisoft.EntityLibrary
             modelBuilder.Entity<Sms>(entity =>
             {
                 entity.ToTable("SMS", "NOTIFICATION");
+
+                entity.HasOne(d => d.Terminal)
+                    .WithMany(p => p.Sms)
+                    .HasForeignKey(d => d.TERMINAL_ID)
+                    .OnDelete(DeleteBehavior.ClientSetNull)
+                    .HasConstraintName("FK_NOTIFICATION.SMS_CARDIX.TERMINAL_TERMINAL_ID");
             });
 
             modelBuilder.Entity<Email>(entity =>
             {
                 entity.ToTable("EMAIL", "NOTIFICATION");
+
+                entity.HasOne(d => d.Terminal)
+                    .WithMany(p => p.Email)
+                    .HasForeignKey(d => d.TERMINAL_ID)
+                    .OnDelete(DeleteBehavior.ClientSetNull)
+                    .HasConstraintName("FK_NOTIFICATION.EMAIL_CARDIX.TERMINAL_TERMINAL_ID");
             });
 
             modelBuilder.Entity<User>(entity =>

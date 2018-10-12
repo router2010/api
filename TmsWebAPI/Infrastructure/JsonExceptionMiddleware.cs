@@ -23,8 +23,10 @@ namespace TmsWebAPI.Infrastructure
         {
             _env = env;
             _logger = logger;
-            _serializer = new JsonSerializer();
-            _serializer.ContractResolver = new CamelCasePropertyNamesContractResolver();
+            _serializer = new JsonSerializer
+            {
+                ContractResolver = new CamelCasePropertyNamesContractResolver()
+            };
         }
 
         public async Task Invoke(HttpContext context)
@@ -48,19 +50,16 @@ namespace TmsWebAPI.Infrastructure
         {
             var error = new ApiError();
 
-            error.Message = ex.Message;
-            error.Detail = ex.StackTrace;
-
-            //if (env.IsDevelopment())
-            //{
-            //    error.Message = ex.Message;
-            //    error.Detail = ex.StackTrace;
-            //}
-            //else
-            //{
-            //    error.Message = DefaultErrorMessage;
-            //    error.Detail = ex.Message;
-            //}
+            if (env.IsDevelopment())
+            {
+                error.Message = ex.Message;
+                error.Detail = ex.StackTrace;
+            }
+            else
+            {
+                error.Message = DefaultErrorMessage;
+                error.Detail = ex.Message;
+            }
 
             logger.Error(ex);
 

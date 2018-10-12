@@ -68,7 +68,6 @@ namespace Verisoft.Modules.Services.Terminal.Atom
         {
             var terminal = Context.Terminal
                 .Include(p => p.TerminalDevice)
-                //.Include(p => p.TerminalAcquirerMap).ThenInclude(s => s.Acquirer)
                 .Where(r => r.TerminalCode == terminalCode && r.SerialNo == serialNo && r.Status == (int)Enums.Flag.ACTIVE).FirstOrDefault();
 
             if (terminal != null)
@@ -82,7 +81,6 @@ namespace Verisoft.Modules.Services.Terminal.Atom
                     terminal.TerminalAcquirerMap.Add(terminalAcquirerFirst); 
             }
              
-
             return terminal;
         }
     }

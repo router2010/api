@@ -16,6 +16,10 @@ namespace Verisoft.EntityLibrary.Model
 
         public int EMAILSENDER_ID { get; set; }
 
+        public int DEVICE_TYPE { get; set; }
+
+        public int TERMINAL_ID { get; set; }
+
         public int PRIORITY { get; set; }
 
         public string SENDER { get; set; }
@@ -39,5 +43,7 @@ namespace Verisoft.EntityLibrary.Model
         public string RESULT { get; set; }
 
         public DateTime INSERTDATE { get; set; }
+
+        public Terminal Terminal { get; set; }
     }
 }

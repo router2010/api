@@ -14,7 +14,7 @@ namespace Verisoft.EntityLibrary.Model
         public int SMS_ID { get; set; }
         public int SMSSENDER_ID { get; set; }
         public int DEVICE_TYPE { get; set; }
-        public string TERMINAL_CODE { get; set; }
+        public int TERMINAL_ID { get; set; }
         public int PRIORITY { get; set; }
         public string RECEIVER_GSM { get; set; }
         public string TEXT { get; set; }
@@ -29,5 +29,6 @@ namespace Verisoft.EntityLibrary.Model
         public string AUTHCODE { get; set; }
         public string TX_DATE { get; set; }
         public string TX_AMOUNT { get; set; }
+        public Terminal Terminal { get; set; }
     }
 }

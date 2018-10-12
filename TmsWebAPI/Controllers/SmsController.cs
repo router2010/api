@@ -1,6 +1,5 @@
 ﻿using CommonTypes;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.Extensions.Logging;
 using System;
 using System.Net;
 using TmsWebAPI.Models.Sms;
@@ -28,10 +27,15 @@ namespace TmsWebAPI.Controllers
             if (password != "Verisoft1881")
                 return Unauthorized();
 
-            var terminal = _unitOfWork.TerminalRepository.FindFirstBy(r => r.TerminalCode == model.terminalCode && r.Status == 1);
+            if (model == null)
+                return BadRequest("Model is null");
+
+            var terminal = _unitOfWork.TerminalRepository.FindFirstBy(r => r.TerminalCode == model.terminalCode);
 
             if (terminal == null)
                 return NotFound("Terminal not found"); //return NoContent();
+            else if (terminal.Status != (int)Enums.Flag.ACTIVE)
+                return NotFound("Terminal is not active");
 
             try
             {
@@ -39,7 +43,7 @@ namespace TmsWebAPI.Controllers
                 {
                     SMSSENDER_ID = 1,
                     DEVICE_TYPE = model.deviceType,
-                    TERMINAL_CODE = model.terminalCode,
+                    TERMINAL_ID = terminal.TerminalId,
                     PRIORITY = 1,
                     RECEIVER_GSM = model.receiverGsm,
                     TEXT = model.text,

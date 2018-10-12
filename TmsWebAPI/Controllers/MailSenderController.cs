@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using CommonTypes;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Options;
 using System;
 using System.IO;
@@ -30,6 +31,13 @@ namespace TmsWebAPI.Controllers
             if (password != "Verisoft1881")
                 return Unauthorized();
 
+            var terminal = _unitOfWork.TerminalRepository.FindFirstBy(r => r.TerminalCode == model.TerminalId);
+
+            if (terminal == null)
+                return NotFound("Terminal not found"); //return NoContent();
+            else if (terminal.Status != (int)Enums.Flag.ACTIVE)
+                return NotFound("Terminal is not active");
+
             var filePath = Path.Combine(Directory.GetCurrentDirectory(), "Template", "approved.html");
 
             string htmlTemplate = System.IO.File.ReadAllText(filePath);
@@ -50,7 +58,6 @@ namespace TmsWebAPI.Controllers
             else
                 htmlTemplate = htmlTemplate.Replace("@Model.InvoiceNumber", string.Empty);
 
-
             htmlTemplate = htmlTemplate.Replace("@Model.TxType", model.TxType);
             htmlTemplate = htmlTemplate.Replace("@Model.TxResult", model.TxResult);
             htmlTemplate = htmlTemplate.Replace("@Model.TransactionAmount", model.TransactionAmount);
@@ -67,6 +74,8 @@ namespace TmsWebAPI.Controllers
             Verisoft.EntityLibrary.Model.Email mail = new Verisoft.EntityLibrary.Model.Email
             {
                 EMAILSENDER_ID = _smtpSettings.SenderId,
+                DEVICE_TYPE =1, // 1- Android, 2- Fly POS //model.deviceType,
+                TERMINAL_ID = terminal.TerminalId,
                 PRIORITY = 1,
                 RECEIVER = receiverEmailAddress,
                 SUBJECT = "Transaction Details",
@@ -93,6 +102,13 @@ namespace TmsWebAPI.Controllers
         {
             if (model.password != "Verisoft1881")
                 return Unauthorized();
+
+            var terminal = _unitOfWork.TerminalRepository.FindFirstBy(r => r.TerminalCode == model.TerminalId);
+
+            if (terminal == null)
+                return NotFound("Terminal not found"); //return NoContent();
+            else if (terminal.Status != (int)Enums.Flag.ACTIVE)
+                return NotFound("Terminal is not active");
 
             var filePath = Path.Combine(Directory.GetCurrentDirectory(), "Template", "IntermediateSummary.html");
 
@@ -143,9 +159,11 @@ namespace TmsWebAPI.Controllers
             Verisoft.EntityLibrary.Model.Email mail = new Verisoft.EntityLibrary.Model.Email
             {
                 EMAILSENDER_ID = _smtpSettings.SenderId,
+                DEVICE_TYPE = 1, // 1- Android, 2- Fly POS //model.deviceType,
+                TERMINAL_ID = terminal.TerminalId,
                 PRIORITY = 1,
                 RECEIVER = model.receiverEmailAddress,
-                SUBJECT = "Transaction Details",
+                SUBJECT = "EOD Details",
                 CONTENT = htmlTemplate,
                 STATUS = 0,
                 INSERTDATE = DateTime.Now

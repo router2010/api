@@ -1,5 +1,4 @@
 ﻿using AutoMapper;
-//using Log;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
@@ -9,7 +8,6 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.IdentityModel.Tokens;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Serialization;
-using NLog;
 using Security.Bearer.Helpers;
 using Swashbuckle.AspNetCore.Swagger;
 using System;
@@ -57,21 +55,21 @@ namespace TmsWebAPI
 {
     public class Startup
     {
-        //private readonly int? _httpsPort;
+        private readonly int? _httpsPort;
 
         public Startup(IConfiguration configuration, IHostingEnvironment env)
         {
             Configuration = configuration;
 
-            //if (env.IsDevelopment())
-            //{
-            //    var launchJsonConfig = new ConfigurationBuilder()
-            //        .SetBasePath(env.ContentRootPath)
-            //        .AddJsonFile("Properties\\launchsettings.json")
-            //        .Build();
+            if (env.IsDevelopment())
+            {
+                var launchJsonConfig = new ConfigurationBuilder()
+                    .SetBasePath(env.ContentRootPath)
+                    .AddJsonFile("Properties\\launchsettings.json")
+                    .Build();
 
-            //    _httpsPort = launchJsonConfig.GetValue<int>("iisSettings:iisExpress:sslPort");
-            //}
+                _httpsPort = launchJsonConfig.GetValue<int>("iisSettings:iisExpress:sslPort");
+            }
         }
 
         public IConfiguration Configuration { get; }
@@ -120,9 +118,9 @@ namespace TmsWebAPI
             services.AddMvc(opt =>
             {
 
-                //opt.SslPort = _httpsPort;
+                opt.SslPort = _httpsPort;
                 // Force the clients for https
-                //opt.Filters.Add(typeof(RequireHttpsAttribute));
+                opt.Filters.Add(typeof(RequireHttpsAttribute));
 
             }).AddJsonOptions(options =>
             {
@@ -177,7 +175,6 @@ namespace TmsWebAPI
             services.AddScoped<IResponseDataRepository, ResponseDataService>();
             services.AddScoped<ILogRepository, LogService>();
             services.AddSingleton<Log.ILogger, Log.NLogLogger>();
-
         }
 
 
@@ -203,7 +200,10 @@ namespace TmsWebAPI
             });
 
             var jsonExceptionMiddleware = new JsonExceptionMiddleware(app.ApplicationServices.GetRequiredService<IHostingEnvironment>(), app.ApplicationServices.GetRequiredService<Log.ILogger>());
-            app.UseExceptionHandler(new ExceptionHandlerOptions { ExceptionHandler = jsonExceptionMiddleware.Invoke });
+            app.UseExceptionHandler(new ExceptionHandlerOptions
+            {
+                ExceptionHandler = jsonExceptionMiddleware.Invoke
+            });
 
             app.UseMvc(routes =>
             {
