@@ -62,6 +62,13 @@ namespace CommonTypes
             Active = 2041,
             Passive = 2043
         }
+
+        public enum DeviceType
+        {
+            Android = 3094,
+            Iphone = 3095,
+            Flypos = 3111
+        }
     }
 
     public enum NotifyType

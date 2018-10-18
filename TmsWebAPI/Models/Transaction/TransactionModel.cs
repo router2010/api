@@ -6,7 +6,6 @@
         public string Stan { get; set; }
         public string Batch { get; set; }
         public string Date { get; set; }
-        public string TerminalId { get; set; }
         public string InvoiceNumber { get; set; }
         public string PAN { get; set; }
         public string CardAppName { get; set; }

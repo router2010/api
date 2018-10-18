@@ -31,8 +31,6 @@ namespace Verisoft.Modules.Services.Terminal.Atom
             return new PagedList<EntityLibrary.Model.Terminal>(query, pageIndex, pageSize);
         }
 
-
-
         public TerminalMerchantModel GetTerminalMerchantModelByTerminalId(int terminalId)
         {
             return (from terminal in Context.Terminal

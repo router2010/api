@@ -1,7 +1,12 @@
 ﻿using CommonTypes;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System;
+using System.Linq;
 using System.Net;
+using TmsWebAPI.Infrastructure;
+using TmsWebAPI.Infrastructure.Sms;
+using TmsWebAPI.Infrastructure.TLV;
 using TmsWebAPI.Models.Sms;
 using Verisoft.EntityLibrary.Model;
 using Verisoft.Modules.Services.UnitOfWork;
@@ -9,6 +14,7 @@ using Verisoft.Modules.Services.UnitOfWork;
 namespace TmsWebAPI.Controllers
 {
     [Route("api/[controller]")]
+    [Authorize]
     public class SmsController : BaseController
     {
         private readonly IUnitOfWork _unitOfWork;
@@ -22,31 +28,78 @@ namespace TmsWebAPI.Controllers
         [HttpPost]
         //[ProducesResponseType(201, Type = typeof(SmsModel))]
         //[ProducesResponseType(400)]
-        public IActionResult Create(string password, [FromBody] SmsModel model)
+        public IActionResult Create([FromBody] SmsModel model)
         {
-            if (password != "Verisoft1881")
-                return Unauthorized();
-
             if (model == null)
                 return BadRequest("Model is null");
 
-            var terminal = _unitOfWork.TerminalRepository.FindFirstBy(r => r.TerminalCode == model.terminalCode);
+            var claimTerminalCode = User.Claims.Where(r => r.Type == CustomClaimTypes.TerminalCode).FirstOrDefault();
+            if (claimTerminalCode == null)
+                return BadRequest("Terminal Code claim doesn't exist in the token");
+
+            var claimTerminalDeviceId = User.Claims.Where(r => r.Type == CustomClaimTypes.DeviceId).FirstOrDefault();
+            if (claimTerminalDeviceId == null)
+                return BadRequest("Terminal device id claim doesn't exist in the token");
+
+            var claimDeviceType = User.Claims.Where(r => r.Type == CustomClaimTypes.DeviceType).FirstOrDefault();
+            if (claimTerminalDeviceId == null)
+                return BadRequest("Terminal device type claim doesn't exist in the token");
+
+            var terminal = _unitOfWork.TerminalRepository.FindFirstBy(r => r.TerminalCode == claimTerminalCode.Value);
 
             if (terminal == null)
                 return NotFound("Terminal not found"); //return NoContent();
+
             else if (terminal.Status != (int)Enums.Flag.ACTIVE)
                 return NotFound("Terminal is not active");
+
+            var terminalDevice = _unitOfWork.Repository<TerminalDevice>().FindFirstBy(r => r.TerminalDeviceId == int.Parse(claimTerminalDeviceId.Value));
+
+            if (terminalDevice == null)
+                return NotFound("Terminal Device not found"); //return NoContent();
+
+            else if (terminalDevice.Status != (int)Enums.Flag.ACTIVE)
+                return NotFound("Terminal Device is not active");
+
+            string smsTemplateString = null;
+            if (!string.IsNullOrEmpty(model.DataField63))
+            {
+                TLV tlv = new TLV();
+                tlv.ParseTlv(Utils.HexToByteArray(model.DataField63));
+
+                SmsOperations smsOperations = new SmsOperations();
+                var smsTemplateModel = smsOperations.ParseTlvToSmsTemplateModel(tlv);
+
+                if (smsTemplateModel != null)
+                {
+                    var merchant = _unitOfWork.MerchantRepository.FindFirstBy(r => r.MerchantId == terminal.MerchantId);
+                    var terminalContactInfo = _unitOfWork.Repository<Contactinfo>().FindFirstBy(r => r.ObjectId == terminal.TerminalId && r.ObjecttypeId == (int)Enums.ObjectType.Terminal);
+
+                    smsTemplateModel.MerchantName = merchant.Name;
+                    smsTemplateModel.TownOfMerchant = terminalContactInfo.State;
+                    smsTemplateModel.TransactionAmount = model.txAmount;
+                    smsTemplateModel.CardNumber = string.Format("**** **** **** {0}", model.pan.Substring(model.pan.Length - 4));
+
+                    var currency = _unitOfWork.Repository<Currency>().FindFirstBy(r => r.Numericcode == smsTemplateModel.CurrencyCode);
+                    if (currency != null)
+                        smsTemplateModel.Currency = currency.Alphabeticcode;
+                    else
+                        smsTemplateModel.Currency = "EUR";
+
+                    smsTemplateString = smsOperations.PrepareSmsTemplate(smsTemplateModel);
+                }
+            }
 
             try
             {
                 var sms = new Sms
                 {
                     SMSSENDER_ID = 1,
-                    DEVICE_TYPE = model.deviceType,
+                    DEVICE_TYPE = int.Parse(claimDeviceType.Value),
                     TERMINAL_ID = terminal.TerminalId,
                     PRIORITY = 1,
                     RECEIVER_GSM = model.receiverGsm,
-                    TEXT = model.text,
+                    TEXT = smsTemplateString,
                     STATUS = 0,
                     INSERTDATE = DateTime.Now,
                     AUTHCODE = model.authcode,

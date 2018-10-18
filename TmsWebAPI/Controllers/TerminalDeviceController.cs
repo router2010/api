@@ -34,7 +34,6 @@ namespace TmsWebAPI.Controllers
 
             else if (terminalDevice == null)
             {
-                // terminaldevice database e kaydedilecek.
                 terminal.TerminalDevice.Add(new TerminalDevice
                 {
                     DeviceSerialNo = deviceSerialNo,

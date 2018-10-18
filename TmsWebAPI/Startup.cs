@@ -78,6 +78,7 @@ namespace TmsWebAPI
         public void ConfigureServices(IServiceCollection services)
         {
             services.AddDbContext<TmsContext>(options => options.UseSqlServer(Configuration.GetConnectionString("DefaultConnection")));
+            
             services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
                    .AddJwtBearer(options =>
                    {
@@ -88,9 +89,9 @@ namespace TmsWebAPI
                            ValidateLifetime = true,
                            ValidateIssuerSigningKey = true,
 
-                           ValidIssuer = "TmsWebAPI",
-                           ValidAudience = "TmsWebAPI",
-                           IssuerSigningKey = JwtSecurityKey.Create("wdcpr5Ff5YahZdc4gfubb7pDasU9yb78")
+                           ValidIssuer = Configuration.GetSection("BearerTokenInfo:Issuer").Value,
+                           ValidAudience = Configuration.GetSection("BearerTokenInfo:Audience").Value,
+                           IssuerSigningKey = JwtSecurityKey.Create(Configuration.GetSection("BearerTokenInfo:SecurityKey").Value)
                        };
 
                        options.Events = new JwtBearerEvents
@@ -130,6 +131,7 @@ namespace TmsWebAPI
 
             services.AddOptions();
             services.Configure<SmtpSettings>(Configuration.GetSection("SmtpSettings"));
+            services.Configure<BearerTokenInfo>(Configuration.GetSection("BearerTokenInfo"));
 
             services.AddAutoMapper();
 
@@ -177,7 +179,6 @@ namespace TmsWebAPI
             services.AddSingleton<Log.ILogger, Log.NLogLogger>();
         }
 
-
         // This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
         public void Configure(IApplicationBuilder app, IHostingEnvironment env)
         {
@@ -187,7 +188,10 @@ namespace TmsWebAPI
             }
 
             app.UseStaticFiles();
+
             app.UseAuthentication();
+
+            //app.UseCors("EnableCors");
 
             // Enable middleware to serve generated Swagger as a JSON endpoint.
             app.UseSwagger();
@@ -199,7 +203,10 @@ namespace TmsWebAPI
                 c.SwaggerEndpoint("/swagger/v1/swagger.json", "My API V1");
             });
 
-            var jsonExceptionMiddleware = new JsonExceptionMiddleware(app.ApplicationServices.GetRequiredService<IHostingEnvironment>(), app.ApplicationServices.GetRequiredService<Log.ILogger>());
+            var jsonExceptionMiddleware = new JsonExceptionMiddleware(
+                app.ApplicationServices.GetRequiredService<IHostingEnvironment>(),
+                app.ApplicationServices.GetRequiredService<Log.ILogger>());
+
             app.UseExceptionHandler(new ExceptionHandlerOptions
             {
                 ExceptionHandler = jsonExceptionMiddleware.Invoke

@@ -3,6 +3,7 @@ using CommonTypes.Page;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using TmsWebAPI.Infrastructure;
 using Verisoft.Applications.BackOffice.Extensions;
 using Verisoft.Applications.BackOffice.Models.Permission;
 using Verisoft.CommonModules.CommonTypes;
@@ -96,7 +97,7 @@ namespace TmsWebAPI.Extensions.Permission
                     ObjecttypeId = (int)objectType,
                     ObjectId = objectId,
                     PermissionId = permissionModel.PERMISSION_ID,
-                    Value = StringOperations.PreparePermissionFromString(permissions.ToArray()),
+                    Value = Utils.PreparePermissionFromString(permissions.ToArray()),
                     Insertdate = DateTime.Now,
                     InsertuserId = UserProfile.Current.UserID
                 };

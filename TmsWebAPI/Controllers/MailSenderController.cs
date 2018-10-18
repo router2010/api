@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Options;
 using System;
 using System.IO;
+using System.Linq;
 using System.Net;
 using TmsWebAPI.Infrastructure;
 using TmsWebAPI.Models.Transaction;
@@ -26,12 +27,16 @@ namespace TmsWebAPI.Controllers
         }
 
         [HttpPost("Purchase")]
-        public IActionResult Purchase(string receiverEmailAddress, string password, [FromBody]TransactionModel model)
+        public IActionResult Purchase(string receiverEmailAddress, [FromBody]TransactionModel model)
         {
-            if (password != "Verisoft1881")
-                return Unauthorized();
+            if (model == null)
+                return BadRequest("model is null");
 
-            var terminal = _unitOfWork.TerminalRepository.FindFirstBy(r => r.TerminalCode == model.TerminalId);
+            var claimTerminalCode = User.Claims.Where(r => r.Type == CustomClaimTypes.TerminalCode).FirstOrDefault();
+            if (claimTerminalCode == null)
+                return BadRequest("Terminal Code claim doesn't exist in the token");
+
+            var terminal = _unitOfWork.TerminalRepository.FindFirstBy(r => r.TerminalCode == claimTerminalCode.Value);
 
             if (terminal == null)
                 return NotFound("Terminal not found"); //return NoContent();
@@ -48,7 +53,7 @@ namespace TmsWebAPI.Controllers
             htmlTemplate = htmlTemplate.Replace("@Model.Date", model.Date);
             htmlTemplate = htmlTemplate.Replace("@Model.Batch", model.Batch);
             htmlTemplate = htmlTemplate.Replace("@Model.Stan", model.Stan);
-            htmlTemplate = htmlTemplate.Replace("@Model.TerminalId", model.TerminalId);
+            htmlTemplate = htmlTemplate.Replace("@Model.TerminalId", terminal.TerminalCode);
 
             if (!string.IsNullOrEmpty(model.InvoiceNumber))
             {
@@ -74,7 +79,7 @@ namespace TmsWebAPI.Controllers
             Verisoft.EntityLibrary.Model.Email mail = new Verisoft.EntityLibrary.Model.Email
             {
                 EMAILSENDER_ID = _smtpSettings.SenderId,
-                DEVICE_TYPE =1, // 1- Android, 2- Fly POS //model.deviceType,
+                DEVICE_TYPE = 1, // 1- Android, 2- Fly POS //model.deviceType,
                 TERMINAL_ID = terminal.TerminalId,
                 PRIORITY = 1,
                 RECEIVER = receiverEmailAddress,
@@ -100,8 +105,8 @@ namespace TmsWebAPI.Controllers
         [HttpPost("EOD")]
         public IActionResult EOD([FromBody]EODModel model)
         {
-            if (model.password != "Verisoft1881")
-                return Unauthorized();
+            if (model == null)
+                return BadRequest("Model is null");
 
             var terminal = _unitOfWork.TerminalRepository.FindFirstBy(r => r.TerminalCode == model.TerminalId);
 
@@ -125,7 +130,7 @@ namespace TmsWebAPI.Controllers
 
             foreach (var modelEodData in model.EodDatas)
             {
-                eodTr += $"<tr><td class=\"tg-yw4l\"> <b> <span style=\"padding - left: 30px\">  {modelEodData.CardTypeName}<br></b> </span> PRIJATÉ (Received)<br>Počet: <span style=\"float: right; padding - right: 10px;\"> {modelEodData.SaleCount} </span><br> Suma:<span style=\"float: right; padding - right: 10px;\"> {modelEodData.SaleAmount} </span>" +
+                eodTr += $"<tr><td class=\"tg-yw4l\"> <b> <span style=\"padding - left: 30px\">  {modelEodData.CardTypeName}<br></b> </span> PRIJATÉ (Received)<br>Počet: <span style=\"float: right; padding - right: 10px;\"> {modelEodData.SaleCount} </span><br> Suma:<span style=\"float: right; padding - right: 10px;\"> {modelEodData.SaleAmount} €</span>" +
                     $"<br>VRÁTENÉ (Returned)<br>Počet: <span style=\"float: right; padding - right: 10px;\"> {modelEodData.RefundCount}</span> <br>Suma: <span style=\"float: right; padding - right: 10px;\"> {modelEodData.RefundAmount} €</span><br></td></tr>";
             }
 

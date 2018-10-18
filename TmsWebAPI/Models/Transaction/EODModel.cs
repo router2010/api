@@ -11,8 +11,6 @@ namespace TmsWebAPI.Models.Transaction
 
         public string receiverEmailAddress { get; set; }
 
-        public string password { get; set; }
-
         public string MerchantName { get; set; }
 
         public string TxDate { get; set; }
