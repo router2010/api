@@ -78,36 +78,32 @@ namespace TmsWebAPI
         public void ConfigureServices(IServiceCollection services)
         {
             services.AddDbContext<TmsContext>(options => options.UseSqlServer(Configuration.GetConnectionString("DefaultConnection")));
-            
-            services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
-                   .AddJwtBearer(options =>
-                   {
-                       options.TokenValidationParameters = new TokenValidationParameters
-                       {
-                           ValidateIssuer = true,
-                           ValidateAudience = true,
-                           ValidateLifetime = true,
-                           ValidateIssuerSigningKey = true,
 
-                           ValidIssuer = Configuration.GetSection("BearerTokenInfo:Issuer").Value,
-                           ValidAudience = Configuration.GetSection("BearerTokenInfo:Audience").Value,
-                           IssuerSigningKey = JwtSecurityKey.Create(Configuration.GetSection("BearerTokenInfo:SecurityKey").Value)
-                       };
+            services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJwtBearer(options =>
+            {
+                options.TokenValidationParameters = new TokenValidationParameters
+                {
+                    ValidateIssuer = true,
+                    ValidateAudience = true,
+                    ValidateLifetime = true,
+                    ValidateIssuerSigningKey = true,
 
-                       options.Events = new JwtBearerEvents
-                       {
-                           OnAuthenticationFailed = context =>
-                           {
-                               Console.WriteLine("OnAuthenticationFailed: " + context.Exception.Message);
-                               return Task.CompletedTask;
-                           },
-                           OnTokenValidated = context =>
-                           {
-                               Console.WriteLine("OnTokenValidated: " + context.SecurityToken);
-                               return Task.CompletedTask;
-                           }
-                       };
-                   });
+                    ValidIssuer = Configuration.GetSection("BearerTokenInfo:Issuer").Value,
+                    ValidAudience = Configuration.GetSection("BearerTokenInfo:Audience").Value,
+                    IssuerSigningKey = JwtSecurityKey.Create(Configuration.GetSection("BearerTokenInfo:SecurityKey").Value)
+                };
+
+                options.Events = new JwtBearerEvents
+                {
+                    OnAuthenticationFailed = context =>
+                    {
+                        if (context.Exception.GetType() == typeof(SecurityTokenExpiredException))
+                            context.Response.Headers.Add("Token-Expired", "true");
+
+                        return Task.CompletedTask;
+                    }
+                };
+            });
 
             services.AddRouting(opt => opt.LowercaseUrls = true);
 
@@ -151,10 +147,17 @@ namespace TmsWebAPI
                         Url = "www.verisoft.com"
                     }
                 });
-                c.AddSecurityDefinition("Bearer", new ApiKeyScheme { In = "header", Description = "Please enter JWT with Bearer into field", Name = "Authorization", Type = "apiKey" });
-                c.AddSecurityRequirement(new Dictionary<string, IEnumerable<string>> {
-                { "Bearer", Enumerable.Empty<string>() },
-            });
+                c.AddSecurityDefinition("Bearer", new ApiKeyScheme
+                {
+                    In = "header",
+                    Description = "Please enter JWT with Bearer into field",
+                    Name = "Authorization",
+                    Type = "apiKey"
+                });
+                c.AddSecurityRequirement(new Dictionary<string, IEnumerable<string>>
+                {
+                    {"Bearer", Enumerable.Empty<string>()},
+                });
             });
 
             AutoMapperConfiguration.Init();
@@ -212,10 +215,7 @@ namespace TmsWebAPI
                 ExceptionHandler = jsonExceptionMiddleware.Invoke
             });
 
-            app.UseMvc(routes =>
-            {
-                routes.MapRoute("default", "{controller=Acquirer}/{action=Index}/{id?}");
-            });
+            app.UseMvc();
         }
     }
 }
