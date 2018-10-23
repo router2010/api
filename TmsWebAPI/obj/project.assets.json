@@ -1377,7 +1377,7 @@
           "buildMultiTargeting/Microsoft.AspNetCore.Razor.Design.props": {}
         }
       },
-      "Microsoft.AspNetCore.Razor.Language/2.2.0-preview2-35157": {
+      "Microsoft.AspNetCore.Razor.Language/2.2.0-preview3-35497": {
         "type": "package",
         "compile": {
           "lib/netstandard2.0/Microsoft.AspNetCore.Razor.Language.dll": {}
@@ -3198,11 +3198,11 @@
           "lib/netstandard2.0/Microsoft.VisualStudio.Web.BrowserLink.dll": {}
         }
       },
-      "Microsoft.VisualStudio.Web.CodeGeneration/2.2.0-preview2-35157": {
+      "Microsoft.VisualStudio.Web.CodeGeneration/2.2.0-preview3-35497": {
         "type": "package",
         "dependencies": {
-          "Microsoft.Extensions.DependencyInjection": "2.2.0-preview2-35157",
-          "Microsoft.VisualStudio.Web.CodeGeneration.EntityFrameworkCore": "2.2.0-preview2-35157"
+          "Microsoft.Extensions.DependencyInjection": "2.2.0-preview3-35497",
+          "Microsoft.VisualStudio.Web.CodeGeneration.EntityFrameworkCore": "2.2.0-preview3-35497"
         },
         "compile": {
           "lib/netstandard2.0/Microsoft.VisualStudio.Web.CodeGeneration.dll": {}
@@ -3211,7 +3211,7 @@
           "lib/netstandard2.0/Microsoft.VisualStudio.Web.CodeGeneration.dll": {}
         }
       },
-      "Microsoft.VisualStudio.Web.CodeGeneration.Contracts/2.2.0-preview2-35157": {
+      "Microsoft.VisualStudio.Web.CodeGeneration.Contracts/2.2.0-preview3-35497": {
         "type": "package",
         "dependencies": {
           "Newtonsoft.Json": "11.0.2"
@@ -3223,11 +3223,11 @@
           "lib/netstandard2.0/Microsoft.VisualStudio.Web.CodeGeneration.Contracts.dll": {}
         }
       },
-      "Microsoft.VisualStudio.Web.CodeGeneration.Core/2.2.0-preview2-35157": {
+      "Microsoft.VisualStudio.Web.CodeGeneration.Core/2.2.0-preview3-35497": {
         "type": "package",
         "dependencies": {
-          "Microsoft.Extensions.DependencyInjection": "2.2.0-preview2-35157",
-          "Microsoft.VisualStudio.Web.CodeGeneration.Templating": "2.2.0-preview2-35157",
+          "Microsoft.Extensions.DependencyInjection": "2.2.0-preview3-35497",
+          "Microsoft.VisualStudio.Web.CodeGeneration.Templating": "2.2.0-preview3-35497",
           "Newtonsoft.Json": "11.0.2"
         },
         "compile": {
@@ -3237,10 +3237,10 @@
           "lib/netstandard2.0/Microsoft.VisualStudio.Web.CodeGeneration.Core.dll": {}
         }
       },
-      "Microsoft.VisualStudio.Web.CodeGeneration.Design/2.2.0-preview2-35157": {
+      "Microsoft.VisualStudio.Web.CodeGeneration.Design/2.2.0-preview3-35497": {
         "type": "package",
         "dependencies": {
-          "Microsoft.VisualStudio.Web.CodeGenerators.Mvc": "2.2.0-preview2-35157"
+          "Microsoft.VisualStudio.Web.CodeGenerators.Mvc": "2.2.0-preview3-35497"
         },
         "compile": {
           "lib/netstandard2.0/dotnet-aspnet-codegenerator-design.dll": {}
@@ -3249,10 +3249,10 @@
           "lib/netstandard2.0/dotnet-aspnet-codegenerator-design.dll": {}
         }
       },
-      "Microsoft.VisualStudio.Web.CodeGeneration.EntityFrameworkCore/2.2.0-preview2-35157": {
+      "Microsoft.VisualStudio.Web.CodeGeneration.EntityFrameworkCore/2.2.0-preview3-35497": {
         "type": "package",
         "dependencies": {
-          "Microsoft.VisualStudio.Web.CodeGeneration.Core": "2.2.0-preview2-35157"
+          "Microsoft.VisualStudio.Web.CodeGeneration.Core": "2.2.0-preview3-35497"
         },
         "compile": {
           "lib/netstandard2.0/Microsoft.VisualStudio.Web.CodeGeneration.EntityFrameworkCore.dll": {}
@@ -3261,12 +3261,12 @@
           "lib/netstandard2.0/Microsoft.VisualStudio.Web.CodeGeneration.EntityFrameworkCore.dll": {}
         }
       },
-      "Microsoft.VisualStudio.Web.CodeGeneration.Templating/2.2.0-preview2-35157": {
+      "Microsoft.VisualStudio.Web.CodeGeneration.Templating/2.2.0-preview3-35497": {
         "type": "package",
         "dependencies": {
-          "Microsoft.AspNetCore.Razor.Language": "2.2.0-preview2-35157",
+          "Microsoft.AspNetCore.Razor.Language": "2.2.0-preview3-35497",
           "Microsoft.CodeAnalysis.CSharp": "2.8.0",
-          "Microsoft.VisualStudio.Web.CodeGeneration.Utils": "2.2.0-preview2-35157"
+          "Microsoft.VisualStudio.Web.CodeGeneration.Utils": "2.2.0-preview3-35497"
         },
         "compile": {
           "lib/netstandard2.0/Microsoft.VisualStudio.Web.CodeGeneration.Templating.dll": {}
@@ -3275,11 +3275,11 @@
           "lib/netstandard2.0/Microsoft.VisualStudio.Web.CodeGeneration.Templating.dll": {}
         }
       },
-      "Microsoft.VisualStudio.Web.CodeGeneration.Utils/2.2.0-preview2-35157": {
+      "Microsoft.VisualStudio.Web.CodeGeneration.Utils/2.2.0-preview3-35497": {
         "type": "package",
         "dependencies": {
           "Microsoft.CodeAnalysis.CSharp.Workspaces": "2.8.0",
-          "Microsoft.VisualStudio.Web.CodeGeneration.Contracts": "2.2.0-preview2-35157",
+          "Microsoft.VisualStudio.Web.CodeGeneration.Contracts": "2.2.0-preview3-35497",
           "Newtonsoft.Json": "11.0.2",
           "NuGet.Frameworks": "4.7.0"
         },
@@ -3290,10 +3290,10 @@
           "lib/netstandard2.0/Microsoft.VisualStudio.Web.CodeGeneration.Utils.dll": {}
         }
       },
-      "Microsoft.VisualStudio.Web.CodeGenerators.Mvc/2.2.0-preview2-35157": {
+      "Microsoft.VisualStudio.Web.CodeGenerators.Mvc/2.2.0-preview3-35497": {
         "type": "package",
         "dependencies": {
-          "Microsoft.VisualStudio.Web.CodeGeneration": "2.2.0-preview2-35157"
+          "Microsoft.VisualStudio.Web.CodeGeneration": "2.2.0-preview3-35497"
         },
         "compile": {
           "lib/netstandard2.0/Microsoft.VisualStudio.Web.CodeGenerators.Mvc.dll": {}
@@ -6868,17 +6868,17 @@
         "tools/rzc.runtimeconfig.json"
       ]
     },
-    "Microsoft.AspNetCore.Razor.Language/2.2.0-preview2-35157": {
-      "sha512": "LcW6SNoM4aCrS0gHXp8x0APxMkQg3/Y7c4IO+024wcVkphstF9afUsQ7MRTWV+v7Mwg3+0x+QpWlLvllj9Z6zg==",
+    "Microsoft.AspNetCore.Razor.Language/2.2.0-preview3-35497": {
+      "sha512": "hjgCbbXeoEYquo4zBJ5P3sFNWTi1tq57KVD5TDNrdoNpsuuzcj6rZv8hQqWJHigQvP9usvBKIHtxuQDzW2vyhA==",
       "type": "package",
-      "path": "microsoft.aspnetcore.razor.language/2.2.0-preview2-35157",
+      "path": "microsoft.aspnetcore.razor.language/2.2.0-preview3-35497",
       "files": [
         ".signature.p7s",
         "lib/net46/Microsoft.AspNetCore.Razor.Language.dll",
         "lib/net46/Microsoft.AspNetCore.Razor.Language.xml",
         "lib/netstandard2.0/Microsoft.AspNetCore.Razor.Language.dll",
         "lib/netstandard2.0/Microsoft.AspNetCore.Razor.Language.xml",
-        "microsoft.aspnetcore.razor.language.2.2.0-preview2-35157.nupkg.sha512",
+        "microsoft.aspnetcore.razor.language.2.2.0-preview3-35497.nupkg.sha512",
         "microsoft.aspnetcore.razor.language.nuspec"
       ]
     },
@@ -8864,53 +8864,53 @@
         "microsoft.visualstudio.web.browserlink.nuspec"
       ]
     },
-    "Microsoft.VisualStudio.Web.CodeGeneration/2.2.0-preview2-35157": {
-      "sha512": "M/lxbvWjVZv4V3lhqF0sGgFB4ydnRBFpPcKDGfqmwOZOyfLnVvEx4tKFYTRi3px82O6d9oABOfqH8tVVIZMGKw==",
+    "Microsoft.VisualStudio.Web.CodeGeneration/2.2.0-preview3-35497": {
+      "sha512": "w3NH+q2SN3bzbfgxmpdLC739ZwV68qiR1LkXVIuRp/xiYAy84NI2DJvjXmUMPDrtvOPuaczhDB1+jZO9BJsccA==",
       "type": "package",
-      "path": "microsoft.visualstudio.web.codegeneration/2.2.0-preview2-35157",
+      "path": "microsoft.visualstudio.web.codegeneration/2.2.0-preview3-35497",
       "files": [
         ".signature.p7s",
         "lib/netstandard2.0/Microsoft.VisualStudio.Web.CodeGeneration.dll",
         "lib/netstandard2.0/Microsoft.VisualStudio.Web.CodeGeneration.xml",
-        "microsoft.visualstudio.web.codegeneration.2.2.0-preview2-35157.nupkg.sha512",
+        "microsoft.visualstudio.web.codegeneration.2.2.0-preview3-35497.nupkg.sha512",
         "microsoft.visualstudio.web.codegeneration.nuspec"
       ]
     },
-    "Microsoft.VisualStudio.Web.CodeGeneration.Contracts/2.2.0-preview2-35157": {
-      "sha512": "BPuUqEMSAI6lEvabGSmpe0V5IBl8APBfVk0pKtkSTuZd8hrtxOuBeYVhMFRhmIneb0XUhIIE3ZHnog0ZMO2Dkg==",
+    "Microsoft.VisualStudio.Web.CodeGeneration.Contracts/2.2.0-preview3-35497": {
+      "sha512": "rc3+Pj+jAcTKXwe+ZTJnVQgB/txGfDB3PkYFxNBgiAMV8v3ZVVKSl83bBQi1fQeWrA+AdL24gVuyJ0uI2lT2ow==",
       "type": "package",
-      "path": "microsoft.visualstudio.web.codegeneration.contracts/2.2.0-preview2-35157",
+      "path": "microsoft.visualstudio.web.codegeneration.contracts/2.2.0-preview3-35497",
       "files": [
         ".signature.p7s",
         "lib/netstandard2.0/Microsoft.VisualStudio.Web.CodeGeneration.Contracts.dll",
         "lib/netstandard2.0/Microsoft.VisualStudio.Web.CodeGeneration.Contracts.xml",
-        "microsoft.visualstudio.web.codegeneration.contracts.2.2.0-preview2-35157.nupkg.sha512",
+        "microsoft.visualstudio.web.codegeneration.contracts.2.2.0-preview3-35497.nupkg.sha512",
         "microsoft.visualstudio.web.codegeneration.contracts.nuspec"
       ]
     },
-    "Microsoft.VisualStudio.Web.CodeGeneration.Core/2.2.0-preview2-35157": {
-      "sha512": "2ruEkYFVrs4iWVpxH/naj8uAf1G2JxIMAr+H6hKLiDKrd40WlH6cumSGWU5gWBGb/3kFcROuNmaPGbpnOeiaGg==",
+    "Microsoft.VisualStudio.Web.CodeGeneration.Core/2.2.0-preview3-35497": {
+      "sha512": "0/i7x3Vg++0Q4QOi4MwboEtGMRr/FCsLIhMO5dwT0fay65sCnF3mx+0vLIFP83w3tHPz1YK/e00EclfGLesDSA==",
       "type": "package",
-      "path": "microsoft.visualstudio.web.codegeneration.core/2.2.0-preview2-35157",
+      "path": "microsoft.visualstudio.web.codegeneration.core/2.2.0-preview3-35497",
       "files": [
         ".signature.p7s",
         "lib/netstandard2.0/Microsoft.VisualStudio.Web.CodeGeneration.Core.dll",
         "lib/netstandard2.0/Microsoft.VisualStudio.Web.CodeGeneration.Core.xml",
-        "microsoft.visualstudio.web.codegeneration.core.2.2.0-preview2-35157.nupkg.sha512",
+        "microsoft.visualstudio.web.codegeneration.core.2.2.0-preview3-35497.nupkg.sha512",
         "microsoft.visualstudio.web.codegeneration.core.nuspec"
       ]
     },
-    "Microsoft.VisualStudio.Web.CodeGeneration.Design/2.2.0-preview2-35157": {
-      "sha512": "ZiUQ8w4P6iVuFlg0Z1sHlDRXhnYxWOTzfAR4NrDHgHbnTWBauUniqVJPIvY8ilmR1JwGgAhXIOhlq7cni5EmAg==",
+    "Microsoft.VisualStudio.Web.CodeGeneration.Design/2.2.0-preview3-35497": {
+      "sha512": "/2MghaVeI9ZhjG1I2xxHK7XM2/eVstFozAyJUCltGXGz0fF2YMIL2EP1svahywNpNspLlXBMFIqHiD1nJltCXg==",
       "type": "package",
-      "path": "microsoft.visualstudio.web.codegeneration.design/2.2.0-preview2-35157",
+      "path": "microsoft.visualstudio.web.codegeneration.design/2.2.0-preview3-35497",
       "files": [
         ".signature.p7s",
         "lib/net461/dotnet-aspnet-codegenerator-design.exe",
         "lib/net461/dotnet-aspnet-codegenerator-design.xml",
         "lib/netstandard2.0/dotnet-aspnet-codegenerator-design.dll",
         "lib/netstandard2.0/dotnet-aspnet-codegenerator-design.xml",
-        "microsoft.visualstudio.web.codegeneration.design.2.2.0-preview2-35157.nupkg.sha512",
+        "microsoft.visualstudio.web.codegeneration.design.2.2.0-preview3-35497.nupkg.sha512",
         "microsoft.visualstudio.web.codegeneration.design.nuspec",
         "runtimes/win-arm/lib/net461/dotnet-aspnet-codegenerator-design.exe",
         "runtimes/win-arm/lib/net461/dotnet-aspnet-codegenerator-design.xml",
@@ -8922,47 +8922,47 @@
         "runtimes/win7-x86/lib/net461/dotnet-aspnet-codegenerator-design.xml"
       ]
     },
-    "Microsoft.VisualStudio.Web.CodeGeneration.EntityFrameworkCore/2.2.0-preview2-35157": {
-      "sha512": "dC8nzuCYzVoghlZKcKcHPkneBwYE0CxECV4pjYrPiN8QQ5uSn/xBSnt2zKWVpwd/0PP5dTAAQV99eIEy46kzIA==",
+    "Microsoft.VisualStudio.Web.CodeGeneration.EntityFrameworkCore/2.2.0-preview3-35497": {
+      "sha512": "mK+dVChhSjRbHz73pk+XpOERycDFHZn91OOb7SSrFuzY27njrOzWlzY31QxFl1FGQNl4vjiKJW/LgxdSEdU/8A==",
       "type": "package",
-      "path": "microsoft.visualstudio.web.codegeneration.entityframeworkcore/2.2.0-preview2-35157",
+      "path": "microsoft.visualstudio.web.codegeneration.entityframeworkcore/2.2.0-preview3-35497",
       "files": [
         ".signature.p7s",
         "Templates/DbContext/NewLocalDbContext.cshtml",
         "lib/netstandard2.0/Microsoft.VisualStudio.Web.CodeGeneration.EntityFrameworkCore.dll",
         "lib/netstandard2.0/Microsoft.VisualStudio.Web.CodeGeneration.EntityFrameworkCore.xml",
-        "microsoft.visualstudio.web.codegeneration.entityframeworkcore.2.2.0-preview2-35157.nupkg.sha512",
+        "microsoft.visualstudio.web.codegeneration.entityframeworkcore.2.2.0-preview3-35497.nupkg.sha512",
         "microsoft.visualstudio.web.codegeneration.entityframeworkcore.nuspec"
       ]
     },
-    "Microsoft.VisualStudio.Web.CodeGeneration.Templating/2.2.0-preview2-35157": {
-      "sha512": "QTRzZnugM4LkChUjD1cvZPvXZoQXu7Dy9p1fMiExpsmewftD1BZhTujtVFHjv8kTwccEe5cP6BYI1600Llaakg==",
+    "Microsoft.VisualStudio.Web.CodeGeneration.Templating/2.2.0-preview3-35497": {
+      "sha512": "bLyiU5CAhvoASL7yo97xiazB8ETO1SbUWGHfJejOC4slxBn88njRKwCp34zUL7ordxjlrrudrJbd+kN6IPw8dQ==",
       "type": "package",
-      "path": "microsoft.visualstudio.web.codegeneration.templating/2.2.0-preview2-35157",
+      "path": "microsoft.visualstudio.web.codegeneration.templating/2.2.0-preview3-35497",
       "files": [
         ".signature.p7s",
         "lib/netstandard2.0/Microsoft.VisualStudio.Web.CodeGeneration.Templating.dll",
         "lib/netstandard2.0/Microsoft.VisualStudio.Web.CodeGeneration.Templating.xml",
-        "microsoft.visualstudio.web.codegeneration.templating.2.2.0-preview2-35157.nupkg.sha512",
+        "microsoft.visualstudio.web.codegeneration.templating.2.2.0-preview3-35497.nupkg.sha512",
         "microsoft.visualstudio.web.codegeneration.templating.nuspec"
       ]
     },
-    "Microsoft.VisualStudio.Web.CodeGeneration.Utils/2.2.0-preview2-35157": {
-      "sha512": "LL0XF+/QgxX1SvKGMBQmP5lX/TtTBjyGkulA+oCZsrkUiSGd81Ij//F+YbK4TrZClmrC6XnpEiiJLCijOdVfwg==",
+    "Microsoft.VisualStudio.Web.CodeGeneration.Utils/2.2.0-preview3-35497": {
+      "sha512": "OTX7ruD/A/AZ9mTK3SkC1bq1yi61PcjB0SGjFe0fPSQfUT4uRryoZkr0qyUSXOjKGhAzsUakP6kaRgNO0WgwtA==",
       "type": "package",
-      "path": "microsoft.visualstudio.web.codegeneration.utils/2.2.0-preview2-35157",
+      "path": "microsoft.visualstudio.web.codegeneration.utils/2.2.0-preview3-35497",
       "files": [
         ".signature.p7s",
         "lib/netstandard2.0/Microsoft.VisualStudio.Web.CodeGeneration.Utils.dll",
         "lib/netstandard2.0/Microsoft.VisualStudio.Web.CodeGeneration.Utils.xml",
-        "microsoft.visualstudio.web.codegeneration.utils.2.2.0-preview2-35157.nupkg.sha512",
+        "microsoft.visualstudio.web.codegeneration.utils.2.2.0-preview3-35497.nupkg.sha512",
         "microsoft.visualstudio.web.codegeneration.utils.nuspec"
       ]
     },
-    "Microsoft.VisualStudio.Web.CodeGenerators.Mvc/2.2.0-preview2-35157": {
-      "sha512": "gHGPSTghtlJlZu6XCKamqw8lUyNwWlb5byomDrDqlJghWF/PP8H40NGWVEuZI+j8agkhb8pxYAOrRrXLFrPD6Q==",
+    "Microsoft.VisualStudio.Web.CodeGenerators.Mvc/2.2.0-preview3-35497": {
+      "sha512": "L+5jX2iew2BMYiHs1fJEKKrd2N7bauEyzPzJyfwE3j5cjQlRB3guky4ZGd0+8OAz4KSdb4Hk2SDHZ2PpMZZd8A==",
       "type": "package",
-      "path": "microsoft.visualstudio.web.codegenerators.mvc/2.2.0-preview2-35157",
+      "path": "microsoft.visualstudio.web.codegenerators.mvc/2.2.0-preview3-35497",
       "files": [
         ".signature.p7s",
         "Generators/ParameterDefinitions/area.json",
@@ -9049,10 +9049,8 @@
         "Templates/Identity/SupportPages._ViewStart.cshtml",
         "Templates/Identity/_LoginPartial.cshtml",
         "Templates/Identity/wwwroot/css/site.css",
-        "Templates/Identity/wwwroot/css/site.min.css",
         "Templates/Identity/wwwroot/favicon.ico",
         "Templates/Identity/wwwroot/js/site.js",
-        "Templates/Identity/wwwroot/js/site.min.js",
         "Templates/Identity/wwwroot/lib/bootstrap/LICENSE",
         "Templates/Identity/wwwroot/lib/bootstrap/dist/css/bootstrap-grid.css",
         "Templates/Identity/wwwroot/lib/bootstrap/dist/css/bootstrap-grid.css.map",
@@ -9084,17 +9082,14 @@
         "Templates/Identity/wwwroot/lib/bootstrap/dist/js/bootstrap.min.js",
         "Templates/Identity/wwwroot/lib/bootstrap/dist/js/bootstrap.min.js.map",
         "Templates/Identity/wwwroot/lib/bootstrap/dist/js/npm.js",
-        "Templates/Identity/wwwroot/lib/jquery-validation-unobtrusive/.bower.json",
         "Templates/Identity/wwwroot/lib/jquery-validation-unobtrusive/LICENSE.txt",
         "Templates/Identity/wwwroot/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.js",
         "Templates/Identity/wwwroot/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js",
-        "Templates/Identity/wwwroot/lib/jquery-validation/.bower.json",
         "Templates/Identity/wwwroot/lib/jquery-validation/LICENSE.md",
         "Templates/Identity/wwwroot/lib/jquery-validation/dist/additional-methods.js",
         "Templates/Identity/wwwroot/lib/jquery-validation/dist/additional-methods.min.js",
         "Templates/Identity/wwwroot/lib/jquery-validation/dist/jquery.validate.js",
         "Templates/Identity/wwwroot/lib/jquery-validation/dist/jquery.validate.min.js",
-        "Templates/Identity/wwwroot/lib/jquery/.bower.json",
         "Templates/Identity/wwwroot/lib/jquery/LICENSE.txt",
         "Templates/Identity/wwwroot/lib/jquery/dist/jquery.js",
         "Templates/Identity/wwwroot/lib/jquery/dist/jquery.min.js",
@@ -9172,14 +9167,11 @@
         "Templates/Identity_Versioned/Bootstrap3/SupportPages._ViewStart.cshtml",
         "Templates/Identity_Versioned/Bootstrap3/_LoginPartial.cshtml",
         "Templates/Identity_Versioned/Bootstrap3/wwwroot/css/site.css",
-        "Templates/Identity_Versioned/Bootstrap3/wwwroot/css/site.min.css",
         "Templates/Identity_Versioned/Bootstrap3/wwwroot/favicon.ico",
         "Templates/Identity_Versioned/Bootstrap3/wwwroot/images/banner1.svg",
         "Templates/Identity_Versioned/Bootstrap3/wwwroot/images/banner2.svg",
         "Templates/Identity_Versioned/Bootstrap3/wwwroot/images/banner3.svg",
         "Templates/Identity_Versioned/Bootstrap3/wwwroot/js/site.js",
-        "Templates/Identity_Versioned/Bootstrap3/wwwroot/js/site.min.js",
-        "Templates/Identity_Versioned/Bootstrap3/wwwroot/lib/bootstrap/.bower.json",
         "Templates/Identity_Versioned/Bootstrap3/wwwroot/lib/bootstrap/LICENSE",
         "Templates/Identity_Versioned/Bootstrap3/wwwroot/lib/bootstrap/dist/css/bootstrap-theme.css",
         "Templates/Identity_Versioned/Bootstrap3/wwwroot/lib/bootstrap/dist/css/bootstrap-theme.css.map",
@@ -9197,17 +9189,14 @@
         "Templates/Identity_Versioned/Bootstrap3/wwwroot/lib/bootstrap/dist/js/bootstrap.js",
         "Templates/Identity_Versioned/Bootstrap3/wwwroot/lib/bootstrap/dist/js/bootstrap.min.js",
         "Templates/Identity_Versioned/Bootstrap3/wwwroot/lib/bootstrap/dist/js/npm.js",
-        "Templates/Identity_Versioned/Bootstrap3/wwwroot/lib/jquery-validation-unobtrusive/.bower.json",
         "Templates/Identity_Versioned/Bootstrap3/wwwroot/lib/jquery-validation-unobtrusive/LICENSE.txt",
         "Templates/Identity_Versioned/Bootstrap3/wwwroot/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.js",
         "Templates/Identity_Versioned/Bootstrap3/wwwroot/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js",
-        "Templates/Identity_Versioned/Bootstrap3/wwwroot/lib/jquery-validation/.bower.json",
         "Templates/Identity_Versioned/Bootstrap3/wwwroot/lib/jquery-validation/LICENSE.md",
         "Templates/Identity_Versioned/Bootstrap3/wwwroot/lib/jquery-validation/dist/additional-methods.js",
         "Templates/Identity_Versioned/Bootstrap3/wwwroot/lib/jquery-validation/dist/additional-methods.min.js",
         "Templates/Identity_Versioned/Bootstrap3/wwwroot/lib/jquery-validation/dist/jquery.validate.js",
         "Templates/Identity_Versioned/Bootstrap3/wwwroot/lib/jquery-validation/dist/jquery.validate.min.js",
-        "Templates/Identity_Versioned/Bootstrap3/wwwroot/lib/jquery/.bower.json",
         "Templates/Identity_Versioned/Bootstrap3/wwwroot/lib/jquery/LICENSE.txt",
         "Templates/Identity_Versioned/Bootstrap3/wwwroot/lib/jquery/dist/jquery.js",
         "Templates/Identity_Versioned/Bootstrap3/wwwroot/lib/jquery/dist/jquery.min.js",
@@ -9260,7 +9249,7 @@
         "lib/netstandard2.0/Microsoft.VisualStudio.Web.CodeGenerators.Mvc.xml",
         "lib/netstandard2.0/bootstrap3_identitygeneratorfilesconfig.json",
         "lib/netstandard2.0/bootstrap4_identitygeneratorfilesconfig.json",
-        "microsoft.visualstudio.web.codegenerators.mvc.2.2.0-preview2-35157.nupkg.sha512",
+        "microsoft.visualstudio.web.codegenerators.mvc.2.2.0-preview3-35497.nupkg.sha512",
         "microsoft.visualstudio.web.codegenerators.mvc.nuspec"
       ]
     },
@@ -15068,7 +15057,7 @@
       "Microsoft.AspNetCore.Authentication.JwtBearer >= 2.2.0-preview3-35497",
       "Microsoft.EntityFrameworkCore >= 2.2.0-preview3-35497",
       "Microsoft.NETCore.App >= 2.1.0",
-      "Microsoft.VisualStudio.Web.CodeGeneration.Design >= 2.2.0-preview2-35157",
+      "Microsoft.VisualStudio.Web.CodeGeneration.Design >= 2.2.0-preview3-35497",
       "NLog.Web.AspNetCore >= 4.7.0",
       "Security.Bearer.Helpers >= 1.0.0",
       "Swashbuckle.AspNetCore >= 3.0.0",
@@ -15169,7 +15158,7 @@
           },
           "Microsoft.VisualStudio.Web.CodeGeneration.Design": {
             "target": "Package",
-            "version": "[2.2.0-preview2-35157, )"
+            "version": "[2.2.0-preview3-35497, )"
           },
           "NLog.Web.AspNetCore": {
             "target": "Package",
