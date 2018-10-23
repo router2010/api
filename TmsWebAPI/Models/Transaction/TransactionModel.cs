@@ -25,5 +25,7 @@
         public string Curreny { get; set; }
         public string CardType { get; set; }
         public string Address { get; set; }
+
+        public string DataField63 { get; set; }
     }
 }

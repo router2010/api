@@ -6,7 +6,9 @@ using System.IO;
 using System.Linq;
 using System.Net;
 using TmsWebAPI.Infrastructure;
+using TmsWebAPI.Infrastructure.TLV;
 using TmsWebAPI.Models.Transaction;
+using Verisoft.EntityLibrary.Model;
 using Verisoft.Modules.Services.UnitOfWork;
 
 namespace TmsWebAPI.Controllers
@@ -43,13 +45,12 @@ namespace TmsWebAPI.Controllers
             else if (terminal.Status != (int)Enums.Flag.ACTIVE)
                 return NotFound("Terminal is not active");
 
-            var filePath = Path.Combine(Directory.GetCurrentDirectory(), "Template", "approved.html");
+            var filePath = Path.Combine(Directory.GetCurrentDirectory(), "Templates", "approved.html");
 
             string htmlTemplate = System.IO.File.ReadAllText(filePath);
 
             htmlTemplate = htmlTemplate.Replace("@Model.MerchantName", model.MerchantName);
             htmlTemplate = htmlTemplate.Replace("@Model.Address", model.Address);
-            htmlTemplate = htmlTemplate.Replace("@Model.City", model.City);
             htmlTemplate = htmlTemplate.Replace("@Model.Date", model.Date);
             htmlTemplate = htmlTemplate.Replace("@Model.Batch", model.Batch);
             htmlTemplate = htmlTemplate.Replace("@Model.Stan", model.Stan);
@@ -63,6 +64,44 @@ namespace TmsWebAPI.Controllers
             else
                 htmlTemplate = htmlTemplate.Replace("@Model.InvoiceNumber", string.Empty);
 
+            model.PAN = string.Format("**** **** **** {0}", model.PAN.Substring(model.PAN.Length - 4));
+
+            if (!string.IsNullOrEmpty(model.DataField63))
+            {
+                _logger.Info(model.DataField63);
+
+                TLV tlv = new TLV();
+                tlv.ParseTlv(Utils.HexToByteArray(model.DataField63));
+
+                var tag13 = tlv.ObjectList.FirstOrDefault(r => r.TagStr == "13");
+                if (tag13 != null)
+                {
+                    if (string.IsNullOrEmpty(model.CardType))
+                        model.CardType = Utils.HexStringToString(tag13.ValueStr).Trim();
+                }
+            }
+
+            if (string.IsNullOrEmpty(model.Curreny))
+                model.Curreny = "EUR";
+
+            var merchant = _unitOfWork.MerchantRepository.FindFirstBy(r => r.MerchantId == terminal.MerchantId);
+            var terminalContactInfo = _unitOfWork.Repository<Contactinfo>().FindFirstBy(r => r.ObjectId == terminal.TerminalId && r.ObjecttypeId == (int)Enums.ObjectType.Terminal);
+
+            if (merchant != null)
+                model.MerchantName = merchant.Name;
+
+            if (terminalContactInfo != null)
+                model.City = string.IsNullOrEmpty(terminalContactInfo.State) ? terminalContactInfo.City : terminalContactInfo.State;
+
+            if (string.IsNullOrEmpty(model.City))
+            {
+                var merchantContactInfo = _unitOfWork.Repository<Contactinfo>().FindFirstBy(r => r.ObjectId == terminal.MerchantId && r.ObjecttypeId == (int)Enums.ObjectType.Merchant);
+
+                if (merchantContactInfo != null)
+                    model.City = string.IsNullOrEmpty(merchantContactInfo.State) ? merchantContactInfo.City : merchantContactInfo.State;
+            }
+
+            htmlTemplate = htmlTemplate.Replace("@Model.City", model.City);
             htmlTemplate = htmlTemplate.Replace("@Model.TxType", model.TxType);
             htmlTemplate = htmlTemplate.Replace("@Model.TxResult", model.TxResult);
             htmlTemplate = htmlTemplate.Replace("@Model.TransactionAmount", model.TransactionAmount);
@@ -76,10 +115,10 @@ namespace TmsWebAPI.Controllers
             htmlTemplate = htmlTemplate.Replace("@Model.ResponseCode", model.ResponseCode);
             htmlTemplate = htmlTemplate.Replace("@Model.ResultofResponseCode", model.ResponseCode);
 
-            Verisoft.EntityLibrary.Model.Email mail = new Verisoft.EntityLibrary.Model.Email
+            Email mail = new Email
             {
                 EMAILSENDER_ID = _smtpSettings.SenderId,
-                DEVICE_TYPE = 1, // 1- Android, 2- Fly POS //model.deviceType,
+                DEVICE_TYPE = (int)Enums.DeviceType.Android,
                 TERMINAL_ID = terminal.TerminalId,
                 PRIORITY = 1,
                 RECEIVER = receiverEmailAddress,
@@ -89,7 +128,7 @@ namespace TmsWebAPI.Controllers
                 INSERTDATE = DateTime.Now
             };
 
-            _unitOfWork.Repository<Verisoft.EntityLibrary.Model.Email>().Add(mail);
+            _unitOfWork.Repository<Email>().Add(mail);
             try
             {
                 _unitOfWork.Commit(3);
@@ -164,7 +203,7 @@ namespace TmsWebAPI.Controllers
             Verisoft.EntityLibrary.Model.Email mail = new Verisoft.EntityLibrary.Model.Email
             {
                 EMAILSENDER_ID = _smtpSettings.SenderId,
-                DEVICE_TYPE = 1, // 1- Android, 2- Fly POS //model.deviceType,
+                DEVICE_TYPE = (int)Enums.DeviceType.Android,
                 TERMINAL_ID = terminal.TerminalId,
                 PRIORITY = 1,
                 RECEIVER = model.receiverEmailAddress,
