@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Linq;
-using System.Security.Claims;
 using System.Text;
 using CommonModules.CommonType;
 using CommonTypes;
@@ -16,7 +15,7 @@ using Verisoft.Modules.Services.UnitOfWork;
 
 namespace TmsWebAPI.Controllers
 {
-    [AllowAnonymous()]
+    [AllowAnonymous]
     [Route("api/[controller]")]
     public class AuthenticateController : Controller
     {
@@ -93,8 +92,10 @@ namespace TmsWebAPI.Controllers
 
             return Ok(new TokenModel
             {
+                TokenType = _bearerTokenInfo.TokenType,
                 AccessToken = token.Value,
                 Expires = token.ValidTo,
+                ExpiresIn = (long)(token.ValidTo.Subtract(new DateTime(1970, 1, 1))).TotalSeconds
             });
         }
 

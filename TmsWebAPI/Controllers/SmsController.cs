@@ -42,7 +42,7 @@ namespace TmsWebAPI.Controllers
                 return BadRequest("Terminal device id claim doesn't exist in the token");
 
             var claimDeviceType = User.Claims.Where(r => r.Type == CustomClaimTypes.DeviceType).FirstOrDefault();
-            if (claimTerminalDeviceId == null)
+            if (claimDeviceType == null)
                 return BadRequest("Terminal device type claim doesn't exist in the token");
 
             var terminal = _unitOfWork.TerminalRepository.FindFirstBy(r => r.TerminalCode == claimTerminalCode.Value);
@@ -72,10 +72,9 @@ namespace TmsWebAPI.Controllers
 
                 if (smsTemplateModel != null)
                 {
-                    var merchant = _unitOfWork.MerchantRepository.FindFirstBy(r => r.MerchantId == terminal.MerchantId);
                     var terminalContactInfo = _unitOfWork.Repository<Contactinfo>().FindFirstBy(r => r.ObjectId == terminal.TerminalId && r.ObjecttypeId == (int)Enums.ObjectType.Terminal);
 
-                    smsTemplateModel.MerchantName = merchant.Name;
+                    smsTemplateModel.MerchantName = terminal.SlipName;
                     smsTemplateModel.TownOfMerchant = terminalContactInfo.State;
                     smsTemplateModel.TransactionAmount = model.txAmount;
                     smsTemplateModel.CardNumber = string.Format("**** **** **** {0}", model.pan.Substring(model.pan.Length - 4));
@@ -92,26 +91,31 @@ namespace TmsWebAPI.Controllers
 
             try
             {
-                var sms = new Sms
+                if (!string.IsNullOrEmpty(smsTemplateString))
                 {
-                    SMSSENDER_ID = 1,
-                    DEVICE_TYPE = int.Parse(claimDeviceType.Value),
-                    TERMINAL_ID = terminal.TerminalId,
-                    PRIORITY = 1,
-                    RECEIVER_GSM = model.receiverGsm,
-                    TEXT = smsTemplateString,
-                    STATUS = 0,
-                    INSERTDATE = DateTime.Now,
-                    AUTHCODE = model.authcode,
-                    BATCH_NO = model.batchNo,
-                    STAN = model.stan,
-                    TX_DATE = model.txDate,
-                    TX_AMOUNT = model.txAmount
-                };
+                    var sms = new Sms
+                    {
+                        SMSSENDER_ID = 1,
+                        DEVICE_TYPE = int.Parse(claimDeviceType.Value),
+                        TERMINAL_ID = terminal.TerminalId,
+                        PRIORITY = 1,
+                        RECEIVER_GSM = model.receiverGsm,
+                        TEXT = smsTemplateString,
+                        STATUS = 0,
+                        INSERTDATE = DateTime.Now,
+                        AUTHCODE = model.authcode,
+                        BATCH_NO = model.batchNo,
+                        STAN = model.stan,
+                        TX_DATE = model.txDate,
+                        TX_AMOUNT = model.txAmount
+                    };
 
-                _unitOfWork.Repository<Sms>().Add(sms);
-                _unitOfWork.Commit(3);
-                return Ok(sms.SMS_ID);
+                    _unitOfWork.Repository<Sms>().Add(sms);
+                    _unitOfWork.Commit(3);
+                    return Ok(sms.SMS_ID);
+                }
+                else
+                    return new StatusCodeResult((int)HttpStatusCode.InternalServerError);
             }
             catch (Exception e)
             {

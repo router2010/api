@@ -10,7 +10,6 @@ using Newtonsoft.Json;
 using Newtonsoft.Json.Serialization;
 using Security.Bearer.Helpers;
 using Swashbuckle.AspNetCore.Swagger;
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -126,6 +125,7 @@ namespace TmsWebAPI
             });
 
             services.AddOptions();
+            services.Configure<ApplicationSettings>(Configuration.GetSection("ApplicationSettings"));
             services.Configure<SmtpSettings>(Configuration.GetSection("SmtpSettings"));
             services.Configure<BearerTokenInfo>(Configuration.GetSection("BearerTokenInfo"));
 

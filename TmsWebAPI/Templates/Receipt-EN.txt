@@ -1,0 +1,125 @@
+﻿<html>
+<head>
+    <style type="text/css">
+        .tg {
+            border-collapse: collapse;
+            border-spacing: 0;
+            width: 395px;
+        }
+
+            .tg td {
+                font-family: Arial, sans-serif;
+                font-size: 14px;
+                padding: 10px 5px;
+                border-style: solid;
+                border-width: 1px;
+                overflow: hidden;
+                word-break: normal;
+                border-color: black;
+            }
+
+            .tg th {
+                font-family: Arial, sans-serif;
+                font-size: 14px;
+                font-weight: normal;
+                padding: 10px 5px;
+                border-style: solid;
+                border-width: 1px;
+                overflow: hidden;
+                word-break: normal;
+                border-color: black;
+            }
+
+            .tg .tg-0r18 {
+                font-size: 14px;
+                border-color: inherit;
+                text-align: center;
+                vertical-align: top
+            }
+
+            .tg .tg-ksf5 {
+                font-size: 13px;
+                background-color: #c0c0c0;
+                border-color: inherit;
+                vertical-align: top
+            }
+
+            .tg .tg-us36 {
+                border-color: inherit;
+                vertical-align: top
+            }
+
+            .tg .tg-xxzo {
+                background-color: #c0c0c0;
+                border-color: inherit;
+                vertical-align: top
+            }
+
+            .tg .tg-yw4l {
+                vertical-align: top
+            }
+    </style>
+</head>
+
+<body>
+    <table class="tg">
+        <tr>
+            <th class="tg-0r18"><span style="font-weight:bold">RECEIPT</span></th>
+        </tr>
+
+        <tr>
+            <td class="tg-us36">
+                Merchant: {MerchantName}<br />
+				Address: {MerchantAddress} <br />
+				City: {MerchantCity} <br />
+                Date and time: {TransactionDateTime}<br />
+                <b>
+                    Terminal: {TerminalCode}
+                </b>
+            </td>
+        </tr>
+		
+        <tr>
+            <td class="tg-yw4l">
+                <b> <span> Transaction<br /> </span> </b>
+                {TransactionType}: <span style="float: right; padding-right: 10px;">  {ResponseMessage} </span><br />
+                Amount: <span style="float: right; padding-right: 10px;"> {Amount} {Currency}</span><br />
+                {InvoiceNumber}
+            </td>
+        </tr>
+		
+		<tr>
+            <td class="tg-us36">
+                <b> <span> Card type: </span> </b> <span style="padding-right: 10px;">  {CardType} </span><br />
+                Card: <span style="padding-right: 10px;"><{CardReaderType}>{CardNumber}</span><br />
+                AID: <span style="padding-right: 10px;"> {AID} </span><br />
+            </td>
+        </tr>
+
+		<tr>
+            <td class="tg-us36">
+                <span> Auth code:   </span> <span style="padding-right: 10px;">  {AuthCode} </span><br />
+                Resp Code: <span style="padding-right: 10px;">{ResponseCode}</span><br />
+                Batch: <span style="padding-right: 10px;"> {Batch} </span><br />
+				Stan: <span style="padding-right: 10px;"> {Stan} </span><br />
+            </td>
+        </tr>
+        
+        <tr>
+            <td class="tg-yw4l">
+                Confirmation of the transaction from the ČSOB payment terminal. <br /> Thank you for purchase!
+            </td>
+        </tr>
+		<tr>
+			<td class="tg-yw4l">
+				Track Number: {TrackNumber}
+			</td>
+		</tr>
+		<tr>
+			<td class="tg-yw4l">
+				Sending Date: {SendingDate}
+			</td>
+		</tr>
+    </table>
+</body>
+</html>

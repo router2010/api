@@ -2,7 +2,6 @@
 using System.Collections.Generic;
 
 namespace Verisoft.EntityLibrary.Model
-
 {
     public partial class Terminal
     {
@@ -89,6 +88,8 @@ namespace Verisoft.EntityLibrary.Model
         public DateTime? Lastupdatedate { get; set; }
         public int? LastupdateuserId { get; set; }
         public int Status { get; set; }
+
+        public DateTime? LAST_EOD_DATE { get; set; }
 
         public Communication Communication { get; set; }
         public User Insertuser { get; set; }

@@ -202,9 +202,9 @@ namespace TmsWebAPI.Infrastructure.Sms
                 template = RemoveLineFromTemplate(template, 7);
 
             if (string.IsNullOrEmpty(model.InvoiceNumber))
-                template = template.Remove(template.LastIndexOf(Environment.NewLine));
+                template = template.Remove(template.LastIndexOf(Environment.NewLine, StringComparison.Ordinal));
 
-            if (model.Language.ToUpper() != "EN")
+            if (!model.Language.Equals("EN", StringComparison.OrdinalIgnoreCase))
                 template = Utils.RemoveDiacritics(template);
 
             return template;

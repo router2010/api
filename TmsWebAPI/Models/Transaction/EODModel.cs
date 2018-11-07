@@ -23,13 +23,15 @@ namespace TmsWebAPI.Models.Transaction
 
         public int TxType { get; set; }
 
-        public string Title { get; set; }
+        public string Title { get; set; } 
 
         public IList<EODData> EodDatas { get; set; }
 
         public EODData TerminalTotal { get; set; }
 
         public EODData HostTotal { get; set; }
+
+        public string DataField63 { get; set; }
     }
 
     public class EODData
