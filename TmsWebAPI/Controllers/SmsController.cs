@@ -120,6 +120,7 @@ namespace TmsWebAPI.Controllers
             catch (Exception e)
             {
                 _logger.Error(e);
+                _logger.Error(model.DataField63);
                 return new StatusCodeResult((int)HttpStatusCode.InternalServerError);
             }
         }

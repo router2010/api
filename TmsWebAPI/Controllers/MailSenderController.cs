@@ -133,6 +133,7 @@ namespace TmsWebAPI.Controllers
                 catch (Exception ex)
                 {
                     _logger.Error(ex);
+                    _logger.Error(model.DataField63);
                     return new StatusCodeResult((int)HttpStatusCode.InternalServerError);
                 }
             }
@@ -164,6 +165,8 @@ namespace TmsWebAPI.Controllers
             string emailSubject = null;
             if (!string.IsNullOrEmpty(model.DataField63))
             {
+                _logger.Info(model.DataField63);
+
                 TLV tlv = new TLV();
                 tlv.ParseTlv(Utils.HexToByteArray(model.DataField63));
 
@@ -223,6 +226,7 @@ namespace TmsWebAPI.Controllers
             catch (Exception e)
             {
                 _logger.Error(e);
+                _logger.Error(model.DataField63);
                 return new StatusCodeResult((int)HttpStatusCode.InternalServerError);
             }
         }
