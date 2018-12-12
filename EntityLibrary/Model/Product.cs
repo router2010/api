@@ -27,10 +27,10 @@ namespace Verisoft.EntityLibrary.Model
         public int? LastupdateuserId { get; set; }
         public int Status { get; set; }
 
-        public Category Category { get; set; }
-        public User Insertuser { get; set; }
-        public User Lastupdateuser { get; set; }
-        public Constant StatusNavigation { get; set; }
-        public ICollection<MerchantProduct> MerchantProduct { get; set; }
+        public virtual Category Category { get; set; }
+        public virtual User Insertuser { get; set; }
+        public virtual User Lastupdateuser { get; set; }
+        public virtual Constant StatusNavigation { get; set; }
+        public virtual ICollection<MerchantProduct> MerchantProduct { get; set; }
     }
 }

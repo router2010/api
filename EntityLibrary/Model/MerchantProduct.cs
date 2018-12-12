@@ -2,7 +2,6 @@
 using System.Collections.Generic;
 
 namespace Verisoft.EntityLibrary.Model
-
 {
     public partial class MerchantProduct
     {
@@ -15,10 +14,10 @@ namespace Verisoft.EntityLibrary.Model
         public DateTime? Lastupdatedate { get; set; }
         public int? LastupdateuserId { get; set; }
 
-        public Category Category { get; set; }
-        public User Insertuser { get; set; }
-        public User Lastupdateuser { get; set; }
-        public Merchant Merchant { get; set; }
-        public Product Product { get; set; }
+        public virtual Category Category { get; set; }
+        public virtual User Insertuser { get; set; }
+        public virtual User Lastupdateuser { get; set; }
+        public virtual Merchant Merchant { get; set; }
+        public virtual Product Product { get; set; }
     }
 }

@@ -17,7 +17,7 @@ namespace Verisoft.EntityLibrary.Model
         public string Typefullname { get; set; }
         public long PrimaryKeyId { get; set; }
 
-        public User User { get; set; }
-        public ICollection<AuditLogDetail> AuditLogDetail { get; set; }
+        public virtual User User { get; set; }
+        public virtual ICollection<AuditLogDetail> AuditLogDetail { get; set; }
     }
 }

@@ -1,54 +1,15 @@
 ﻿using AutoMapper;
-using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using Microsoft.IdentityModel.Tokens;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Serialization;
-using Security.Bearer.Helpers;
-using Swashbuckle.AspNetCore.Swagger;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
+using TmsWebAPI.Configurations;
 using TmsWebAPI.Infrastructure;
 using Verisoft.EntityLibrary;
-using Verisoft.Modules.Services;
-using Verisoft.Modules.Services.Acquirer.Atom;
-using Verisoft.Modules.Services.BIN_;
-using Verisoft.Modules.Services.BIN_.Atom;
-using Verisoft.Modules.Services.CAPublicKeys;
-using Verisoft.Modules.Services.CAPublicKeys.Atom;
-using Verisoft.Modules.Services.Commission;
-using Verisoft.Modules.Services.Commission.Atom;
-using Verisoft.Modules.Services.Communication;
-using Verisoft.Modules.Services.Communication.Atom;
-using Verisoft.Modules.Services.Constant;
-using Verisoft.Modules.Services.Constant.Atom;
-using Verisoft.Modules.Services.ContactInfo;
-using Verisoft.Modules.Services.ContactInfo.Atom;
-using Verisoft.Modules.Services.Currency;
-using Verisoft.Modules.Services.Currency.Atom;
-using Verisoft.Modules.Services.EmvProfile;
-using Verisoft.Modules.Services.EmvProfile.Atom;
-using Verisoft.Modules.Services.Issuer;
-using Verisoft.Modules.Services.Issuer.Atom;
-using Verisoft.Modules.Services.Log;
-using Verisoft.Modules.Services.Log.Atom;
-using Verisoft.Modules.Services.Merchant;
-using Verisoft.Modules.Services.Merchant.Atom;
-using Verisoft.Modules.Services.NetworkMessage;
-using Verisoft.Modules.Services.NetworkMessage.Atom;
-using Verisoft.Modules.Services.Permission;
-using Verisoft.Modules.Services.Permission.Atom;
-using Verisoft.Modules.Services.ResponseCode;
-using Verisoft.Modules.Services.ResponseCode.Atom;
-using Verisoft.Modules.Services.ResponseData;
-using Verisoft.Modules.Services.ResponseData.Atom;
-using Verisoft.Modules.Services.UnitOfWork;
 
 namespace TmsWebAPI
 {
@@ -78,31 +39,7 @@ namespace TmsWebAPI
         {
             services.AddDbContext<TmsContext>(options => options.UseSqlServer(Configuration.GetConnectionString("DefaultConnection")));
 
-            services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJwtBearer(options =>
-            {
-                options.TokenValidationParameters = new TokenValidationParameters
-                {
-                    ValidateIssuer = true,
-                    ValidateAudience = true,
-                    ValidateLifetime = true,
-                    ValidateIssuerSigningKey = true,
-
-                    ValidIssuer = Configuration.GetSection("BearerTokenInfo:Issuer").Value,
-                    ValidAudience = Configuration.GetSection("BearerTokenInfo:Audience").Value,
-                    IssuerSigningKey = JwtSecurityKey.Create(Configuration.GetSection("BearerTokenInfo:SecurityKey").Value)
-                };
-
-                options.Events = new JwtBearerEvents
-                {
-                    OnAuthenticationFailed = context =>
-                    {
-                        if (context.Exception.GetType() == typeof(SecurityTokenExpiredException))
-                            context.Response.Headers.Add("Token-Expired", "true");
-
-                        return Task.CompletedTask;
-                    }
-                };
-            });
+            services.AddAuthentication(Configuration);
 
             services.AddRouting(opt => opt.LowercaseUrls = true);
 
@@ -113,7 +50,6 @@ namespace TmsWebAPI
 
             services.AddMvc(opt =>
             {
-
                 opt.SslPort = _httpsPort;
                 // Force the clients for https
                 opt.Filters.Add(typeof(RequireHttpsAttribute));
@@ -125,6 +61,7 @@ namespace TmsWebAPI
             });
 
             services.AddOptions();
+
             services.Configure<ApplicationSettings>(Configuration.GetSection("ApplicationSettings"));
             services.Configure<SmtpSettings>(Configuration.GetSection("SmtpSettings"));
             services.Configure<BearerTokenInfo>(Configuration.GetSection("BearerTokenInfo"));
@@ -132,54 +69,11 @@ namespace TmsWebAPI
             services.AddAutoMapper();
 
             // Register the Swagger generator, defining 1 or more Swagger documents
-            services.AddSwaggerGen(c =>
-            {
-                c.SwaggerDoc("v1", new Info
-                {
-                    Version = "v1",
-                    Title = "CardIxTms",
-                    Description = "Swagger",
-                    TermsOfService = "CardIxTms Swagger -Verisoft",
-                    Contact = new Contact
-                    {
-                        Name = "Verisoft",
-                        Email = string.Empty,
-                        Url = "www.verisoft.com"
-                    }
-                });
-                c.AddSecurityDefinition("Bearer", new ApiKeyScheme
-                {
-                    In = "header",
-                    Description = "Please enter JWT with Bearer into field",
-                    Name = "Authorization",
-                    Type = "apiKey"
-                });
-                c.AddSecurityRequirement(new Dictionary<string, IEnumerable<string>>
-                {
-                    {"Bearer", Enumerable.Empty<string>()},
-                });
-            });
+            services.AddSwagger();
 
             AutoMapperConfiguration.Init();
 
-            services.AddScoped<IUnitOfWork, UnitOfWork>();
-            services.AddScoped<IAcquirerRepository, AcquirerService>();
-            services.AddScoped<IBinRepository, BinService>();
-            services.AddScoped<ICAPublicKeyRepository, CAPublicKeyService>();
-            services.AddScoped<ICommissionRepository, CommissionService>();
-            services.AddScoped<ICommunicationRepository, CommunicationService>();
-            services.AddScoped<IConstantRepository, ConstantService>();
-            services.AddScoped<IContactInfoRepository, ContactInfoService>();
-            services.AddScoped<ICurrencyRepository, CurrencyService>();
-            services.AddScoped<IEmvProfileRepository, EmvProfileService>();
-            services.AddScoped<IIssuerRepository, IssuerService>();
-            services.AddScoped<IMerchantRepository, MerchantService>();
-            services.AddScoped<INetworkMessageRepository, NetworkMessageService>();
-            services.AddScoped<IPermissionRepository, PermissionService>();
-            services.AddScoped<IResponseCodeRepository, ResponseCodeService>();
-            services.AddScoped<IResponseDataRepository, ResponseDataService>();
-            services.AddScoped<ILogRepository, LogService>();
-            services.AddSingleton<Log.ILogger, Log.NLogLogger>();
+            services.AddDependencies();
         }
 
         // This method gets called by the runtime. Use this method to configure the HTTP request pipeline.

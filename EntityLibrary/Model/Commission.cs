@@ -17,9 +17,9 @@ namespace Verisoft.EntityLibrary.Model
         public DateTime? Lastupdatedate { get; set; }
         public int? LastupdateuserId { get; set; }
 
-        public Constant Brand { get; set; }
-        public User Insertuser { get; set; }
-        public User Lastupdateuser { get; set; }
-        public Constant ProductType { get; set; }
+        public virtual Constant Brand { get; set; }
+        public virtual User Insertuser { get; set; }
+        public virtual User Lastupdateuser { get; set; }
+        public virtual Constant ProductType { get; set; }
     }
 }

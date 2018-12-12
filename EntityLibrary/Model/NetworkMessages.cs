@@ -2,7 +2,6 @@
 using System.Collections.Generic;
 
 namespace Verisoft.EntityLibrary.Model
-
 {
     public partial class NetworkMessages
     {
@@ -21,5 +20,7 @@ namespace Verisoft.EntityLibrary.Model
         public string InternalResponseCode { get; set; }
         public string InternalErrorMessage { get; set; }
         public string ErrorMessage { get; set; }
+        public string ApkVersion { get; set; }
+        public DateTime? LastParameterDownload { get; set; }
     }
 }

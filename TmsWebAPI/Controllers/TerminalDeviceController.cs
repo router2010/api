@@ -51,7 +51,7 @@ namespace TmsWebAPI.Controllers
                 BATCHNO = string.IsNullOrEmpty(terminal.Bat) ? "000000" : terminal.Bat.PadLeft(6, '0'),
                 STAN = string.IsNullOrEmpty(terminal.Stan) ? "000000" : terminal.Stan.PadLeft(6, '0'),
                 EMAIL = terminalContactInfo?.Email,
-                LAST_EOD_DATE = terminal.LAST_EOD_DATE
+                LAST_EOD_DATE = terminal.LastEodDate
             };
 
             foreach (var item in terminal.TerminalAcquirerMap)

@@ -95,24 +95,24 @@ namespace TmsWebAPI.Controllers
                 {
                     var sms = new Sms
                     {
-                        SMSSENDER_ID = 1,
-                        DEVICE_TYPE = int.Parse(claimDeviceType.Value),
-                        TERMINAL_ID = terminal.TerminalId,
-                        PRIORITY = 1,
-                        RECEIVER_GSM = model.receiverGsm,
-                        TEXT = smsTemplateString,
-                        STATUS = 0,
-                        INSERTDATE = DateTime.Now,
-                        AUTHCODE = model.authcode,
-                        BATCH_NO = model.batchNo,
-                        STAN = model.stan,
-                        TX_DATE = model.txDate,
-                        TX_AMOUNT = model.txAmount
+                        SmssenderId = 1,
+                        DeviceType = int.Parse(claimDeviceType.Value),
+                        TerminalId = terminal.TerminalId,
+                        Priority = 1,
+                        ReceiverGsm = model.receiverGsm,
+                        Text = smsTemplateString,
+                        Status = 0,
+                        Insertdate = DateTime.Now,
+                        Authcode = model.authcode,
+                        BatchNo = model.batchNo,
+                        Stan = model.stan,
+                        TxDate = model.txDate,
+                        TxAmount = model.txAmount
                     };
 
                     _unitOfWork.Repository<Sms>().Add(sms);
                     _unitOfWork.Commit(3);
-                    return Ok(sms.SMS_ID);
+                    return Ok(sms.SmsId);
                 }
                 else
                     return new StatusCodeResult((int)HttpStatusCode.InternalServerError);

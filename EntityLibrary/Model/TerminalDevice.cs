@@ -2,7 +2,6 @@
 using System.Collections.Generic;
 
 namespace Verisoft.EntityLibrary.Model
-
 {
     public partial class TerminalDevice
     {
@@ -14,8 +13,8 @@ namespace Verisoft.EntityLibrary.Model
         public DateTime? Lastupdatedate { get; set; }
         public int Status { get; set; }
 
-        public Constant DeviceTypeNavigation { get; set; }
-        public Constant StatusNavigation { get; set; }
-        public Terminal Terminal { get; set; }
+        public virtual Constant DeviceTypeNavigation { get; set; }
+        public virtual Constant StatusNavigation { get; set; }
+        public virtual Terminal Terminal { get; set; }
     }
 }

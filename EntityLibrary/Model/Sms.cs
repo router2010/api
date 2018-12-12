@@ -1,34 +1,30 @@
-﻿
-using System.ComponentModel.DataAnnotations;
+﻿using System;
+using System.Collections.Generic;
 
 namespace Verisoft.EntityLibrary.Model
 {
     public partial class Sms
     {
-        public Sms()
-        {
-            
-        }
+        public int SmsId { get; set; }
+        public int SmssenderId { get; set; }
+        public int DeviceType { get; set; }
+        public int TerminalId { get; set; }
+        public int Priority { get; set; }
+        public string ReceiverGsm { get; set; }
+        public string Text { get; set; }
+        public string TraceNo { get; set; }
+        public int Status { get; set; }
+        public string Sendservice { get; set; }
+        public DateTime? Senddate { get; set; }
+        public string Result { get; set; }
+        public string Stan { get; set; }
+        public string BatchNo { get; set; }
+        public string Authcode { get; set; }
+        public string TxDate { get; set; }
+        public string TxAmount { get; set; }
+        public DateTime Insertdate { get; set; }
 
-        [Key]
-        public int SMS_ID { get; set; }
-        public int SMSSENDER_ID { get; set; }
-        public int DEVICE_TYPE { get; set; }
-        public int TERMINAL_ID { get; set; }
-        public int PRIORITY { get; set; }
-        public string RECEIVER_GSM { get; set; }
-        public string TEXT { get; set; }
-        public string TRACE_NO { get; set; }
-        public int STATUS { get; set; }
-        public string SENDSERVICE { get; set; }
-        public System.DateTime? SENDDATE { get; set; }
-        public string RESULT { get; set; }
-        public System.DateTime INSERTDATE { get; set; }
-        public string STAN { get; set; }
-        public string BATCH_NO { get; set; }
-        public string AUTHCODE { get; set; }
-        public string TX_DATE { get; set; }
-        public string TX_AMOUNT { get; set; }
-        public Terminal Terminal { get; set; }
+        public virtual Smssender Smssender { get; set; }
+        public virtual Terminal Terminal { get; set; }
     }
 }

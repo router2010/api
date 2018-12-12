@@ -2,7 +2,6 @@
 using System.Collections.Generic;
 
 namespace Verisoft.EntityLibrary.Model
-
 {
     public partial class ResponseData
     {
@@ -17,9 +16,9 @@ namespace Verisoft.EntityLibrary.Model
         public DateTime? Lastupdatedate { get; set; }
         public int? LastupdateuserId { get; set; }
 
-        public User Insertuser { get; set; }
-        public User Lastupdateuser { get; set; }
-        public Constant TableType { get; set; }
-        public Terminal Terminal { get; set; }
+        public virtual User Insertuser { get; set; }
+        public virtual User Lastupdateuser { get; set; }
+        public virtual Constant TableType { get; set; }
+        public virtual Terminal Terminal { get; set; }
     }
 }

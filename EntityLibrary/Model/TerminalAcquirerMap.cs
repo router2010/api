@@ -2,7 +2,6 @@
 using System.Collections.Generic;
 
 namespace Verisoft.EntityLibrary.Model
-
 {
     public partial class TerminalAcquirerMap
     {
@@ -35,13 +34,30 @@ namespace Verisoft.EntityLibrary.Model
         public DateTime? Lastupdatedate { get; set; }
         public int? LastupdateuserId { get; set; }
         public int Status { get; set; }
+        public decimal? SaleMinimumAmount { get; set; }
+        public decimal? SaleMaximumAmount { get; set; }
+        public int? SaleMaximumCount { get; set; }
+        public decimal? CancelMinimumAmount { get; set; }
+        public decimal? CancelMaximumAmount { get; set; }
+        public int? CancelMaximumCount { get; set; }
+        public decimal? ReturnMinimumAmount { get; set; }
+        public decimal? ReturnMaximumAmount { get; set; }
+        public int? ReturnMaximumCount { get; set; }
+        public decimal? SaleDailyMaximumAmount { get; set; }
+        public int? SaleDailyMaximumCount { get; set; }
+        public decimal? CancelDailyMaximumAmount { get; set; }
+        public int? CancelDailyMaximumCount { get; set; }
+        public decimal? ReturnDailyMaximumAmount { get; set; }
+        public int? ReturnDailyMaximumCount { get; set; }
+        public int? TransactionCategoryCodeId { get; set; }
 
-        public Acquirer Acquirer { get; set; }
-        public Constant BrandShareNavigation { get; set; }
-        public User Insertuser { get; set; }
-        public User Lastupdateuser { get; set; }
-        public MerchantCategoryGroup McgNavigation { get; set; }
-        public Constant StatusNavigation { get; set; }
-        public Terminal Terminal { get; set; }
+        public virtual Acquirer Acquirer { get; set; }
+        public virtual Constant BrandShareNavigation { get; set; }
+        public virtual User Insertuser { get; set; }
+        public virtual User Lastupdateuser { get; set; }
+        public virtual MerchantCategoryGroup McgNavigation { get; set; }
+        public virtual Constant StatusNavigation { get; set; }
+        public virtual Terminal Terminal { get; set; }
+        public virtual TransactionCategoryCode TransactionCategoryCode { get; set; }
     }
 }

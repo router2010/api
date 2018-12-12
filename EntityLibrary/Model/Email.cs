@@ -1,6 +1,5 @@
-﻿
-using System;
-using System.ComponentModel.DataAnnotations;
+﻿using System;
+using System.Collections.Generic;
 
 namespace Verisoft.EntityLibrary.Model
 {
@@ -8,42 +7,28 @@ namespace Verisoft.EntityLibrary.Model
     {
         public Email()
         {
-           
+            Attachment = new HashSet<Attachment>();
         }
 
-        [Key]
-        public long EMAIL_ID { get; set; }
+        public long EmailId { get; set; }
+        public int EmailsenderId { get; set; }
+        public int DeviceType { get; set; }
+        public int TerminalId { get; set; }
+        public int Priority { get; set; }
+        public string Sender { get; set; }
+        public string Receiver { get; set; }
+        public string Cc { get; set; }
+        public string Bcc { get; set; }
+        public string Subject { get; set; }
+        public string Content { get; set; }
+        public int Status { get; set; }
+        public string Sendservice { get; set; }
+        public DateTime? Senddate { get; set; }
+        public string Result { get; set; }
+        public DateTime Insertdate { get; set; }
 
-        public int EMAILSENDER_ID { get; set; }
-
-        public int DEVICE_TYPE { get; set; }
-
-        public int TERMINAL_ID { get; set; }
-
-        public int PRIORITY { get; set; }
-
-        public string SENDER { get; set; }
-
-        public string RECEIVER { get; set; }
-
-        public string CC { get; set; }
-
-        public string BCC { get; set; }
-
-        public string SUBJECT { get; set; }
-
-        public string CONTENT { get; set; }
-
-        public int STATUS { get; set; }
-
-        public string SENDSERVICE { get; set; }
-
-        public DateTime? SENDDATE { get; set; }
-
-        public string RESULT { get; set; }
-
-        public DateTime INSERTDATE { get; set; }
-
-        public Terminal Terminal { get; set; }
+        public virtual Emailsender Emailsender { get; set; }
+        public virtual Terminal Terminal { get; set; }
+        public virtual ICollection<Attachment> Attachment { get; set; }
     }
 }

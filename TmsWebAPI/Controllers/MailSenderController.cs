@@ -113,22 +113,22 @@ namespace TmsWebAPI.Controllers
             {
                 Email mail = new Email
                 {
-                    EMAILSENDER_ID = _smtpSettings.SenderId,
-                    DEVICE_TYPE = int.Parse(claimDeviceType.Value),
-                    TERMINAL_ID = terminal.TerminalId,
-                    PRIORITY = 1,
-                    RECEIVER = receiverEmailAddress,
-                    SUBJECT = subject,
-                    CONTENT = content,
-                    STATUS = 0,
-                    INSERTDATE = DateTime.Now
+                    EmailsenderId = _smtpSettings.SenderId,
+                    DeviceType = int.Parse(claimDeviceType.Value),
+                    TerminalId = terminal.TerminalId,
+                    Priority = 1,
+                    Receiver = receiverEmailAddress,
+                    Subject = subject,
+                    Content = content,
+                    Status = 0,
+                    Insertdate = DateTime.Now
                 };
 
                 _unitOfWork.Repository<Email>().Add(mail);
                 try
                 {
                     _unitOfWork.Commit(3);
-                    return Ok(mail.EMAIL_ID);
+                    return Ok(mail.EmailId);
                 }
                 catch (Exception ex)
                 {
@@ -205,20 +205,20 @@ namespace TmsWebAPI.Controllers
                 {
                     var email = new Email
                     {
-                        EMAILSENDER_ID = _smtpSettings.SenderId,
-                        DEVICE_TYPE = int.Parse(claimDeviceType.Value),
-                        TERMINAL_ID = terminal.TerminalId,
-                        PRIORITY = 1,
-                        RECEIVER = model.receiverEmailAddress,
-                        SUBJECT = emailSubject,
-                        CONTENT = smsTemplateString,
-                        STATUS = 0,
-                        INSERTDATE = DateTime.Now,
+                        EmailsenderId = _smtpSettings.SenderId,
+                        DeviceType = int.Parse(claimDeviceType.Value),
+                        TerminalId = terminal.TerminalId,
+                        Priority = 1,
+                        Receiver = model.receiverEmailAddress,
+                        Subject = emailSubject,
+                        Content = smsTemplateString,
+                        Status = 0,
+                        Insertdate = DateTime.Now,
                     };
 
                     _unitOfWork.Repository<Email>().Add(email);
                     _unitOfWork.Commit(3);
-                    return Ok(email.EMAIL_ID);
+                    return Ok(email.EmailId);
                 }
                 else
                     return new StatusCodeResult((int)HttpStatusCode.InternalServerError);

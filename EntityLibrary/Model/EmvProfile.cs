@@ -2,7 +2,6 @@
 using System.Collections.Generic;
 
 namespace Verisoft.EntityLibrary.Model
-
 {
     public partial class EmvProfile
     {
@@ -31,9 +30,28 @@ namespace Verisoft.EntityLibrary.Model
         public DateTime? Lastupdatedate { get; set; }
         public int? LastupdateuserId { get; set; }
         public int Status { get; set; }
+        public int TableId { get; set; }
+        public string EntryPointKernelToUse { get; set; }
+        public string EntryPointAidOptions { get; set; }
+        public decimal? EntryPointContactlessTransactionLimit { get; set; }
+        public decimal? EntryPointCvmRequiredLimit { get; set; }
+        public decimal? EntryPointReaderContactlessFloorLimit { get; set; }
+        public string CardDataInputCapability { get; set; }
+        public string CvmCapabilityCvmRequired { get; set; }
+        public string CvmCapabilityNoCvmRequired { get; set; }
+        public string MessageHoldTime { get; set; }
+        public decimal? ReaderContactlessFloorLimit { get; set; }
+        public decimal? ReaderContactlessTransactionLimitNoOnDevice { get; set; }
+        public decimal? ReaderContactlessTransactionLimitOnDevice { get; set; }
+        public decimal? CvmRequiredLimit { get; set; }
+        public string SecurityCapability { get; set; }
+        public string TimeOutValue { get; set; }
+        public string EnrtyPointTerminalQualifiers { get; set; }
+        public string MaxLifetimeOfTornTransactionLogRecord { get; set; }
+        public string MaxNumberOfTornTransactionLogRecords { get; set; }
 
-        public User Insertuser { get; set; }
-        public User Lastupdateuser { get; set; }
-        public Constant StatusNavigation { get; set; }
+        public virtual User Insertuser { get; set; }
+        public virtual User Lastupdateuser { get; set; }
+        public virtual Constant StatusNavigation { get; set; }
     }
 }

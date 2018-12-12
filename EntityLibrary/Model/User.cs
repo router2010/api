@@ -2,7 +2,6 @@
 using System.Collections.Generic;
 
 namespace Verisoft.EntityLibrary.Model
-
 {
     public partial class User
     {
@@ -10,6 +9,8 @@ namespace Verisoft.EntityLibrary.Model
         {
             AcquirerInsertuser = new HashSet<Acquirer>();
             AcquirerLastupdateuser = new HashSet<Acquirer>();
+            ApplicationInsertuser = new HashSet<Application>();
+            ApplicationLastupdateuser = new HashSet<Application>();
             AuditLog = new HashSet<AuditLog>();
             BinInsertuser = new HashSet<Bin>();
             BinLastupdateuser = new HashSet<Bin>();
@@ -17,6 +18,8 @@ namespace Verisoft.EntityLibrary.Model
             CaPublicKeysLastupdateuser = new HashSet<CaPublicKeys>();
             CategoryInsertuser = new HashSet<Category>();
             CategoryLastupdateuser = new HashSet<Category>();
+            CertificatesInsertuser = new HashSet<Certificates>();
+            CertificatesLastupdateuser = new HashSet<Certificates>();
             ChainInsertuser = new HashSet<Chain>();
             ChainLastupdateuser = new HashSet<Chain>();
             CommissionInsertuser = new HashSet<Commission>();
@@ -27,16 +30,24 @@ namespace Verisoft.EntityLibrary.Model
             ConstantLastupdateuser = new HashSet<Constant>();
             ContactinfoInsertuser = new HashSet<Contactinfo>();
             ContactinfoLastupdateuser = new HashSet<Contactinfo>();
+            CountryCodesInsertuser = new HashSet<CountryCodes>();
+            CountryCodesLastupdateuser = new HashSet<CountryCodes>();
             CurrencyInsertuser = new HashSet<Currency>();
             CurrencyLastupdateuser = new HashSet<Currency>();
+            EmailsenderInsertuser = new HashSet<Emailsender>();
+            EmailsenderLastupdateuser = new HashSet<Emailsender>();
             EmvProfileInsertuser = new HashSet<EmvProfile>();
             EmvProfileLastupdateuser = new HashSet<EmvProfile>();
+            FtpInsertuser = new HashSet<Ftp>();
+            FtpLastupdateuser = new HashSet<Ftp>();
             IssuerInsertuser = new HashSet<Issuer>();
             IssuerLastupdateuser = new HashSet<Issuer>();
             MerchantInsertuser = new HashSet<Merchant>();
             MerchantLastupdateuser = new HashSet<Merchant>();
             MerchantProductInsertuser = new HashSet<MerchantProduct>();
             MerchantProductLastupdateuser = new HashSet<MerchantProduct>();
+            PageInsertuser = new HashSet<Page>();
+            PageLastupdateuser = new HashSet<Page>();
             PermissionData = new HashSet<PermissionData>();
             PermissionInsertuser = new HashSet<Permission>();
             PermissionLastupdateuser = new HashSet<Permission>();
@@ -46,13 +57,18 @@ namespace Verisoft.EntityLibrary.Model
             ProductLastupdateuser = new HashSet<Product>();
             ResponseDataInsertuser = new HashSet<ResponseData>();
             ResponseDataLastupdateuser = new HashSet<ResponseData>();
+            SmssenderInsertuser = new HashSet<Smssender>();
+            SmssenderLastupdateuser = new HashSet<Smssender>();
             TerminalAcquirerMapInsertuser = new HashSet<TerminalAcquirerMap>();
             TerminalAcquirerMapLastupdateuser = new HashSet<TerminalAcquirerMap>();
             TerminalInsertuser = new HashSet<Terminal>();
             TerminalLastupdateuser = new HashSet<Terminal>();
+            UserRoleInsertuser = new HashSet<UserRole>();
+            UserRoleLastupdateuser = new HashSet<UserRole>();
         }
 
         public int UserId { get; set; }
+        public short UserRoleId { get; set; }
         public int UsertypeId { get; set; }
         public string Name { get; set; }
         public string Surname { get; set; }
@@ -67,49 +83,66 @@ namespace Verisoft.EntityLibrary.Model
         public int? LastupdateuserId { get; set; }
         public int Status { get; set; }
 
-        public Constant StatusNavigation { get; set; }
-        public Constant Usertype { get; set; }
-        public ICollection<Acquirer> AcquirerInsertuser { get; set; }
-        public ICollection<Acquirer> AcquirerLastupdateuser { get; set; }
-        public ICollection<AuditLog> AuditLog { get; set; }
-        public ICollection<Bin> BinInsertuser { get; set; }
-        public ICollection<Bin> BinLastupdateuser { get; set; }
-        public ICollection<CaPublicKeys> CaPublicKeysInsertuser { get; set; }
-        public ICollection<CaPublicKeys> CaPublicKeysLastupdateuser { get; set; }
-        public ICollection<Category> CategoryInsertuser { get; set; }
-        public ICollection<Category> CategoryLastupdateuser { get; set; }
-        public ICollection<Chain> ChainInsertuser { get; set; }
-        public ICollection<Chain> ChainLastupdateuser { get; set; }
-        public ICollection<Commission> CommissionInsertuser { get; set; }
-        public ICollection<Commission> CommissionLastupdateuser { get; set; }
-        public ICollection<Communication> CommunicationInsertuser { get; set; }
-        public ICollection<Communication> CommunicationLastupdateuser { get; set; }
-        public ICollection<Constant> ConstantInsertuser { get; set; }
-        public ICollection<Constant> ConstantLastupdateuser { get; set; }
-        public ICollection<Contactinfo> ContactinfoInsertuser { get; set; }
-        public ICollection<Contactinfo> ContactinfoLastupdateuser { get; set; }
-        public ICollection<Currency> CurrencyInsertuser { get; set; }
-        public ICollection<Currency> CurrencyLastupdateuser { get; set; }
-        public ICollection<EmvProfile> EmvProfileInsertuser { get; set; }
-        public ICollection<EmvProfile> EmvProfileLastupdateuser { get; set; }
-        public ICollection<Issuer> IssuerInsertuser { get; set; }
-        public ICollection<Issuer> IssuerLastupdateuser { get; set; }
-        public ICollection<Merchant> MerchantInsertuser { get; set; }
-        public ICollection<Merchant> MerchantLastupdateuser { get; set; }
-        public ICollection<MerchantProduct> MerchantProductInsertuser { get; set; }
-        public ICollection<MerchantProduct> MerchantProductLastupdateuser { get; set; }
-        public ICollection<PermissionData> PermissionData { get; set; }
-        public ICollection<Permission> PermissionInsertuser { get; set; }
-        public ICollection<Permission> PermissionLastupdateuser { get; set; }
-        public ICollection<PermissionProperty> PermissionPropertyInsertuser { get; set; }
-        public ICollection<PermissionProperty> PermissionPropertyLastupdateuser { get; set; }
-        public ICollection<Product> ProductInsertuser { get; set; }
-        public ICollection<Product> ProductLastupdateuser { get; set; }
-        public ICollection<ResponseData> ResponseDataInsertuser { get; set; }
-        public ICollection<ResponseData> ResponseDataLastupdateuser { get; set; }
-        public ICollection<TerminalAcquirerMap> TerminalAcquirerMapInsertuser { get; set; }
-        public ICollection<TerminalAcquirerMap> TerminalAcquirerMapLastupdateuser { get; set; }
-        public ICollection<Terminal> TerminalInsertuser { get; set; }
-        public ICollection<Terminal> TerminalLastupdateuser { get; set; }
+        public virtual Constant StatusNavigation { get; set; }
+        public virtual UserRole UserRole { get; set; }
+        public virtual Constant Usertype { get; set; }
+        public virtual ICollection<Acquirer> AcquirerInsertuser { get; set; }
+        public virtual ICollection<Acquirer> AcquirerLastupdateuser { get; set; }
+        public virtual ICollection<Application> ApplicationInsertuser { get; set; }
+        public virtual ICollection<Application> ApplicationLastupdateuser { get; set; }
+        public virtual ICollection<AuditLog> AuditLog { get; set; }
+        public virtual ICollection<Bin> BinInsertuser { get; set; }
+        public virtual ICollection<Bin> BinLastupdateuser { get; set; }
+        public virtual ICollection<CaPublicKeys> CaPublicKeysInsertuser { get; set; }
+        public virtual ICollection<CaPublicKeys> CaPublicKeysLastupdateuser { get; set; }
+        public virtual ICollection<Category> CategoryInsertuser { get; set; }
+        public virtual ICollection<Category> CategoryLastupdateuser { get; set; }
+        public virtual ICollection<Certificates> CertificatesInsertuser { get; set; }
+        public virtual ICollection<Certificates> CertificatesLastupdateuser { get; set; }
+        public virtual ICollection<Chain> ChainInsertuser { get; set; }
+        public virtual ICollection<Chain> ChainLastupdateuser { get; set; }
+        public virtual ICollection<Commission> CommissionInsertuser { get; set; }
+        public virtual ICollection<Commission> CommissionLastupdateuser { get; set; }
+        public virtual ICollection<Communication> CommunicationInsertuser { get; set; }
+        public virtual ICollection<Communication> CommunicationLastupdateuser { get; set; }
+        public virtual ICollection<Constant> ConstantInsertuser { get; set; }
+        public virtual ICollection<Constant> ConstantLastupdateuser { get; set; }
+        public virtual ICollection<Contactinfo> ContactinfoInsertuser { get; set; }
+        public virtual ICollection<Contactinfo> ContactinfoLastupdateuser { get; set; }
+        public virtual ICollection<CountryCodes> CountryCodesInsertuser { get; set; }
+        public virtual ICollection<CountryCodes> CountryCodesLastupdateuser { get; set; }
+        public virtual ICollection<Currency> CurrencyInsertuser { get; set; }
+        public virtual ICollection<Currency> CurrencyLastupdateuser { get; set; }
+        public virtual ICollection<Emailsender> EmailsenderInsertuser { get; set; }
+        public virtual ICollection<Emailsender> EmailsenderLastupdateuser { get; set; }
+        public virtual ICollection<EmvProfile> EmvProfileInsertuser { get; set; }
+        public virtual ICollection<EmvProfile> EmvProfileLastupdateuser { get; set; }
+        public virtual ICollection<Ftp> FtpInsertuser { get; set; }
+        public virtual ICollection<Ftp> FtpLastupdateuser { get; set; }
+        public virtual ICollection<Issuer> IssuerInsertuser { get; set; }
+        public virtual ICollection<Issuer> IssuerLastupdateuser { get; set; }
+        public virtual ICollection<Merchant> MerchantInsertuser { get; set; }
+        public virtual ICollection<Merchant> MerchantLastupdateuser { get; set; }
+        public virtual ICollection<MerchantProduct> MerchantProductInsertuser { get; set; }
+        public virtual ICollection<MerchantProduct> MerchantProductLastupdateuser { get; set; }
+        public virtual ICollection<Page> PageInsertuser { get; set; }
+        public virtual ICollection<Page> PageLastupdateuser { get; set; }
+        public virtual ICollection<PermissionData> PermissionData { get; set; }
+        public virtual ICollection<Permission> PermissionInsertuser { get; set; }
+        public virtual ICollection<Permission> PermissionLastupdateuser { get; set; }
+        public virtual ICollection<PermissionProperty> PermissionPropertyInsertuser { get; set; }
+        public virtual ICollection<PermissionProperty> PermissionPropertyLastupdateuser { get; set; }
+        public virtual ICollection<Product> ProductInsertuser { get; set; }
+        public virtual ICollection<Product> ProductLastupdateuser { get; set; }
+        public virtual ICollection<ResponseData> ResponseDataInsertuser { get; set; }
+        public virtual ICollection<ResponseData> ResponseDataLastupdateuser { get; set; }
+        public virtual ICollection<Smssender> SmssenderInsertuser { get; set; }
+        public virtual ICollection<Smssender> SmssenderLastupdateuser { get; set; }
+        public virtual ICollection<TerminalAcquirerMap> TerminalAcquirerMapInsertuser { get; set; }
+        public virtual ICollection<TerminalAcquirerMap> TerminalAcquirerMapLastupdateuser { get; set; }
+        public virtual ICollection<Terminal> TerminalInsertuser { get; set; }
+        public virtual ICollection<Terminal> TerminalLastupdateuser { get; set; }
+        public virtual ICollection<UserRole> UserRoleInsertuser { get; set; }
+        public virtual ICollection<UserRole> UserRoleLastupdateuser { get; set; }
     }
 }

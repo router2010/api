@@ -8,8 +8,11 @@
 
   <ItemGroup>
     <Compile Remove="Entities\**" />
+    <Compile Remove="Model_1\**" />
     <EmbeddedResource Remove="Entities\**" />
+    <EmbeddedResource Remove="Model_1\**" />
     <None Remove="Entities\**" />
+    <None Remove="Model_1\**" />
   </ItemGroup>
 
   <ItemGroup>
