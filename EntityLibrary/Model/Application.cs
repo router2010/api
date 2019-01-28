@@ -5,6 +5,7 @@ namespace Verisoft.EntityLibrary.Model
 {
     public partial class Application
     {
+        /*test*/
         public int ApplicationId { get; set; }
         public string ApplicationVersion { get; set; }
         public string ApplicationVersionName { get; set; }
