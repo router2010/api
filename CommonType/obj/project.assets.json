@@ -477,7 +477,7 @@
       ]
     },
     "Microsoft.NETCore.DotNetAppHost/2.2.0": {
-      "sha512": "qIrVLupwT2NYTrf7KM7Nh+mJr36V5MITVRjyGOByVVCwGmQgQmI/6bjZYQv+QdExi4Cm87eCKJX9FdT6nc00Xg==",
+      "sha512": "OK/H8p9Ig6mLMITjXJ4VOewrJg/TU+dAPHE4BdMWMv+8COzBehf7XF1+DofKkmqdHpO2cJoS5Sc9PEZ6PKCbsg==",
       "type": "package",
       "path": "microsoft.netcore.dotnetapphost/2.2.0",
       "files": [
@@ -685,23 +685,23 @@
     ]
   },
   "packageFolders": {
-    "C:\\Users\\Recep\\.nuget\\packages\\": {},
+    "C:\\Users\\dogusefe\\.nuget\\packages\\": {},
     "C:\\Program Files\\dotnet\\sdk\\NuGetFallbackFolder": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\Recep\\Desktop\\Project\\tms-web-api\\CommonType\\CommonType.csproj",
+      "projectUniqueName": "C:\\Users\\dogusefe\\Desktop\\PROJECTS\\CSOB\\csob-tms-api\\tms-web-api\\CommonType\\CommonType.csproj",
       "projectName": "CommonType",
-      "projectPath": "C:\\Users\\Recep\\Desktop\\Project\\tms-web-api\\CommonType\\CommonType.csproj",
-      "packagesPath": "C:\\Users\\Recep\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\Recep\\Desktop\\Project\\tms-web-api\\CommonType\\obj\\",
+      "projectPath": "C:\\Users\\dogusefe\\Desktop\\PROJECTS\\CSOB\\csob-tms-api\\tms-web-api\\CommonType\\CommonType.csproj",
+      "packagesPath": "C:\\Users\\dogusefe\\.nuget\\packages\\",
+      "outputPath": "C:\\Users\\dogusefe\\Desktop\\PROJECTS\\CSOB\\csob-tms-api\\tms-web-api\\CommonType\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files\\dotnet\\sdk\\NuGetFallbackFolder"
       ],
       "configFilePaths": [
-        "C:\\Users\\Recep\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Users\\dogusefe\\AppData\\Roaming\\NuGet\\NuGet.Config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
       ],
       "originalTargetFrameworks": [
@@ -709,7 +709,6 @@
       ],
       "sources": {
         "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
-        "C:\\Users\\Recep\\.dotnet\\NuGetFallbackFolder": {},
         "https://api.nuget.org/v3/index.json": {}
       },
       "frameworks": {

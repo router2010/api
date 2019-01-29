@@ -1538,7 +1538,7 @@
       ]
     },
     "Microsoft.NETCore.DotNetAppHost/2.2.0": {
-      "sha512": "qIrVLupwT2NYTrf7KM7Nh+mJr36V5MITVRjyGOByVVCwGmQgQmI/6bjZYQv+QdExi4Cm87eCKJX9FdT6nc00Xg==",
+      "sha512": "OK/H8p9Ig6mLMITjXJ4VOewrJg/TU+dAPHE4BdMWMv+8COzBehf7XF1+DofKkmqdHpO2cJoS5Sc9PEZ6PKCbsg==",
       "type": "package",
       "path": "microsoft.netcore.dotnetapphost/2.2.0",
       "files": [
@@ -1782,10 +1782,12 @@
       ]
     },
     "Remotion.Linq/2.2.0": {
-      "sha512": "fK/76UmpC0FXBlGDFVPLJHQlDLYnGC+XY3eoDgCgbtrhi0vzbXDQ3n/IYHhqSKqXQfGw/u04A1drWs7rFVkRjw==",
+      "sha512": "twDAH8dAXXCAf3sRv1Tf94u66eEHvgU75hfn1nn2v4fSWXD50XoDOAk8WpSrbViNuMkB4kN1ElnOGm1c519IHg==",
       "type": "package",
       "path": "remotion.linq/2.2.0",
       "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
         "lib/net35/Remotion.Linq.XML",
         "lib/net35/Remotion.Linq.dll",
         "lib/net40/Remotion.Linq.XML",
@@ -1950,11 +1952,10 @@
       ]
     },
     "System.ComponentModel.Annotations/4.6.0-preview.18571.3": {
-      "sha512": "RjY3JvlBkRxIAgwdDcC//jVCDbp81RXoUAnTwC3zHnRCJvNThZSTKE+GdY/3P95D89n5aQkK5XLiaOKgZDooFQ==",
+      "sha512": "oEilb0tUQLnbCW5lhKsOwJFRbfsFXcyJ6W+kMky3+pmE60XAXAWHR2c5mfAm/0OCvnoSlBtjB/TCW9T/NNn7jw==",
       "type": "package",
       "path": "system.componentmodel.annotations/4.6.0-preview.18571.3",
       "files": [
-        ".nupkg.metadata",
         ".signature.p7s",
         "LICENSE.TXT",
         "THIRD-PARTY-NOTICES.TXT",
@@ -2271,11 +2272,10 @@
       ]
     },
     "System.Interactive.Async/3.2.0": {
-      "sha512": "C07p0dAA5lGqYUPiPCK3paR709gqS4aMDDsje0v0pvffwzLaxmsn5YQTfZbyNG5qrudPx+BCxTqISnncQ3wIoQ==",
+      "sha512": "T3nigy9yShklMyVu7I2TvlVMRy2vUn9oQeBaRy0KZcOptyy+rUbekYaXxoa3s0h2tWT3UVtzrGkQC89CBbCtlg==",
       "type": "package",
       "path": "system.interactive.async/3.2.0",
       "files": [
-        ".nupkg.metadata",
         ".signature.p7s",
         "lib/net45/System.Interactive.Async.dll",
         "lib/net45/System.Interactive.Async.xml",
@@ -3618,23 +3618,23 @@
     ]
   },
   "packageFolders": {
-    "C:\\Users\\Recep\\.nuget\\packages\\": {},
+    "C:\\Users\\dogusefe\\.nuget\\packages\\": {},
     "C:\\Program Files\\dotnet\\sdk\\NuGetFallbackFolder": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\Recep\\Desktop\\Project\\tms-web-api\\Service\\Service.csproj",
+      "projectUniqueName": "C:\\Users\\dogusefe\\Desktop\\PROJECTS\\CSOB\\csob-tms-api\\tms-web-api\\Service\\Service.csproj",
       "projectName": "Verisoft.Modules.Services",
-      "projectPath": "C:\\Users\\Recep\\Desktop\\Project\\tms-web-api\\Service\\Service.csproj",
-      "packagesPath": "C:\\Users\\Recep\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\Recep\\Desktop\\Project\\tms-web-api\\Service\\obj\\",
+      "projectPath": "C:\\Users\\dogusefe\\Desktop\\PROJECTS\\CSOB\\csob-tms-api\\tms-web-api\\Service\\Service.csproj",
+      "packagesPath": "C:\\Users\\dogusefe\\.nuget\\packages\\",
+      "outputPath": "C:\\Users\\dogusefe\\Desktop\\PROJECTS\\CSOB\\csob-tms-api\\tms-web-api\\Service\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files\\dotnet\\sdk\\NuGetFallbackFolder"
       ],
       "configFilePaths": [
-        "C:\\Users\\Recep\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Users\\dogusefe\\AppData\\Roaming\\NuGet\\NuGet.Config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
       ],
       "originalTargetFrameworks": [
@@ -3642,17 +3642,16 @@
       ],
       "sources": {
         "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
-        "C:\\Users\\Recep\\.dotnet\\NuGetFallbackFolder": {},
         "https://api.nuget.org/v3/index.json": {}
       },
       "frameworks": {
         "netcoreapp2.2": {
           "projectReferences": {
-            "C:\\Users\\Recep\\Desktop\\Project\\tms-web-api\\CommonType\\CommonType.csproj": {
-              "projectPath": "C:\\Users\\Recep\\Desktop\\Project\\tms-web-api\\CommonType\\CommonType.csproj"
+            "C:\\Users\\dogusefe\\Desktop\\PROJECTS\\CSOB\\csob-tms-api\\tms-web-api\\CommonType\\CommonType.csproj": {
+              "projectPath": "C:\\Users\\dogusefe\\Desktop\\PROJECTS\\CSOB\\csob-tms-api\\tms-web-api\\CommonType\\CommonType.csproj"
             },
-            "C:\\Users\\Recep\\Desktop\\Project\\tms-web-api\\EntityLibrary\\EntityLibrary.csproj": {
-              "projectPath": "C:\\Users\\Recep\\Desktop\\Project\\tms-web-api\\EntityLibrary\\EntityLibrary.csproj"
+            "C:\\Users\\dogusefe\\Desktop\\PROJECTS\\CSOB\\csob-tms-api\\tms-web-api\\EntityLibrary\\EntityLibrary.csproj": {
+              "projectPath": "C:\\Users\\dogusefe\\Desktop\\PROJECTS\\CSOB\\csob-tms-api\\tms-web-api\\EntityLibrary\\EntityLibrary.csproj"
             }
           }
         }
