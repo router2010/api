@@ -691,11 +691,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\dogusefe\\Desktop\\PROJECTS\\CSOB\\csob-tms-api\\tms-web-api\\CommonType\\CommonType.csproj",
+      "projectUniqueName": "D:\\ALL FILES\\PROJECTS\\CSOB\\csob-tms-api\\tms-web-api\\CommonType\\CommonType.csproj",
       "projectName": "CommonType",
-      "projectPath": "C:\\Users\\dogusefe\\Desktop\\PROJECTS\\CSOB\\csob-tms-api\\tms-web-api\\CommonType\\CommonType.csproj",
+      "projectPath": "D:\\ALL FILES\\PROJECTS\\CSOB\\csob-tms-api\\tms-web-api\\CommonType\\CommonType.csproj",
       "packagesPath": "C:\\Users\\dogusefe\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\dogusefe\\Desktop\\PROJECTS\\CSOB\\csob-tms-api\\tms-web-api\\CommonType\\obj\\",
+      "outputPath": "D:\\ALL FILES\\PROJECTS\\CSOB\\csob-tms-api\\tms-web-api\\CommonType\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files\\dotnet\\sdk\\NuGetFallbackFolder"

@@ -15626,11 +15626,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\dogusefe\\Desktop\\PROJECTS\\CSOB\\csob-tms-api\\tms-web-api\\TmsWebAPI\\TmsWebAPI.csproj",
+      "projectUniqueName": "D:\\ALL FILES\\PROJECTS\\CSOB\\csob-tms-api\\tms-web-api\\TmsWebAPI\\TmsWebAPI.csproj",
       "projectName": "TmsWebAPI",
-      "projectPath": "C:\\Users\\dogusefe\\Desktop\\PROJECTS\\CSOB\\csob-tms-api\\tms-web-api\\TmsWebAPI\\TmsWebAPI.csproj",
+      "projectPath": "D:\\ALL FILES\\PROJECTS\\CSOB\\csob-tms-api\\tms-web-api\\TmsWebAPI\\TmsWebAPI.csproj",
       "packagesPath": "C:\\Users\\dogusefe\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\dogusefe\\Desktop\\PROJECTS\\CSOB\\csob-tms-api\\tms-web-api\\TmsWebAPI\\obj\\",
+      "outputPath": "D:\\ALL FILES\\PROJECTS\\CSOB\\csob-tms-api\\tms-web-api\\TmsWebAPI\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files\\dotnet\\sdk\\NuGetFallbackFolder"
@@ -15649,20 +15649,20 @@
       "frameworks": {
         "netcoreapp2.2": {
           "projectReferences": {
-            "C:\\Users\\dogusefe\\Desktop\\PROJECTS\\CSOB\\csob-tms-api\\tms-web-api\\CommonType\\CommonType.csproj": {
-              "projectPath": "C:\\Users\\dogusefe\\Desktop\\PROJECTS\\CSOB\\csob-tms-api\\tms-web-api\\CommonType\\CommonType.csproj"
+            "D:\\ALL FILES\\PROJECTS\\CSOB\\csob-tms-api\\tms-web-api\\CommonType\\CommonType.csproj": {
+              "projectPath": "D:\\ALL FILES\\PROJECTS\\CSOB\\csob-tms-api\\tms-web-api\\CommonType\\CommonType.csproj"
             },
-            "C:\\Users\\dogusefe\\Desktop\\PROJECTS\\CSOB\\csob-tms-api\\tms-web-api\\EntityLibrary\\EntityLibrary.csproj": {
-              "projectPath": "C:\\Users\\dogusefe\\Desktop\\PROJECTS\\CSOB\\csob-tms-api\\tms-web-api\\EntityLibrary\\EntityLibrary.csproj"
+            "D:\\ALL FILES\\PROJECTS\\CSOB\\csob-tms-api\\tms-web-api\\EntityLibrary\\EntityLibrary.csproj": {
+              "projectPath": "D:\\ALL FILES\\PROJECTS\\CSOB\\csob-tms-api\\tms-web-api\\EntityLibrary\\EntityLibrary.csproj"
             },
-            "C:\\Users\\dogusefe\\Desktop\\PROJECTS\\CSOB\\csob-tms-api\\tms-web-api\\Log\\Log.csproj": {
-              "projectPath": "C:\\Users\\dogusefe\\Desktop\\PROJECTS\\CSOB\\csob-tms-api\\tms-web-api\\Log\\Log.csproj"
+            "D:\\ALL FILES\\PROJECTS\\CSOB\\csob-tms-api\\tms-web-api\\Log\\Log.csproj": {
+              "projectPath": "D:\\ALL FILES\\PROJECTS\\CSOB\\csob-tms-api\\tms-web-api\\Log\\Log.csproj"
             },
-            "C:\\Users\\dogusefe\\Desktop\\PROJECTS\\CSOB\\csob-tms-api\\tms-web-api\\Security.Bearer.Helpers\\Security.Bearer.Helpers.csproj": {
-              "projectPath": "C:\\Users\\dogusefe\\Desktop\\PROJECTS\\CSOB\\csob-tms-api\\tms-web-api\\Security.Bearer.Helpers\\Security.Bearer.Helpers.csproj"
+            "D:\\ALL FILES\\PROJECTS\\CSOB\\csob-tms-api\\tms-web-api\\Security.Bearer.Helpers\\Security.Bearer.Helpers.csproj": {
+              "projectPath": "D:\\ALL FILES\\PROJECTS\\CSOB\\csob-tms-api\\tms-web-api\\Security.Bearer.Helpers\\Security.Bearer.Helpers.csproj"
             },
-            "C:\\Users\\dogusefe\\Desktop\\PROJECTS\\CSOB\\csob-tms-api\\tms-web-api\\Service\\Service.csproj": {
-              "projectPath": "C:\\Users\\dogusefe\\Desktop\\PROJECTS\\CSOB\\csob-tms-api\\tms-web-api\\Service\\Service.csproj"
+            "D:\\ALL FILES\\PROJECTS\\CSOB\\csob-tms-api\\tms-web-api\\Service\\Service.csproj": {
+              "projectPath": "D:\\ALL FILES\\PROJECTS\\CSOB\\csob-tms-api\\tms-web-api\\Service\\Service.csproj"
             }
           }
         }

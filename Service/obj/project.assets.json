@@ -3624,11 +3624,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\dogusefe\\Desktop\\PROJECTS\\CSOB\\csob-tms-api\\tms-web-api\\Service\\Service.csproj",
+      "projectUniqueName": "D:\\ALL FILES\\PROJECTS\\CSOB\\csob-tms-api\\tms-web-api\\Service\\Service.csproj",
       "projectName": "Verisoft.Modules.Services",
-      "projectPath": "C:\\Users\\dogusefe\\Desktop\\PROJECTS\\CSOB\\csob-tms-api\\tms-web-api\\Service\\Service.csproj",
+      "projectPath": "D:\\ALL FILES\\PROJECTS\\CSOB\\csob-tms-api\\tms-web-api\\Service\\Service.csproj",
       "packagesPath": "C:\\Users\\dogusefe\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\dogusefe\\Desktop\\PROJECTS\\CSOB\\csob-tms-api\\tms-web-api\\Service\\obj\\",
+      "outputPath": "D:\\ALL FILES\\PROJECTS\\CSOB\\csob-tms-api\\tms-web-api\\Service\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files\\dotnet\\sdk\\NuGetFallbackFolder"
@@ -3647,11 +3647,11 @@
       "frameworks": {
         "netcoreapp2.2": {
           "projectReferences": {
-            "C:\\Users\\dogusefe\\Desktop\\PROJECTS\\CSOB\\csob-tms-api\\tms-web-api\\CommonType\\CommonType.csproj": {
-              "projectPath": "C:\\Users\\dogusefe\\Desktop\\PROJECTS\\CSOB\\csob-tms-api\\tms-web-api\\CommonType\\CommonType.csproj"
+            "D:\\ALL FILES\\PROJECTS\\CSOB\\csob-tms-api\\tms-web-api\\CommonType\\CommonType.csproj": {
+              "projectPath": "D:\\ALL FILES\\PROJECTS\\CSOB\\csob-tms-api\\tms-web-api\\CommonType\\CommonType.csproj"
             },
-            "C:\\Users\\dogusefe\\Desktop\\PROJECTS\\CSOB\\csob-tms-api\\tms-web-api\\EntityLibrary\\EntityLibrary.csproj": {
-              "projectPath": "C:\\Users\\dogusefe\\Desktop\\PROJECTS\\CSOB\\csob-tms-api\\tms-web-api\\EntityLibrary\\EntityLibrary.csproj"
+            "D:\\ALL FILES\\PROJECTS\\CSOB\\csob-tms-api\\tms-web-api\\EntityLibrary\\EntityLibrary.csproj": {
+              "projectPath": "D:\\ALL FILES\\PROJECTS\\CSOB\\csob-tms-api\\tms-web-api\\EntityLibrary\\EntityLibrary.csproj"
             }
           }
         }

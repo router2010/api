@@ -209,14 +209,15 @@ namespace TmsWebAPI.Infrastructure.Email
                     CardTypeName = eodData.CardTypeName,
 
                     SaleCount = eodData.SaleCount,
-                    SaleAmount = string.IsNullOrEmpty(eodData.SaleAmount) ? "0.00" : (decimal.Parse(eodData.SaleAmount) /100).ToString("#,##0.00"),
+                    SaleAmount = eodData.SaleAmount, // string.IsNullOrEmpty(eodData.SaleAmount) ? "0.00" : (decimal.Parse(eodData.SaleAmount) /100).ToString("#,##0.00"),
 
                     VoidCount = eodData.VoidCount,
-                    VoidAmount = string.IsNullOrEmpty(eodData.VoidAmount) ? "0.00" : (decimal.Parse(eodData.VoidAmount) / 100).ToString("#,##0.00"),
+                    VoidAmount = eodData.VoidAmount, //string.IsNullOrEmpty(eodData.VoidAmount) ? "0.00" : (decimal.Parse(eodData.VoidAmount) / 100).ToString("#,##0.00"),
 
                     RefundCount = eodData.RefundCount,
-                    RefundAmount = string.IsNullOrEmpty(eodData.RefundAmount) ? "0.00" : (decimal.Parse(eodData.RefundAmount) / 100).ToString("#,##0.00")
+                    RefundAmount = eodData.RefundAmount //string.IsNullOrEmpty(eodData.RefundAmount) ? "0.00" : (decimal.Parse(eodData.RefundAmount) / 100).ToString("#,##0.00")
                 });
+
             }
 
 

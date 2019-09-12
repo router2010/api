@@ -5495,11 +5495,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\dogusefe\\Desktop\\PROJECTS\\CSOB\\csob-tms-api\\tms-web-api\\Security.Bearer.Helpers\\Security.Bearer.Helpers.csproj",
+      "projectUniqueName": "D:\\ALL FILES\\PROJECTS\\CSOB\\csob-tms-api\\tms-web-api\\Security.Bearer.Helpers\\Security.Bearer.Helpers.csproj",
       "projectName": "Security.Bearer.Helpers",
-      "projectPath": "C:\\Users\\dogusefe\\Desktop\\PROJECTS\\CSOB\\csob-tms-api\\tms-web-api\\Security.Bearer.Helpers\\Security.Bearer.Helpers.csproj",
+      "projectPath": "D:\\ALL FILES\\PROJECTS\\CSOB\\csob-tms-api\\tms-web-api\\Security.Bearer.Helpers\\Security.Bearer.Helpers.csproj",
       "packagesPath": "C:\\Users\\dogusefe\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\dogusefe\\Desktop\\PROJECTS\\CSOB\\csob-tms-api\\tms-web-api\\Security.Bearer.Helpers\\obj\\",
+      "outputPath": "D:\\ALL FILES\\PROJECTS\\CSOB\\csob-tms-api\\tms-web-api\\Security.Bearer.Helpers\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files\\dotnet\\sdk\\NuGetFallbackFolder"
