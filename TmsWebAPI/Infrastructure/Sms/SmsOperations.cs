@@ -101,7 +101,7 @@ namespace TmsWebAPI.Infrastructure.Sms
 
             var tag08 = tlv.ObjectList.FirstOrDefault(r => r.TagStr == "08");
 
-            if ((tag07 != null && tag08 != null) && tag05.ValueStr != tag07.ValueStr)
+            if ((tag07 != null && tag08 != null) && tag08.ValueStr != tag07.ValueStr)
             {
                 model.ResponseCode = Utils.HexStringToString(tag07.ValueStr).Trim();
                 model.ResponseResult = Encoding.UTF8.GetString(Utils.HexStringToByteArray(tag08.ValueStr, false)).Trim();

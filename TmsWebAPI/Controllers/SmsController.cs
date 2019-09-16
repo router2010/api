@@ -60,7 +60,7 @@ namespace TmsWebAPI.Controllers
 
             else if (terminalDevice.Status != (int)Enums.Flag.ACTIVE)
                 return NotFound("Terminal Device is not active");
-
+              
             string smsTemplateString = null;
             if (!string.IsNullOrEmpty(model.DataField63))
             {
