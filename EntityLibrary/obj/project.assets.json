@@ -951,7 +951,7 @@
   },
   "libraries": {
     "Microsoft.CSharp/4.6.0-preview.18571.3": {
-      "sha512": "WLQBKTPr6r0m4kDZaU5o7TazUlEDbCGO3uuKT6ie0bd+GVB2zyXUeBdPKvTudFVngnK3ZnAjYsfGsevHGZrNhw==",
+      "sha512": "EG5kLjJbUnvC1lhECga9J84BLa3x9/JgE2REaLNmRl82V5ameJADSlBXxFudAh6YX322xTpZG5mml1Mp4iJXQA==",
       "type": "package",
       "path": "microsoft.csharp/4.6.0-preview.18571.3",
       "files": [
@@ -1019,7 +1019,7 @@
       ]
     },
     "Microsoft.EntityFrameworkCore/3.0.0-preview.18572.1": {
-      "sha512": "/rWgW5WxeCimVerWippdlxDBReBeEpzHpjmt4jQei3lM1Ly+T5IJlF8eBs14HjHbmoCwxMFATKSD8vm9QDVfTA==",
+      "sha512": "qRuqXV3u5UooTvnH2P60jkPdKEDPXMkuVOsSxc/tLwDfRioaP8oS12BzP1zkupPA0IcSzOsuRg9iNN9tjkVnWQ==",
       "type": "package",
       "path": "microsoft.entityframeworkcore/3.0.0-preview.18572.1",
       "files": [
@@ -1032,7 +1032,7 @@
       ]
     },
     "Microsoft.EntityFrameworkCore.Abstractions/3.0.0-preview.18572.1": {
-      "sha512": "fZeHaK/dkhqVp9AcIwZpApfNKeDX7+w+xnoZh/oYAm/iTRZKwfLROM13TjO1213PCA8egZxROYgvBapKbvzPKw==",
+      "sha512": "553dWToyZviF0qI1V+zu9N03Ca8BLVvfOcqmuTyn/WWIHTkEnkhmli4p96JIXVKCYMFKR3h4Q5z3gWh456xKTQ==",
       "type": "package",
       "path": "microsoft.entityframeworkcore.abstractions/3.0.0-preview.18572.1",
       "files": [
@@ -1045,7 +1045,7 @@
       ]
     },
     "Microsoft.EntityFrameworkCore.Analyzers/3.0.0-preview.18572.1": {
-      "sha512": "FfPGX6cwVAD8b2TrD3N4LdzZce4t3G2SZhQ/ETD8hWPWVmuSjEMUHFZbxemyb5ePo/UbCpUnRccLIvZ3ijpLWA==",
+      "sha512": "pKnXWziLEpfKqVDcCUQJkffVL23KESKuO94i1TBOEWbIq6dyi3eedjxIq8usbzS/da+pr/rcY2c0JAUw0EVZyQ==",
       "type": "package",
       "path": "microsoft.entityframeworkcore.analyzers/3.0.0-preview.18572.1",
       "files": [
@@ -1057,7 +1057,7 @@
       ]
     },
     "Microsoft.EntityFrameworkCore.Design/3.0.0-preview.18572.1": {
-      "sha512": "BntJ73JAgRTFxrZ3oeEalOb5teJIDgwVCiFltrYRRuXaorcJt9BxQNKBulgkQ1sFEGGYDc1S4GOeuq9SQW4B7g==",
+      "sha512": "3Nrf2PEn4QX52MhbJUM6U4os0DbOXMkAy/HOJOqRWmcTVm0e2877x+U6YZT6WQt0Rw7tT1+yM9qKw6jYNny+Jg==",
       "type": "package",
       "path": "microsoft.entityframeworkcore.design/3.0.0-preview.18572.1",
       "files": [
@@ -1074,7 +1074,7 @@
       ]
     },
     "Microsoft.EntityFrameworkCore.Relational/3.0.0-preview.18572.1": {
-      "sha512": "8s3zIRTJSXd6NsBPhF6xMujew4nWP/PFSF8hT52dMFE2Sw65dv0KrkJ2N7OcgrwD12F+7ZmKxKHS3pNOtOVmBQ==",
+      "sha512": "zDsLB7rAMLJsqm0ohw8ekreUNSzRYMePIwhJ4GiQxhpqm743jcrNOQCl5Z/0xSWHZFfOFu/bMbKCUUZ/nXyxYA==",
       "type": "package",
       "path": "microsoft.entityframeworkcore.relational/3.0.0-preview.18572.1",
       "files": [
@@ -1087,7 +1087,7 @@
       ]
     },
     "Microsoft.EntityFrameworkCore.SqlServer/3.0.0-preview.18572.1": {
-      "sha512": "87rY5rEH0cSpjOfZyzVERbs7Bh6YG9HHISWKrSl283Bxh76D68tLMEq1LtrPrsXxWjvyYq0fE/ffNoRYqzJZ0w==",
+      "sha512": "dYQAvgjb0WvUYqgIGJowOVoB/cm4kpSbSWUIeC16WeDUGt8F4z7VhqRlV5NsOjzCy8yKC74TJ1vIqd5XIPVw+w==",
       "type": "package",
       "path": "microsoft.entityframeworkcore.sqlserver/3.0.0-preview.18572.1",
       "files": [
@@ -1100,7 +1100,7 @@
       ]
     },
     "Microsoft.Extensions.Caching.Abstractions/3.0.0-preview.18572.1": {
-      "sha512": "YQAz84PSpL0DspR3zir17xEo8wYBWd2Ao4NJch8PvnmaV1HronObm+fiQdfWvlDtQB0vnlRWm+EOBdDHz8gsGQ==",
+      "sha512": "d0GuQCSbtC9kHZex6Mt8DMaSfyg9qyg3HDiZKrj4lMx5ZXpk6s2kzK1uWVMbJgIIwm6RzUavagvJkg1U4KHoig==",
       "type": "package",
       "path": "microsoft.extensions.caching.abstractions/3.0.0-preview.18572.1",
       "files": [
@@ -1113,7 +1113,7 @@
       ]
     },
     "Microsoft.Extensions.Caching.Memory/3.0.0-preview.18572.1": {
-      "sha512": "MC8Vz9YDmIP6CHmhTeSAmEqMmbMLr0VYjuBaOfyWfRyPiAOMmZtCQ3aLiGfrpRcQ5h28fdZQiwJMVtTFtXWyuQ==",
+      "sha512": "T5IGzfvnI+7Tb7NTTcpOonX/wRjVpIknWTInX+o/QhbfA2SYG+Qjo5WmNjWWH5+PR/5sxwPU0Tq5ky7xAQCabQ==",
       "type": "package",
       "path": "microsoft.extensions.caching.memory/3.0.0-preview.18572.1",
       "files": [
@@ -1126,7 +1126,7 @@
       ]
     },
     "Microsoft.Extensions.Configuration/3.0.0-preview.18572.1": {
-      "sha512": "U1E5B7xfRtYm1SPOHrw4b0vUb/yIMoH1W6U0GaYKbQFakIQ0mmir/ljhc6SkxujEU1Y//QiQcCpXlsHzF1EA4Q==",
+      "sha512": "dC5tSnFHH4fUsMUm1ECHon94zh1u47f3BYMQ1D8XRG0Je+nU6KcIDKMoiN1pI2CYqtBu0/PYVVTxnsP04cg+2A==",
       "type": "package",
       "path": "microsoft.extensions.configuration/3.0.0-preview.18572.1",
       "files": [
@@ -1139,7 +1139,7 @@
       ]
     },
     "Microsoft.Extensions.Configuration.Abstractions/3.0.0-preview.18572.1": {
-      "sha512": "fhnqnm+Oid5TNt1MG0k32yTeDbeVmowGaoDTyM3PxFZmNPD3Fx8vn04Nh8Ff3UDhHY6f6yUGqjhEIN1LXrr9tA==",
+      "sha512": "i+KBPGH+B0NP1HcUJPIYD2M+C0lMxfpNdb+40euWtpWuuHeCqUi4j8lu3NWoeadr/EXQij8lXLN7ZiEUiJCHJw==",
       "type": "package",
       "path": "microsoft.extensions.configuration.abstractions/3.0.0-preview.18572.1",
       "files": [
@@ -1152,7 +1152,7 @@
       ]
     },
     "Microsoft.Extensions.Configuration.Binder/3.0.0-preview.18572.1": {
-      "sha512": "aG2W535Y4SW77j2ziEtVAITgBYwVD7MP0Bn5Aecp35amOsBbkX/uxu+78M/VUp0MxpQ0qK/gvQtMVgeb1jaHiA==",
+      "sha512": "vD9V1PdxPmT3nFUWH99Kze7mssSnzWxVE3dWbWf+Li5iUG4gLklfscbGovsVtqI/vwgcgYovL242pXjbQZ33PQ==",
       "type": "package",
       "path": "microsoft.extensions.configuration.binder/3.0.0-preview.18572.1",
       "files": [
@@ -1165,7 +1165,7 @@
       ]
     },
     "Microsoft.Extensions.DependencyInjection/3.0.0-preview.18572.1": {
-      "sha512": "x+pXTr6uY2xkES2kmpQhCOSSIjHAxkEy3PxjpAlmv9Wk8DQd1NRaiLPGYatCSF4Im48naUaEbmb7nW1ILSRAzw==",
+      "sha512": "R8FCL1v+bJDydkSeg0UO9qeqeuHY/zkH0YAni6B8FD16pp/2/we98WUcnrW0kd0s2Gu5v9dqKQp5ziMVAX74RA==",
       "type": "package",
       "path": "microsoft.extensions.dependencyinjection/3.0.0-preview.18572.1",
       "files": [
@@ -1182,7 +1182,7 @@
       ]
     },
     "Microsoft.Extensions.DependencyInjection.Abstractions/3.0.0-preview.18572.1": {
-      "sha512": "tddbixtYgYc97kf0KDg+nVVxwcNatpS2u6NkaPuYTkONxrqQvnkMbLhws46U4ndLrHcMi6so2WYQM3YpvXgQNw==",
+      "sha512": "ORrLf+RraMptSfAhwemtyKL8ESSsygTIcl7Z8sOd/AHgUcHu9ss5iXutjwT0pu+8rAlc+MogDhtR9G/BNEGHdw==",
       "type": "package",
       "path": "microsoft.extensions.dependencyinjection.abstractions/3.0.0-preview.18572.1",
       "files": [
@@ -1195,7 +1195,7 @@
       ]
     },
     "Microsoft.Extensions.Logging/3.0.0-preview.18572.1": {
-      "sha512": "Tw3ar80uDlBkWkZmpeew7TclOJGrsv4yhAYNtGfaBU8Up2A4bHvw2Youv+WnyNACuD9ZF5xtyXZiRBwRFWXRFQ==",
+      "sha512": "RuhLuMJlN4aypbNAjSrWVNYuoRJ4fSM5Uzh00RDRxz7NlEypl5jboeYoVZPjsOCPL9JQ4xk0R244jd4r5O27MQ==",
       "type": "package",
       "path": "microsoft.extensions.logging/3.0.0-preview.18572.1",
       "files": [
@@ -1208,7 +1208,7 @@
       ]
     },
     "Microsoft.Extensions.Logging.Abstractions/3.0.0-preview.18572.1": {
-      "sha512": "CZoAo1O8P3R95mM5WUu0YTOsLvLDJ5MChV4pnbNEA3ip8ybnLgFl6Rl8OBve7o2sGAfVe5TpjUah2bvc4z1k6Q==",
+      "sha512": "y0W5WCjeyzTBIChtDYlgZaYx0TpfvQKcnGgqpr+TkU9hEKgD/mGeRqB473pEauJwswU6QGcdktGCngWHCtbsEg==",
       "type": "package",
       "path": "microsoft.extensions.logging.abstractions/3.0.0-preview.18572.1",
       "files": [
@@ -1221,7 +1221,7 @@
       ]
     },
     "Microsoft.Extensions.Options/3.0.0-preview.18572.1": {
-      "sha512": "/dh8rohwjHqRNshUsrJPZkkVulcjq+J75S2wIKHAotwEZ7YziewWokLlNVAujXHE6aqGjW85bLIWvG7r2OogaQ==",
+      "sha512": "hjWnc1/fdxBiCRwc8JYlXSCSe8TReLqtFmI56i1Ns0hi0jX26ZykDrWnhjNB+ZYeZIZkMKfHUd3nsl7aUvA49g==",
       "type": "package",
       "path": "microsoft.extensions.options/3.0.0-preview.18572.1",
       "files": [
@@ -1234,7 +1234,7 @@
       ]
     },
     "Microsoft.Extensions.Primitives/3.0.0-preview.18572.1": {
-      "sha512": "/06/lwtVy7aebtdtS8hdQH8fH6XYOgVgphSakRpVf3avH1DilNdqQOzsQ7nwTwM+TSoIQhyxfTBi8qwCgDtQFA==",
+      "sha512": "Sr7rjunv0c3HI4HPEdFHLf0MpuyTGMrNeb8LION3qmt2MGflt+D1I0LEQ5xItGUvcPCvqkxt7qMznztDQQ9m6Q==",
       "type": "package",
       "path": "microsoft.extensions.primitives/3.0.0-preview.18572.1",
       "files": [
@@ -1247,7 +1247,7 @@
       ]
     },
     "Microsoft.NETCore.App/2.2.0": {
-      "sha512": "QU8taCyeyePwatrj+h+750lMnsPCq3YPaGmsdtSHXPCjDyjto2KT7QDNVet0oRliX4PjaINpyg0Yzd9DnQ/Wkw==",
+      "sha512": "7z5l8Jp324S8bU8+yyWeYHXUFYvKyiI5lqS1dXgTzOx1H69Qbf6df12kCKlNX45LpMfCMd4U3M6p7Rl5Zk7SLA==",
       "type": "package",
       "path": "microsoft.netcore.app/2.2.0",
       "files": [
@@ -1512,7 +1512,7 @@
       ]
     },
     "Microsoft.NETCore.DotNetAppHost/2.2.0": {
-      "sha512": "OK/H8p9Ig6mLMITjXJ4VOewrJg/TU+dAPHE4BdMWMv+8COzBehf7XF1+DofKkmqdHpO2cJoS5Sc9PEZ6PKCbsg==",
+      "sha512": "DrhaKInRKKvN6Ns2VNIlC7ZffLOp9THf8cO6X4fytPRJovJUbF49/zzx4WfgX9E44FMsw9hT8hrKiIqDSHvGvA==",
       "type": "package",
       "path": "microsoft.netcore.dotnetapphost/2.2.0",
       "files": [
@@ -1526,7 +1526,7 @@
       ]
     },
     "Microsoft.NETCore.DotNetHostPolicy/2.2.0": {
-      "sha512": "5Xvh/3bDr6YAl6TKfeONvRDZ9QOmvVmzFzA0M6g8uubWdf5/o6qdVOqByFBT/fhjVb6okP0E5+v1oxh1Pk+c+w==",
+      "sha512": "FJie7IoPZFaPgNDxhZGmDBQP/Bs5vPdfca/G2Wf9gd6LIvMYkZcibtmJwB4tcf4KXkaOYfIOo4Cl9sEPMsSzkw==",
       "type": "package",
       "path": "microsoft.netcore.dotnethostpolicy/2.2.0",
       "files": [
@@ -1540,7 +1540,7 @@
       ]
     },
     "Microsoft.NETCore.DotNetHostResolver/2.2.0": {
-      "sha512": "Q3j3KC2ugqIVasf7pO4NRDEn7GysZX3ZH6fAHfbjrP8cYXY9cmHeFcbaniw36q8kFhsPt2EnRHzSsLBpbG6l2Q==",
+      "sha512": "spDm3AJYmebthDNhzY17YLPtvbc+Y1lCLVeiIH1uLJ/hZaM+40pBiPefFR8J1u66Ndkqi8ipR2tEbqPnYnjRhw==",
       "type": "package",
       "path": "microsoft.netcore.dotnethostresolver/2.2.0",
       "files": [
@@ -1554,7 +1554,7 @@
       ]
     },
     "Microsoft.NETCore.Platforms/2.2.0": {
-      "sha512": "39+GVHdbm+cmoOjdvm+fhiMbddnuVyUlBdYS8Yhn5xsNaBoTXpgBsxQQlI2Sv9EjIP0F+itG6yrDaOM2OEGupQ==",
+      "sha512": "T/J+XZo+YheFTJh8/4uoeJDdz5qOmOMkjg6/VL8mHJ9AnP8+fmV/kcbxeXsob0irRNiChf+V0ig1MCRLp/+Kog==",
       "type": "package",
       "path": "microsoft.netcore.platforms/2.2.0",
       "files": [
@@ -1587,7 +1587,7 @@
       ]
     },
     "Microsoft.Win32.Registry/4.6.0-preview.18571.3": {
-      "sha512": "WxgR7JLqKLzejwC8IOwDp0t6WcDGhcM8HKhwHsvGlHB0TWUjvE98zeEjdJNiEq8Wx9LJYcZ8dFqJReETNtsQtg==",
+      "sha512": "LWYTKijfLhYhyr5Cfgz7riPmaAcUF5tr+7Bq4yc6fv0zdzWAED84iCtXOyIWD1JxkjG6Yu+FBKvyA5pV222Ouw==",
       "type": "package",
       "path": "microsoft.win32.registry/4.6.0-preview.18571.3",
       "files": [
@@ -1756,7 +1756,7 @@
       ]
     },
     "Remotion.Linq/2.2.0": {
-      "sha512": "twDAH8dAXXCAf3sRv1Tf94u66eEHvgU75hfn1nn2v4fSWXD50XoDOAk8WpSrbViNuMkB4kN1ElnOGm1c519IHg==",
+      "sha512": "fK/76UmpC0FXBlGDFVPLJHQlDLYnGC+XY3eoDgCgbtrhi0vzbXDQ3n/IYHhqSKqXQfGw/u04A1drWs7rFVkRjw==",
       "type": "package",
       "path": "remotion.linq/2.2.0",
       "files": [
@@ -1777,7 +1777,7 @@
       ]
     },
     "runtime.native.System.Data.SqlClient.sni/4.6.0-preview.18571.3": {
-      "sha512": "FtYRuvkCk8KZRpDGajPEnoVA5CJsncfVNsPBRqlgiZ1D7Xs0ZRcYDw2FhyWdV695dswtO0Xou0tUNt2EFxVRNg==",
+      "sha512": "fI45vLZBjgFWuLjNeD/NXYzC13dXjlazxUaOS1mepOfQyn8g/WU2aMEmhaQ7zCYgopdNe56Qnf25s1qXORcDqA==",
       "type": "package",
       "path": "runtime.native.system.data.sqlclient.sni/4.6.0-preview.18571.3",
       "files": [
@@ -1900,7 +1900,7 @@
       ]
     },
     "System.Collections.Immutable/1.6.0-preview.18571.3": {
-      "sha512": "j60+tA3taN9mnt/pm94Je3h8x5jXmT4VccLAW0Yk7Z8iyx3jrw8vbH9jZnoO/gUzOD/45W/8TJJRE1Yz6cKCqg==",
+      "sha512": "MQzYw4lcr4mAfbjernzfOA++YzXlPQoKE+z3nN/zFtqYNf21fzUEe9zs3/bPGzbp2/XrxKYxGIg/tO2NrEjlfg==",
       "type": "package",
       "path": "system.collections.immutable/1.6.0-preview.18571.3",
       "files": [
@@ -1923,10 +1923,11 @@
       ]
     },
     "System.ComponentModel.Annotations/4.6.0-preview.18571.3": {
-      "sha512": "oEilb0tUQLnbCW5lhKsOwJFRbfsFXcyJ6W+kMky3+pmE60XAXAWHR2c5mfAm/0OCvnoSlBtjB/TCW9T/NNn7jw==",
+      "sha512": "RjY3JvlBkRxIAgwdDcC//jVCDbp81RXoUAnTwC3zHnRCJvNThZSTKE+GdY/3P95D89n5aQkK5XLiaOKgZDooFQ==",
       "type": "package",
       "path": "system.componentmodel.annotations/4.6.0-preview.18571.3",
       "files": [
+        ".nupkg.metadata",
         ".signature.p7s",
         "LICENSE.TXT",
         "THIRD-PARTY-NOTICES.TXT",
@@ -2011,7 +2012,7 @@
       ]
     },
     "System.Data.SqlClient/4.7.0-preview.18571.3": {
-      "sha512": "MLbUb/yAkSj8vuD1oJrPbMIbfsK1qlHwVD/jejT+3YZyjE/2eOuYIdJ0caUUd9kbyhsXcn5S23GyHcziI2bG2A==",
+      "sha512": "E6LRs24r+sdJxyyYem9c9Xgz6bLds+BOY5jk4qEmWEPiqCVA34k9Ibfqk3BZALOpRVl6MHM4VobbqmH/27VsoA==",
       "type": "package",
       "path": "system.data.sqlclient/4.7.0-preview.18571.3",
       "files": [
@@ -2152,7 +2153,7 @@
       ]
     },
     "System.Diagnostics.DiagnosticSource/4.6.0-preview.18571.3": {
-      "sha512": "+ZSphovRyohRtIz0gMDYZzEZosBZebM//ronSyx8554avK6OYAZlgzH855gLilApYpXKoLvuFgXjQay7SDX4XA==",
+      "sha512": "hX8Pd5vrMke4k4zAf0GJalb0vuxTiqsJo2vSjz9WlLRcsgZogNcOyvzaJEMS9MPtAoy2ZT+cMtP56snUwb/hWA==",
       "type": "package",
       "path": "system.diagnostics.diagnosticsource/4.6.0-preview.18571.3",
       "files": [
@@ -2243,10 +2244,11 @@
       ]
     },
     "System.Interactive.Async/3.2.0": {
-      "sha512": "T3nigy9yShklMyVu7I2TvlVMRy2vUn9oQeBaRy0KZcOptyy+rUbekYaXxoa3s0h2tWT3UVtzrGkQC89CBbCtlg==",
+      "sha512": "C07p0dAA5lGqYUPiPCK3paR709gqS4aMDDsje0v0pvffwzLaxmsn5YQTfZbyNG5qrudPx+BCxTqISnncQ3wIoQ==",
       "type": "package",
       "path": "system.interactive.async/3.2.0",
       "files": [
+        ".nupkg.metadata",
         ".signature.p7s",
         "lib/net45/System.Interactive.Async.dll",
         "lib/net45/System.Interactive.Async.xml",
@@ -2551,7 +2553,7 @@
       ]
     },
     "System.Memory/4.5.2-servicing-27114-05": {
-      "sha512": "Yb2oTJNKhro9+kksQ0+I5XQ1jfBXB+pOqpRN+pvWrP2U52DhdhIRQeMaoZ33BTFMNw4vB5odRA8msjJyIXkR+A==",
+      "sha512": "ccPuzhatgi/C3Tuva8v6B1KIC6aTWAB+S1E+7VxH9l4bTOGdoOZ2AjJuuyMxqqcd8gf1D/0pkbsnNWMAIowFRw==",
       "type": "package",
       "path": "system.memory/4.5.2-servicing-27114-05",
       "files": [
@@ -3118,7 +3120,7 @@
       ]
     },
     "System.Runtime.CompilerServices.Unsafe/4.6.0-preview.18571.3": {
-      "sha512": "0IiiM8BMN3H07Pr0427aHXqvoADZ0wEeV76hrwx2vI6MMDB2rQE/dTpU2N1YLm4ErOHUspG++7LuaufwVBtt0Q==",
+      "sha512": "RlKzUOKfzOvQsexDiEai+zgs5ZDM75D9awG+hPrAPq6iChW2opzjPruDwrhVq1n0HrCPbTfvrL6A6nL2+rDpnA==",
       "type": "package",
       "path": "system.runtime.compilerservices.unsafe/4.6.0-preview.18571.3",
       "files": [
@@ -3224,7 +3226,7 @@
       ]
     },
     "System.Security.AccessControl/4.6.0-preview.18571.3": {
-      "sha512": "vZHfcCDQ+aSnvcIZc9KoGi8Etjgctn7tirtRsF9L6sFKJt6tOLMho58Kd/nj70YBsRbiSXFnSSL8jJEFy5GXkg==",
+      "sha512": "6WTSAW4ZtrDB1yFVMwYXBuv7zz5R/IkJgA9ALKSVWZpivZaGXLo8rvNVTWtDIEUOzv8y23UcTso+rPBtXtHbkA==",
       "type": "package",
       "path": "system.security.accesscontrol/4.6.0-preview.18571.3",
       "files": [
@@ -3268,7 +3270,7 @@
       ]
     },
     "System.Security.Permissions/4.6.0-preview.18571.3": {
-      "sha512": "riveW7WmVXDZmVH2etBGEfIhHCsyG2WSphXeDMiAK7DLtSqpcl3xf5ECdP2lY2lJP2Cf8TIpnKJYqhfXZAusMw==",
+      "sha512": "6U2xLlXGJz6EtP915qPakiUu7S/ffrtvF4sKLwxhM0xx8zP1S5YU1L414RW/IaIQ6asElfBlxbW5sad0DdNY4w==",
       "type": "package",
       "path": "system.security.permissions/4.6.0-preview.18571.3",
       "files": [
@@ -3289,7 +3291,7 @@
       ]
     },
     "System.Security.Principal.Windows/4.6.0-preview.18571.3": {
-      "sha512": "AAqt2A5ryxI/B9fb2kz9cdZAf2lriKl9ue5L3pbUNIIjpxb5RFOAgXt3gUgEfyDwD4+Zmr/7KFUkK8CaA8T5zQ==",
+      "sha512": "kLrO9xUU5zHbjf1pXBoxftZNcXAVyHNBibsSLPpCFyXttaxObaZ5vjY/9naHRoq575iutxs7d9e1bWcV6rC4NQ==",
       "type": "package",
       "path": "system.security.principal.windows/4.6.0-preview.18571.3",
       "files": [
@@ -3400,7 +3402,7 @@
       ]
     },
     "System.Text.Encoding.CodePages/4.6.0-preview.18571.3": {
-      "sha512": "0PuNfrimhmNvnqICdzzD8OgJGt91JdXEzvyzCpLiW2/jizKlL354/nYl36/5MObzx85IPoxz5fp/LnuTR39Kqw==",
+      "sha512": "MYFHOtbSfHdWXtG8gqqfFdEfy6mkIGqyIeI1H8U5ChlSx5/VW595B7JAtbX942lYUHzC6CXCcoILD7scN05c9Q==",
       "type": "package",
       "path": "system.text.encoding.codepages/4.6.0-preview.18571.3",
       "files": [
@@ -3580,23 +3582,23 @@
     ]
   },
   "packageFolders": {
-    "C:\\Users\\dogusefe\\.nuget\\packages\\": {},
+    "C:\\Users\\dogus.efe\\.nuget\\packages\\": {},
     "C:\\Program Files\\dotnet\\sdk\\NuGetFallbackFolder": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "D:\\ALL FILES\\PROJECTS\\CSOB\\csob-tms-api\\tms-web-api\\EntityLibrary\\EntityLibrary.csproj",
+      "projectUniqueName": "C:\\Users\\dogus.efe\\Desktop\\PROJECTS\\CSOB\\csob-tms-api\\tms-web-api\\EntityLibrary\\EntityLibrary.csproj",
       "projectName": "Verisoft.EntityLibrary",
-      "projectPath": "D:\\ALL FILES\\PROJECTS\\CSOB\\csob-tms-api\\tms-web-api\\EntityLibrary\\EntityLibrary.csproj",
-      "packagesPath": "C:\\Users\\dogusefe\\.nuget\\packages\\",
-      "outputPath": "D:\\ALL FILES\\PROJECTS\\CSOB\\csob-tms-api\\tms-web-api\\EntityLibrary\\obj\\",
+      "projectPath": "C:\\Users\\dogus.efe\\Desktop\\PROJECTS\\CSOB\\csob-tms-api\\tms-web-api\\EntityLibrary\\EntityLibrary.csproj",
+      "packagesPath": "C:\\Users\\dogus.efe\\.nuget\\packages\\",
+      "outputPath": "C:\\Users\\dogus.efe\\Desktop\\PROJECTS\\CSOB\\csob-tms-api\\tms-web-api\\EntityLibrary\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files\\dotnet\\sdk\\NuGetFallbackFolder"
       ],
       "configFilePaths": [
-        "C:\\Users\\dogusefe\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Users\\dogus.efe\\AppData\\Roaming\\NuGet\\NuGet.Config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
       ],
       "originalTargetFrameworks": [
@@ -3644,10 +3646,16 @@
           }
         },
         "imports": [
-          "net461"
+          "net461",
+          "net462",
+          "net47",
+          "net471",
+          "net472",
+          "net48"
         ],
         "assetTargetFallback": true,
-        "warn": true
+        "warn": true,
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\3.1.101\\RuntimeIdentifierGraph.json"
       }
     }
   }

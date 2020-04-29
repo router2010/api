@@ -27,7 +27,7 @@ namespace TmsWebAPI.Controllers
 
             var terminalContactInfo = _unitOfWork.Repository<Contactinfo>().FindFirstBy(r => r.ObjectId == terminal.TerminalId && r.ObjecttypeId == (int)Enums.ObjectType.Terminal);
 
-            var terminalDevice = terminal.TerminalDevice.Where(x => x.DeviceType == deviceType && x.DeviceSerialNo == deviceSerialNo).FirstOrDefault();
+            var terminalDevice = terminal.TerminalDevice.Where(x => x.DeviceType == deviceType && x.DeviceSerialNo == deviceSerialNo && x.TerminalId == terminal.TerminalId).FirstOrDefault();
 
             if (terminalDevice != null && terminalDevice.Status != (int)Enums.Flag.ACTIVE)
                 return BadRequest();
@@ -54,37 +54,43 @@ namespace TmsWebAPI.Controllers
                 LAST_EOD_DATE = terminal.LastEodDate
             };
 
-            foreach (var item in terminal.TerminalAcquirerMap)
+
+            if (terminal.TerminalAcquirerMap.Any())
             {
-                vtermModel.TerminalAcquirerModels.Add(new TerminalAcquirerModel
+                foreach (var item in terminal.TerminalAcquirerMap)
                 {
-                    TERMINAL_ACQUIRER_MAP_ID = item.TerminalAcquirerMapId,
-                    ACQUIRER_ID = item.AcquirerId,
-                    ACQUIRER_NAME = item.Acquirer.Name,
-                    ACQUIRER_TERMINAL_CODE = item.AcquirerTerminalCode,
-                    ACQUIRER_MERCHANT_NO = item.AcquirerMerchantNo,
-                    BRAND_SHARE = item.BrandShare,
-                    ACQUIRER_SHORT_NAME = item.Acquirer.ShortName,
-                    RECEIPT_CODE = item.ReceiptCode,
-                    MERCHANT_SLIP_NAME = item.MerchantSlipName,
-                    MERCHANT_SLIP_ADDRESS = item.MerchantSlipAddress,
-                    MERCHANT_CITY = item.MerchantCity,
-                    MERCHANT_PHONE = item.MerchantPhone,
-                    MCC = item.Mcc,
-                    TCC = item.Tcc,
-                    TERMINAL_SUPPORT_PHONE = item.TerminalSupportPhone,
-                    TERMINAL_AUTORISATION_PHONE = item.TerminalAutorisationPhone,
-                    SSN = item.SocialSecurityNumber,
-                    TAX_NUMBER = item.Taxnumber,
-                    TAX_OFFICE = item.Taxoffice,
-                    RFU = item.Rfu,
-                    DOKTOR_POS_KDV_ORANI = item.DoktorPosKdvOrani,
-                    DOKTOR_POS_STOPAJ_ORANI = item.DoktorPosStopajOrani,
-                    OFFLINE_SURCHARGE_ORANI = item.OfflineSurchargeOrani,
-                    DEFAULT_CURRENCY = item.DefaultCurrency,
-                });
+                    vtermModel.TerminalAcquirerModels.Add(new TerminalAcquirerModel
+                    {
+                        TERMINAL_ACQUIRER_MAP_ID = item.TerminalAcquirerMapId,
+                        ACQUIRER_ID = item.AcquirerId,
+                        ACQUIRER_NAME = item.Acquirer.Name,
+                        ACQUIRER_TERMINAL_CODE = item.AcquirerTerminalCode,
+                        ACQUIRER_MERCHANT_NO = item.AcquirerMerchantNo,
+                        BRAND_SHARE = item.BrandShare,
+                        ACQUIRER_SHORT_NAME = item.Acquirer.ShortName,
+                        RECEIPT_CODE = item.ReceiptCode,
+                        MERCHANT_SLIP_NAME = item.MerchantSlipName,
+                        MERCHANT_SLIP_ADDRESS = item.MerchantSlipAddress,
+                        MERCHANT_CITY = item.MerchantCity,
+                        MERCHANT_PHONE = item.MerchantPhone,
+                        MCC = item.Mcc,
+                        TCC = item.Tcc,
+                        TERMINAL_SUPPORT_PHONE = item.TerminalSupportPhone,
+                        TERMINAL_AUTORISATION_PHONE = item.TerminalAutorisationPhone,
+                        SSN = item.SocialSecurityNumber,
+                        TAX_NUMBER = item.Taxnumber,
+                        TAX_OFFICE = item.Taxoffice,
+                        RFU = item.Rfu,
+                        DOKTOR_POS_KDV_ORANI = item.DoktorPosKdvOrani,
+                        DOKTOR_POS_STOPAJ_ORANI = item.DoktorPosStopajOrani,
+                        OFFLINE_SURCHARGE_ORANI = item.OfflineSurchargeOrani,
+                        DEFAULT_CURRENCY = item.DefaultCurrency,
+                    });
+                }
             }
             return Ok(vtermModel);
         }
+
+        
     }
 }

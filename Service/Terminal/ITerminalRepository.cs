@@ -14,5 +14,7 @@ namespace Verisoft.Modules.Services.Terminal
         TerminalMerchantModel GetTerminalMerchantModelByTerminalId(int terminalId);
 
         EntityLibrary.Model.Terminal GetTerminalByTerminalCodeAndSerialNo(string terminalCode, string serialNo);
+
+        EntityLibrary.Model.Terminal GetTerminalByTerminalCodeAndSerialNoStatus(string terminalCode, string serialNo, int status);
     }
 }

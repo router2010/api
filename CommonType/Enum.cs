@@ -61,7 +61,8 @@
         {
             Android = 3094,
             Iphone = 3095,
-            Flypos = 3111
+            Flypos = 3111,
+            Sp121 = 5148
         }
         public enum NotifyType
         {

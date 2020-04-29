@@ -62,6 +62,37 @@ namespace Verisoft.Modules.Services.Terminal.Atom
                     }).FirstOrDefault();
         }
 
+        public EntityLibrary.Model.Terminal GetTerminalByTerminalCodeAndSerialNoStatus(string terminalCode, string serialNo,int status)
+        {
+            EntityLibrary.Model.Terminal terminal=null;
+            
+            if(status != (int)Enums.Flag.ACTIVE)
+            {
+               terminal = Context.Terminal
+               .Include(p => p.TerminalDevice)
+               .Where(r => r.TerminalCode == terminalCode && r.SerialNo == serialNo).OrderByDescending(t => t.Insertdate).FirstOrDefault(); 
+            }
+            else
+            {
+                terminal = Context.Terminal
+                               .Include(p => p.TerminalDevice)
+                               .Where(r => r.TerminalCode == terminalCode && r.SerialNo == serialNo && r.Status == status).FirstOrDefault();
+            }
+            
+               
+
+            if (terminal != null)
+            {
+                var terminalAcquirerFirst = Context.TerminalAcquirerMap
+                    .Include(p => p.Acquirer)
+                    .FirstOrDefault(r => r.TerminalId == terminal.TerminalId && r.AcquirerTerminalCode == terminal.TerminalCode);
+
+                if (terminalAcquirerFirst != null)
+                    terminal.TerminalAcquirerMap.Add(terminalAcquirerFirst);
+            }
+
+            return terminal;
+        }
         public EntityLibrary.Model.Terminal GetTerminalByTerminalCodeAndSerialNo(string terminalCode, string serialNo)
         {
             var terminal = Context.Terminal
