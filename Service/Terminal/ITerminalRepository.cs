@@ -16,5 +16,7 @@ namespace Verisoft.Modules.Services.Terminal
         EntityLibrary.Model.Terminal GetTerminalByTerminalCodeAndSerialNo(string terminalCode, string serialNo);
 
         EntityLibrary.Model.Terminal GetTerminalByTerminalCodeAndSerialNoStatus(string terminalCode, string serialNo, int status);
+
+        TerminalTokenModel GetTerminalAuthentication(string terminalCode, string DeviceSerial);
     }
 }

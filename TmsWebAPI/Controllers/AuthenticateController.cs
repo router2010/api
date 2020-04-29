@@ -62,30 +62,19 @@ namespace TmsWebAPI.Controllers
             if (model == null)
                 return BadRequest("Terminal credentials doesn't exist in the request header");
 
-            var terminal = _unitOfWork.Repository<Terminal>().FindFirstBy(r => r.TerminalCode == model.Username);
+            var terminal = _unitOfWork.TerminalRepository.GetTerminalAuthentication(model.Username, model.Password);
 
-            if (terminal == null)
+            if(terminal == null)
                 return BadRequest("Terminal is not found");
-
-            if (terminal.Status != (int)Enums.Flag.ACTIVE)
-                return BadRequest("Terminal is not active");
-
-            var terminalDevice = _unitOfWork.Repository<TerminalDevice>().FindFirstBy(r => r.TerminalId == terminal.TerminalId && r.DeviceSerialNo == model.Password);
-
-            if (terminalDevice == null)
-                return BadRequest("Terminal Device is not found");
-
-            if (terminalDevice.Status != (int)Enums.Flag.ACTIVE)
-                return BadRequest("Terminal Device is not active");
 
             var token = new JwtTokenBuilder()
                 .AddSecurityKey(JwtSecurityKey.Create(_bearerTokenInfo.SecurityKey))
-                .AddSubject(terminalDevice.DeviceSerialNo)
+                .AddSubject(terminal.DeviceSerialNo)
                 .AddIssuer(_bearerTokenInfo.Issuer)
                 .AddAudience(_bearerTokenInfo.Audience)
-                .AddClaim(CustomClaimTypes.DeviceId, terminalDevice.TerminalDeviceId.ToString())
+                .AddClaim(CustomClaimTypes.DeviceId, terminal.TerminalDeviceId.ToString())
                 .AddClaim(CustomClaimTypes.DeviceType, ((int)Enums.DeviceType.Android).ToString())
-                .AddClaim(CustomClaimTypes.DeviceSerialNo, terminalDevice.DeviceSerialNo)
+                .AddClaim(CustomClaimTypes.DeviceSerialNo, terminal.DeviceSerialNo)
                 .AddClaim(CustomClaimTypes.TerminalCode, terminal.TerminalCode)
                 .AddExpiry(_bearerTokenInfo.Expiry)
                 .Build();

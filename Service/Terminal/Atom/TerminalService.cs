@@ -112,5 +112,22 @@ namespace Verisoft.Modules.Services.Terminal.Atom
              
             return terminal;
         }
+
+        public TerminalTokenModel GetTerminalAuthentication(string terminalCode, string DeviceSerial)
+        {
+            return  (from terminal in Context.Terminal
+                             join terminalDevice in Context.TerminalDevice on terminal.TerminalId equals terminalDevice.TerminalId into cc
+                             from terminalDevice in cc.DefaultIfEmpty().Where(r => r.DeviceSerialNo == DeviceSerial)
+                             where terminal.TerminalCode == terminalCode &&
+                             terminal.Status == (int)Enums.Flag.ACTIVE
+                             select new TerminalTokenModel
+                             {
+                                 DeviceSerialNo = terminalDevice.DeviceSerialNo,
+                                 TerminalCode = terminal.TerminalCode,
+                                 TerminalDeviceId = terminalDevice.TerminalId
+                             }).FirstOrDefault();
+
+
+        }
     }
 }

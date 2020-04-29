@@ -11,4 +11,6 @@ namespace TmsWebAPI.Models.Authenticate
 
         public long ExpiresIn { get; set; }
     }
+    
+
 }
