@@ -5,7 +5,9 @@
     <UserSecretsId>9b98899a-0d89-48b6-ad6f-a66039e6da01</UserSecretsId>
     <RuntimeFrameworkName>Microsoft.AspNetCore.App</RuntimeFrameworkName>
     <RuntimeFrameworkVersion>2.1</RuntimeFrameworkVersion>
+	<GenerateAssemblyInfo>true</GenerateAssemblyInfo>
     <Version>1.0.6</Version>
+    <FileVersion>1.0.6.1</FileVersion>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">

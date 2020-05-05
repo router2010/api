@@ -124,7 +124,7 @@ namespace Verisoft.Modules.Services.Terminal.Atom
                              {
                                  DeviceSerialNo = terminalDevice.DeviceSerialNo,
                                  TerminalCode = terminal.TerminalCode,
-                                 TerminalDeviceId = terminalDevice.TerminalId
+                                 TerminalDeviceId = terminalDevice.TerminalDeviceId
                              }).FirstOrDefault();
 
 

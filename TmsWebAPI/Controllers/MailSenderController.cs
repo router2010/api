@@ -52,11 +52,24 @@ namespace TmsWebAPI.Controllers
             if (claimDeviceType == null)
                 return BadRequest("Terminal device type claim doesn't exist in the token");
 
-            var terminal = _unitOfWork.TerminalRepository.FindFirstBy(r => r.TerminalCode == claimTerminalCode.Value);
+            var claimTerminalDeviceId = User.Claims.Where(r => r.Type == CustomClaimTypes.DeviceId).FirstOrDefault();
+            if (claimTerminalDeviceId == null)
+                return BadRequest("Terminal device id claim doesn't exist in the token");
+
+            var terminalDevice = _unitOfWork.Repository<TerminalDevice>().FindFirstBy(r => r.TerminalDeviceId == int.Parse(claimTerminalDeviceId.Value));
+
+            if (terminalDevice == null)
+                return NotFound("Terminal Device not found"); //return NoContent();
+
+            else if (terminalDevice.Status != (int)Enums.Flag.ACTIVE)
+                return NotFound("Terminal Device is not active");
+
+            var terminal = _unitOfWork.TerminalRepository.FindFirstBy(r => r.TerminalCode == claimTerminalCode.Value && r.TerminalId == terminalDevice.TerminalId);
 
             if (terminal == null)
                 return NotFound("Terminal not found");
-            else if (terminal.Status != (int)Enums.Flag.ACTIVE)
+            
+            if (terminal.Status != (int)Enums.Flag.ACTIVE)
                 return NotFound("Terminal is not active");
 
             string subject = "Potvrdenie o transakcii";
@@ -153,12 +166,28 @@ namespace TmsWebAPI.Controllers
             if (claimDeviceType == null)
                 return BadRequest("Terminal device type claim doesn't exist in the token");
 
-            var terminal = _unitOfWork.TerminalRepository.FindFirstBy(r => r.TerminalCode == model.TerminalId);
+            var claimTerminalDeviceId = User.Claims.Where(r => r.Type == CustomClaimTypes.DeviceId).FirstOrDefault();
+            if (claimTerminalDeviceId == null)
+                return BadRequest("Terminal device id claim doesn't exist in the token");
+
+            var claimTerminalCode = User.Claims.Where(r => r.Type == CustomClaimTypes.TerminalCode).FirstOrDefault();
+            if (claimTerminalCode == null)
+                return BadRequest("Terminal Code claim doesn't exist in the token");
+
+            var terminalDevice = _unitOfWork.Repository<TerminalDevice>().FindFirstBy(r => r.TerminalDeviceId == int.Parse(claimTerminalDeviceId.Value));
+
+            if (terminalDevice == null)
+                return NotFound("Terminal Device not found"); //return NoContent();
+
+            else if (terminalDevice.Status != (int)Enums.Flag.ACTIVE)
+                return NotFound("Terminal Device is not active");
+
+            var terminal = _unitOfWork.TerminalRepository.FindFirstBy(r => r.TerminalCode == claimTerminalCode.Value && r.TerminalId == terminalDevice.TerminalId);
 
             if (terminal == null)
-                return NotFound("Terminal not found"); //return NoContent();
+                return NotFound("Terminal not found");
 
-            else if (terminal.Status != (int)Enums.Flag.ACTIVE)
+            if (terminal.Status != (int)Enums.Flag.ACTIVE)
                 return NotFound("Terminal is not active");
 
             string smsTemplateString = null;

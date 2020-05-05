@@ -45,14 +45,6 @@ namespace TmsWebAPI.Controllers
             if (claimDeviceType == null)
                 return BadRequest("Terminal device type claim doesn't exist in the token");
 
-            var terminal = _unitOfWork.TerminalRepository.FindFirstBy(r => r.TerminalCode == claimTerminalCode.Value);
-
-            if (terminal == null)
-                return NotFound("Terminal not found"); //return NoContent();
-
-            else if (terminal.Status != (int)Enums.Flag.ACTIVE)
-                return NotFound("Terminal is not active");
-
             var terminalDevice = _unitOfWork.Repository<TerminalDevice>().FindFirstBy(r => r.TerminalDeviceId == int.Parse(claimTerminalDeviceId.Value));
 
             if (terminalDevice == null)
@@ -60,7 +52,15 @@ namespace TmsWebAPI.Controllers
 
             else if (terminalDevice.Status != (int)Enums.Flag.ACTIVE)
                 return NotFound("Terminal Device is not active");
-              
+
+            var terminal = _unitOfWork.TerminalRepository.FindFirstBy(r => r.TerminalCode == claimTerminalCode.Value && r.TerminalId ==terminalDevice.TerminalId);
+
+            if (terminal == null)
+                return NotFound("Terminal not found");
+
+            else if (terminal.Status != (int)Enums.Flag.ACTIVE)
+                return NotFound("Terminal  is not active");
+
             string smsTemplateString = null;
             if (!string.IsNullOrEmpty(model.DataField63))
             {
