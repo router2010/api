@@ -10,6 +10,9 @@ using Microsoft.AspNetCore.Mvc;
 using TmsWebAPI.Configurations;
 using TmsWebAPI.Infrastructure;
 using Verisoft.EntityLibrary;
+using Serilog.Events;
+using Serilog;
+using System.IO;
 
 namespace TmsWebAPI
 {
@@ -30,6 +33,21 @@ namespace TmsWebAPI
 
                 _httpsPort = launchJsonConfig.GetValue<int>("iisSettings:iisExpress:sslPort");
             }
+
+            var appConfig = new ConfigurationBuilder()
+           .SetBasePath(Directory.GetCurrentDirectory())
+           .AddJsonFile(path: "appsettings.json", optional: false, reloadOnChange: true)
+           .Build();
+
+            Log.Logger = new LoggerConfiguration()
+                    .ReadFrom.Configuration(appConfig)
+                   .Enrich.FromLogContext()
+                   .Enrich.WithProperty(configuration.GetSection("SeriLogger")["Project"], configuration.GetSection("SeriLogger")["ProjectName"])
+                   .MinimumLevel.Override("Microsoft", LogEventLevel.Information)
+                   .MinimumLevel.Override("System", LogEventLevel.Information)
+                   .MinimumLevel.Override("Microsoft.EntityFrameworkCore.Database.Command", Serilog.Events.LogEventLevel.Warning)
+                   .WriteTo.RollingFile(configuration.GetSection("SeriLogger")["LocalBufferBaseFilename"], LogEventLevel.Information)
+                  .CreateLogger();
         }
 
         public IConfiguration Configuration { get; }
@@ -77,12 +95,15 @@ namespace TmsWebAPI
         }
 
         // This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
-        public void Configure(IApplicationBuilder app, IHostingEnvironment env)
+        public void Configure(IApplicationBuilder app, IHostingEnvironment env, Microsoft.Extensions.Logging.ILoggerFactory loggerFactory)
         {
             if (env.IsDevelopment())
             {
                 app.UseDeveloperExceptionPage();
             }
+
+            app.UseMiddleware<SerilogRequestLogger>();
+            loggerFactory.AddSerilog();//serilog servisini eklediğimiz yer
 
             app.UseStaticFiles();
 
@@ -100,15 +121,8 @@ namespace TmsWebAPI
                 c.SwaggerEndpoint("/swagger/v1/swagger.json", "My API V1");
             });
 
-            var jsonExceptionMiddleware = new JsonExceptionMiddleware(
-                app.ApplicationServices.GetRequiredService<IHostingEnvironment>(),
-                app.ApplicationServices.GetRequiredService<Log.ILogger>());
 
-            app.UseExceptionHandler(new ExceptionHandlerOptions
-            {
-                ExceptionHandler = jsonExceptionMiddleware.Invoke
-            });
-
+          
             app.UseMvc();
         }
     }

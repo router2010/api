@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio 15
-VisualStudioVersion = 15.0.27428.2002
+# Visual Studio Version 16
+VisualStudioVersion = 16.0.29709.97
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "TmsWebAPI", "TmsWebAPI\TmsWebAPI.csproj", "{9DF56090-6463-4193-8178-C34AF8073F6C}"
 EndProject
@@ -20,8 +20,6 @@ EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Authentication", "Authentication", "{1B01B0D1-9559-4E8D-92EC-4DC597763533}"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Security.Bearer.Helpers", "Security.Bearer.Helpers\Security.Bearer.Helpers.csproj", "{0F6E0A87-87B1-46F5-9C0C-4021A55505B0}"
-EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Log", "Log\Log.csproj", "{74BD46C4-0D18-4F24-8A7B-B4B0A30AAA62}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -49,10 +47,6 @@ Global
 		{0F6E0A87-87B1-46F5-9C0C-4021A55505B0}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{0F6E0A87-87B1-46F5-9C0C-4021A55505B0}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{0F6E0A87-87B1-46F5-9C0C-4021A55505B0}.Release|Any CPU.Build.0 = Release|Any CPU
-		{74BD46C4-0D18-4F24-8A7B-B4B0A30AAA62}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{74BD46C4-0D18-4F24-8A7B-B4B0A30AAA62}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{74BD46C4-0D18-4F24-8A7B-B4B0A30AAA62}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{74BD46C4-0D18-4F24-8A7B-B4B0A30AAA62}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -62,7 +56,6 @@ Global
 		{91538981-4D01-4E50-8B30-BB5B8C85CBBE} = {9245D1EA-B6D5-4C40-B672-C0B38BF1FB22}
 		{14125B46-8F44-4859-8E3D-B87BE33A2094} = {A6E25DD2-76C3-475D-B58F-6F84FFF10520}
 		{0F6E0A87-87B1-46F5-9C0C-4021A55505B0} = {1B01B0D1-9559-4E8D-92EC-4DC597763533}
-		{74BD46C4-0D18-4F24-8A7B-B4B0A30AAA62} = {A6E25DD2-76C3-475D-B58F-6F84FFF10520}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {C86EDF22-3CF0-4F95-8A93-2DB13EF25325}

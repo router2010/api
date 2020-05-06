@@ -56,7 +56,6 @@ namespace TmsWebAPI.Configurations
             services.AddScoped<IResponseCodeRepository, ResponseCodeService>();
             services.AddScoped<IResponseDataRepository, ResponseDataService>();
             services.AddScoped<ILogRepository, LogService>();
-            services.AddSingleton<Log.ILogger, Log.NLogLogger>();
 
             return services;
         }

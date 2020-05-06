@@ -1,6 +1,9 @@
 ﻿using Microsoft.AspNetCore;
 using Microsoft.AspNetCore.Hosting;
 using System.IO;
+using Microsoft.Extensions.Logging;
+using Serilog;
+using System;
 
 namespace TmsWebAPI
 {
@@ -8,21 +11,33 @@ namespace TmsWebAPI
     {
         public static void Main(string[] args)
         {
-            BuildWebHost(args).Run();
+            try
+            {
+                BuildWebHost(args).Run();
+            }
+            catch (Exception e)
+            {
+                Log.Error(e, "@e");
+            }
+            finally
+            {
+                Log.CloseAndFlush();
+            }
         }
 
         public static IWebHost BuildWebHost(string[] args) =>
             WebHost.CreateDefaultBuilder(args)
-                .UseStartup<Startup>()
+              .UseStartup<Startup>()
                 //.ConfigureLogging(logging =>
                 //{
                 //    logging.ClearProviders();
                 //    logging.SetMinimumLevel(LogLevel.Trace);
                 //})
-                //.UseNLog()  // NLog: setup NLog for Dependency injection
+                .ConfigureLogging((hostingContext, config) => { config.ClearProviders(); })
                 .UseKestrel()
-                //.UseContentRoot(Directory.GetCurrentDirectory())
+                .UseStartup<Startup>()
                 .UseIISIntegration()
+                .UseSerilog()
                 .Build();
-    }
+     }
 }

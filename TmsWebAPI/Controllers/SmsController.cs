@@ -1,6 +1,7 @@
 ﻿using CommonTypes;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Logging;
 using System;
 using System.Linq;
 using System.Net;
@@ -10,7 +11,7 @@ using TmsWebAPI.Infrastructure.TLV;
 using TmsWebAPI.Models.Sms;
 using Verisoft.EntityLibrary.Model;
 using Verisoft.Modules.Services.UnitOfWork;
-
+using Serilog;
 namespace TmsWebAPI.Controllers
 {
     [Route("api/[controller]")]
@@ -18,11 +19,9 @@ namespace TmsWebAPI.Controllers
     public class SmsController : BaseController
     {
         private readonly IUnitOfWork _unitOfWork;
-        private readonly Log.ILogger _logger;
-        public SmsController(IUnitOfWork unitOfWork, Log.ILogger logger)
+        public SmsController(IUnitOfWork unitOfWork)
         {
             _unitOfWork = unitOfWork;
-            _logger = logger;
         }
 
         [HttpPost]
@@ -119,8 +118,8 @@ namespace TmsWebAPI.Controllers
             }
             catch (Exception e)
             {
-                _logger.Error(e);
-                _logger.Error(model.DataField63);
+                Log.Error(e.ToString());
+                Log.Error(model.DataField63);
                 return new StatusCodeResult((int)HttpStatusCode.InternalServerError);
             }
         }

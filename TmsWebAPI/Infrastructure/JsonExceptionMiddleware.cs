@@ -5,8 +5,10 @@ using System.Threading.Tasks;
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
+using Microsoft.Extensions.Logging;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Serialization;
+using Serilog;
 using TmsWebAPI.Infrastructure.Model;
 
 namespace TmsWebAPI.Infrastructure
@@ -17,12 +19,10 @@ namespace TmsWebAPI.Infrastructure
 
         private readonly IHostingEnvironment _env;
         private readonly JsonSerializer _serializer;
-        private readonly Log.ILogger _logger;
 
-        public JsonExceptionMiddleware(IHostingEnvironment env, Log.ILogger logger)
+        public JsonExceptionMiddleware(IHostingEnvironment env)
         {
             _env = env;
-            _logger = logger;
             _serializer = new JsonSerializer
             {
                 ContractResolver = new CamelCasePropertyNamesContractResolver()
@@ -37,16 +37,16 @@ namespace TmsWebAPI.Infrastructure
             var ex = context.Features.Get<IExceptionHandlerFeature>()?.Error;
             if (ex == null) return;
 
-            var error = BuildError(ex, _env, _logger);
+         //   var error = BuildError(ex, _env, _logger);
 
             using (var writer = new StreamWriter(context.Response.Body))
             {
-                _serializer.Serialize(writer, error);
+                _serializer.Serialize(writer, null);
                 await writer.FlushAsync().ConfigureAwait(false);
             }
         }
 
-        private static ApiError BuildError(Exception ex, IHostingEnvironment env, Log.ILogger logger)
+        private static ApiError BuildError(Exception ex, IHostingEnvironment env)
         {
             var error = new ApiError();
 
@@ -61,7 +61,7 @@ namespace TmsWebAPI.Infrastructure
                 error.Detail = ex.Message;
             }
 
-            logger.Error(ex);
+            Log.Error(ex.ToString());
 
             return error;
         }

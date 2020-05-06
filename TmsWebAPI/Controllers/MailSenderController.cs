@@ -11,6 +11,7 @@ using TmsWebAPI.Infrastructure.TLV;
 using TmsWebAPI.Models.Transaction;
 using Verisoft.EntityLibrary.Model;
 using Verisoft.Modules.Services.UnitOfWork;
+using Serilog;
 
 namespace TmsWebAPI.Controllers
 {
@@ -21,14 +22,11 @@ namespace TmsWebAPI.Controllers
         private SmtpSettings _smtpSettings { get; set; }
         private ApplicationSettings _applicationSettings { get; set; }
         private readonly IUnitOfWork _unitOfWork;
-        private readonly Log.ILogger _logger;
-
-        public MailSenderController(IOptions<SmtpSettings> smtpSettings, IOptions<ApplicationSettings> applicationSettings, IUnitOfWork unitOfWork, Log.ILogger logger)
+        public MailSenderController(IOptions<SmtpSettings> smtpSettings, IOptions<ApplicationSettings> applicationSettings, IUnitOfWork unitOfWork)
         {
             _smtpSettings = smtpSettings.Value;
             _applicationSettings = applicationSettings.Value;
             _unitOfWork = unitOfWork;
-            _logger = logger;
         }
 
         // We will not use this method anymore because we send an email for all kind of transaction types.
@@ -145,8 +143,8 @@ namespace TmsWebAPI.Controllers
                 }
                 catch (Exception ex)
                 {
-                    _logger.Error(ex);
-                    _logger.Error(model.DataField63);
+                    Log.Error(ex.ToString());
+                    Log.Error(model.DataField63);
                     return new StatusCodeResult((int)HttpStatusCode.InternalServerError);
                 }
             }
@@ -194,7 +192,7 @@ namespace TmsWebAPI.Controllers
             string emailSubject = null;
             if (!string.IsNullOrEmpty(model.DataField63))
             {
-                _logger.Info(model.DataField63);
+                Log.Information(model.DataField63);
 
                 TLV tlv = new TLV();
                 tlv.ParseTlv(Utils.HexToByteArray(model.DataField63));
@@ -254,8 +252,8 @@ namespace TmsWebAPI.Controllers
             }
             catch (Exception e)
             {
-                _logger.Error(e);
-                _logger.Error(model.DataField63);
+                Log.Error(e.ToString());
+                Log.Error(model.DataField63);
                 return new StatusCodeResult((int)HttpStatusCode.InternalServerError);
             }
         }
