@@ -39,6 +39,12 @@ namespace TmsWebAPI
            .AddJsonFile(path: "appsettings.json", optional: false, reloadOnChange: true)
            .Build();
 
+            int? countLimit = null;
+            if (!string.Equals(configuration.GetSection("SeriLogger")["retainedFileCountLimit"], "null", System.StringComparison.OrdinalIgnoreCase))
+                countLimit = int.Parse(configuration.GetSection("SeriLogger")["retainedFileCountLimit"]);
+
+          
+            
             Log.Logger = new LoggerConfiguration()
                     .ReadFrom.Configuration(appConfig)
                    .Enrich.FromLogContext()
@@ -46,7 +52,8 @@ namespace TmsWebAPI
                    .MinimumLevel.Override("Microsoft", LogEventLevel.Information)
                    .MinimumLevel.Override("System", LogEventLevel.Information)
                    .MinimumLevel.Override("Microsoft.EntityFrameworkCore.Database.Command", Serilog.Events.LogEventLevel.Warning)
-                   .WriteTo.RollingFile(configuration.GetSection("SeriLogger")["LocalBufferBaseFilename"], LogEventLevel.Information)
+                   .WriteTo.RollingFile(configuration.GetSection("SeriLogger")["LocalBufferBaseFilename"], LogEventLevel.Information, retainedFileCountLimit: countLimit)
+                 
                   .CreateLogger();
         }
 
