@@ -7,7 +7,7 @@
     <RuntimeFrameworkVersion>2.1</RuntimeFrameworkVersion>
 	<GenerateAssemblyInfo>true</GenerateAssemblyInfo>
     <Version>1.0.6</Version>
-    <FileVersion>1.0.6.3</FileVersion>
+    <FileVersion>1.0.6.4</FileVersion>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">

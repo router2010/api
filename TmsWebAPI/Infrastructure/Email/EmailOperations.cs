@@ -103,7 +103,11 @@ namespace TmsWebAPI.Infrastructure.Email
 
             var tag14 = tlv.ObjectList.FirstOrDefault(r => r.TagStr == "14");
             if (tag14 != null)
+            {
                 model.ResponseMessagePrint = Encoding.UTF8.GetString(Utils.HexStringToByteArray(tag14.ValueStr, false)).Trim();
+                model.ResponseMessageHost = Encoding.UTF8.GetString(Utils.HexStringToByteArray(tag14.ValueStr, false)).Trim();
+            }
+                
 
             //var tag15 = tlv.ObjectList.FirstOrDefault(r => r.TagStr == "15"); // LOCAL SUMMARY / HOST SUMMARY
             //if (tag15 != null)

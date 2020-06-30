@@ -105,8 +105,10 @@ namespace TmsWebAPI.Infrastructure.Email
 
             var tag14 = tlv.ObjectList.FirstOrDefault(r => r.TagStr == "14");
             if (tag14 != null)
-                model.ResponseMessage =
-                    Encoding.UTF8.GetString(Utils.HexStringToByteArray(tag14.ValueStr, false)).Trim();
+            {
+                model.ResponseMessage = Encoding.UTF8.GetString(Utils.HexStringToByteArray(tag14.ValueStr, false)).Trim();
+            }
+                
 
             var tag21 = tlv.ObjectList.FirstOrDefault(r => r.TagStr == "21");
             if (tag21 != null)
