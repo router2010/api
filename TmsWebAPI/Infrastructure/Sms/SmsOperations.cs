@@ -184,6 +184,17 @@ namespace TmsWebAPI.Infrastructure.Sms
 
             var template = File.ReadAllText(filePath);
 
+            string CardNumber = String.Empty;
+            var tempCardNumber = model.CardNumber.Replace(" ", "");
+
+            if (tempCardNumber.Length > 5)
+            {
+                CardNumber = tempCardNumber.Substring(tempCardNumber.Length - 5, 5);
+            }
+            else
+            {
+                CardNumber = tempCardNumber;
+            }
             template = template.Replace("{TransactionType}", model.TransactionType)
                 .Replace("{TransactionAmount}", model.TransactionAmount)
                 .Replace("{Currency}", model.Currency)
@@ -192,7 +203,7 @@ namespace TmsWebAPI.Infrastructure.Sms
                 .Replace("{ResponseResult}", model.ResponseResult)
                 .Replace("{CardType}", model.CardType)
                 .Replace("{CardReaderType}", model.CardReaderType)
-                .Replace("{CardNumber}", model.CardNumber)
+                .Replace("{CardNumber}", CardNumber)
                 .Replace("{TransactionDateTime}", model.TransactionDateTime)
                 .Replace("{AuthCode}", model.AuthCode)
                 .Replace("{ResponseCode}", model.ResponseCode)
