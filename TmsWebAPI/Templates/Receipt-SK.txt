@@ -91,7 +91,7 @@
 		<tr>
             <td class="tg-us36">
                 <b> <span> Typ karty: </span> </b> <span style="padding-right: 10px;">  {CardType} </span><br />
-                PAN: <span style="padding-right: 10px;"><{CardReaderType}>{CardNumber}</span><br />
+                PAN: <span style="padding-right: 10px;">[{CardReaderType}]{CardNumber}</span><br />
                 AID: <span style="padding-right: 10px;"> {AID} </span><br />
             </td>
         </tr>

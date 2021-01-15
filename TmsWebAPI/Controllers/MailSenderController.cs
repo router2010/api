@@ -12,6 +12,7 @@ using TmsWebAPI.Models.Transaction;
 using Verisoft.EntityLibrary.Model;
 using Verisoft.Modules.Services.UnitOfWork;
 using Serilog;
+using TmsWebAPI.Infrastructure.Email.Model;
 
 namespace TmsWebAPI.Controllers
 {
@@ -157,8 +158,11 @@ namespace TmsWebAPI.Controllers
         [HttpPost("EOD")]
         public IActionResult EOD([FromBody]EODModel model)
         {
+
             if (model == null)
                 return BadRequest("Model is null");
+
+            EmailTemplateModel emailTemplateModel=null;
 
             var claimDeviceType = User.Claims.Where(r => r.Type == CustomClaimTypes.DeviceType).FirstOrDefault();
             if (claimDeviceType == null)
@@ -197,8 +201,8 @@ namespace TmsWebAPI.Controllers
                 TLV tlv = new TLV();
                 tlv.ParseTlv(Utils.HexToByteArray(model.DataField63));
 
-                EmailOperations emailOperations = new EmailOperations();
-                var emailTemplateModel = emailOperations.ParseTlvToEmailTemplateModel(tlv, model);
+                EmailOperations emailOperations = new EmailOperations(_unitOfWork);
+                 emailTemplateModel = emailOperations.ParseTlvToEmailTemplateModel(tlv, model);
 
                 if (emailTemplateModel != null)
                 {
@@ -206,6 +210,7 @@ namespace TmsWebAPI.Controllers
 
                     emailTemplateModel.TerminalId = terminal.TerminalCode;
                     emailTemplateModel.MerchantName = merchant.Name;
+                    emailTemplateModel.DeviceSerialNo = terminal.SerialNo;
 
                     var currency = _unitOfWork.Repository<Currency>().FindFirstBy(r => r.Numericcode == emailTemplateModel.Currency);
                     if (currency != null)
@@ -241,6 +246,8 @@ namespace TmsWebAPI.Controllers
                         Content = smsTemplateString,
                         Status = 0,
                         Insertdate = DateTime.Now,
+                        TraceNo = emailTemplateModel.TrackNo,
+                        SecurityCode = emailTemplateModel.SecurityCode
                     };
 
                     _unitOfWork.Repository<Email>().Add(email);

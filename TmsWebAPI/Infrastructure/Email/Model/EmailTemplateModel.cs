@@ -36,6 +36,13 @@ namespace TmsWebAPI.Infrastructure.Email.Model
 
         public string ResponseMessageHost { get; set; }
 
+        public string TrackNo { get; set; }
+
+        public string SecurityCode { get; set; }
+
+        public string DeviceSerialNo { get; set; }
+
+        public string BatchTrackId { get; set; }
         public IList<EODDetailModel> EodDatas { get; set; }
 
         public EODDetailModel TerminalTotal { get; set; }

@@ -1,11 +1,15 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 
 namespace Verisoft.EntityLibrary.Model
 {
     public partial class IsoMessageDetail
     {
+        [Key]
         public long IsoMessageDetailId { get; set; }
+
+        public long IsoMessageId { get; set; }
         public string HostId { get; set; }
         public string SubHeader { get; set; }
         public string Tpdu { get; set; }

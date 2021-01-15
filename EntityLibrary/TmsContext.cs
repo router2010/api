@@ -65,7 +65,7 @@ namespace Verisoft.EntityLibrary
         public virtual DbSet<User> User { get; set; }
         public virtual DbSet<UserRole> UserRole { get; set; }
         public virtual DbSet<UserRolePageMap> UserRolePageMap { get; set; }
-
+        public virtual DbSet<IsoMessageF63Detail> IsoMessageF63Detail { get; set; }
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.HasAnnotation("ProductVersion", "2.2.0-preview3-35497");
@@ -215,7 +215,18 @@ namespace Verisoft.EntityLibrary
                     .OnDelete(DeleteBehavior.ClientSetNull)
                     .HasConstraintName("FK_ATTACHMENT_EMAIL");
             });
+            modelBuilder.Entity<IsoMessageF63Detail>(entity =>
+            {
+                entity.ToTable("ISO_MESSAGE_F63_DETAIL", "CARDIx");
 
+                entity.Property(e => e.F63DetailId).HasColumnName("F63_DETAIL_ID");
+
+                entity.Property(e => e.IsoMessageId).HasColumnName("ISO_MESSAGE_ID");
+
+                entity.Property(e => e.Tag).HasColumnName("TAG");
+
+                entity.Property(e => e.Value).HasColumnName("VALUE");
+            });
             modelBuilder.Entity<AuditLog>(entity =>
             {
                 entity.ToTable("AUDIT_LOG", "LOG");
@@ -1175,7 +1186,11 @@ namespace Verisoft.EntityLibrary
                     .HasColumnName("CC")
                     .HasMaxLength(200);
 
-                entity.Property(e => e.Content).HasColumnName("CONTENT");
+                entity.Property(e => e.Content).HasColumnName("CONTENT"); 
+
+                 entity.Property(e => e.TraceNo).HasColumnName("TRACE_NO");
+                
+                entity.Property(e => e.SecurityCode).HasColumnName("SECURITY_CODE");
 
                 entity.Property(e => e.DeviceType).HasColumnName("DEVICE_TYPE");
 
@@ -1834,6 +1849,8 @@ namespace Verisoft.EntityLibrary
                     .HasMaxLength(500);
 
                 entity.Property(e => e.F63).HasColumnName("F_63");
+
+                entity.Property(e => e.IsoMessageId).HasColumnName("ISO_MESSAGE_ID");
 
                 entity.Property(e => e.F64)
                     .HasColumnName("F_64")

@@ -2,20 +2,26 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Security.Cryptography;
 using System.Text;
 using CommonTypes;
 using TmsWebAPI.Infrastructure.Email.Model;
 using TmsWebAPI.Models.Transaction;
+using Verisoft.EntityLibrary;
+using Verisoft.Modules.Services.IsoMessage.Model;
+using Verisoft.Modules.Services.UnitOfWork;
 
 namespace TmsWebAPI.Infrastructure.Email
 {
     public class EmailOperations
     {
         private readonly string dateTimeFormat;
+        private readonly IUnitOfWork _unitOfWork;
 
-        public EmailOperations()
+        public EmailOperations(IUnitOfWork unitOfWork)
         {
             dateTimeFormat = "yyyy-MM-dd HH:mm:ss";
+            _unitOfWork = unitOfWork;
         }
 
         public EmailTemplateModel ParseTlvToEmailTemplateModel(TLV.TLV tlv, EODModel eodModel)
@@ -66,6 +72,8 @@ namespace TmsWebAPI.Infrastructure.Email
             if (tag01 != null)
                 model.Title = Encoding.UTF8.GetString(Utils.HexStringToByteArray(tag01.ValueStr, false)).Trim();
 
+
+
             var tag06 = tlv.ObjectList.FirstOrDefault(r => r.TagStr == "06");
             if (tag06 != null)
                 model.ResponseMessageHost = Encoding.UTF8.GetString(Utils.HexStringToByteArray(tag06.ValueStr, false)).Trim();
@@ -105,71 +113,9 @@ namespace TmsWebAPI.Infrastructure.Email
             if (tag14 != null)
             {
                 model.ResponseMessagePrint = Encoding.UTF8.GetString(Utils.HexStringToByteArray(tag14.ValueStr, false)).Trim();
-                model.ResponseMessageHost = Encoding.UTF8.GetString(Utils.HexStringToByteArray(tag14.ValueStr, false)).Trim();
+               // model.ResponseMessageHost = Encoding.UTF8.GetString(Utils.HexStringToByteArray(tag14.ValueStr, false)).Trim();
             }
                 
-
-            //var tag15 = tlv.ObjectList.FirstOrDefault(r => r.TagStr == "15"); // LOCAL SUMMARY / HOST SUMMARY
-            //if (tag15 != null)
-            //{
-            //    var tempValue = Utils.HexStringToString(tag15.ValueStr).Trim();
-            //    if (tempValue.Length == 150)
-            //    {
-            //        model.Batch = tempValue.Substring(0, 3);
-            //        model.Stan = tempValue.Substring(3, 3);
-
-            //        model.TerminalTotal.SaleCount = int.Parse(tempValue.Substring(6, 4));
-            //        //+7 RFU
-            //        model.TerminalTotal.SaleAmount = (decimal.Parse(tempValue.Substring(17, 12)) / 100).ToString("#,##0.00");
-
-            //        model.TerminalTotal.RefundCount = int.Parse(tempValue.Substring(29, 4));
-            //        //+7 RFU
-            //        model.TerminalTotal.RefundAmount = (decimal.Parse(tempValue.Substring(40, 12)) / 100).ToString("#,##0.00");
-
-            //        model.TerminalTotal.VoidCount = int.Parse(tempValue.Substring(52, 4));
-            //        //+7 RFU
-            //        model.TerminalTotal.VoidAmount = (decimal.Parse(tempValue.Substring(63, 12)) / 100).ToString("#,##0.00");
-
-            //        //+6 Batch & Stan
-
-            //        model.HostTotal.SaleCount = int.Parse(tempValue.Substring(81, 4));
-            //        //+7 RFU
-            //        model.HostTotal.SaleAmount = (decimal.Parse(tempValue.Substring(92, 12)) / 100).ToString("#,##0.00");
-
-            //        model.HostTotal.RefundCount = int.Parse(tempValue.Substring(104, 4));
-            //        //+7 RFU
-            //        model.HostTotal.RefundAmount = (decimal.Parse(tempValue.Substring(115, 12)) / 100).ToString("#,##0.00");
-
-            //        model.HostTotal.VoidCount = int.Parse(tempValue.Substring(127, 4));
-            //        //+7 RFU
-            //        model.HostTotal.VoidAmount = (decimal.Parse(tempValue.Substring(138, 12)) / 100).ToString("#,##0.00");
-            //    }
-            //    model.TxType = Enums.EODTransactionType.EOD;
-            //}
-
-            //var tag16 = tlv.ObjectList.FirstOrDefault(r => r.TagStr == "16"); // LOCAL SUMMARY
-            //if (tag16 != null)
-            //{
-            //    var tempValue = Utils.HexStringToString(tag16.ValueStr).Trim();
-            //    if (tempValue.Length == 75)
-            //    {
-            //        model.Batch = tempValue.Substring(0, 3);
-            //        model.Stan = tempValue.Substring(3, 3);
-
-            //        model.TerminalTotal.SaleCount = int.Parse(tempValue.Substring(6, 4));
-            //        //+7 RFU
-            //        model.TerminalTotal.SaleAmount = (decimal.Parse(tempValue.Substring(17, 12)) / 100).ToString("#,##0.00");
-
-            //        model.TerminalTotal.RefundCount = int.Parse(tempValue.Substring(29, 4));
-            //        //+7 RFU
-            //        model.TerminalTotal.RefundAmount = (decimal.Parse(tempValue.Substring(40, 12)) / 100).ToString("#,##0.00");
-
-            //        model.TerminalTotal.VoidCount = int.Parse(tempValue.Substring(52, 4));
-            //        //+7 RFU
-            //        model.TerminalTotal.VoidAmount = (decimal.Parse(tempValue.Substring(63, 12)) / 100).ToString("#,##0.00");
-            //    }
-            //    model.TxType = Enums.EODTransactionType.Summary;
-            //}
 
             model.Batch = eodModel.Batch;
             model.Stan = eodModel.Stan;
@@ -256,10 +202,29 @@ namespace TmsWebAPI.Infrastructure.Email
             //        }
             //    }
             //}
+            var tag18 = tlv.ObjectList.FirstOrDefault(r => r.TagStr == "18");
+            if (tag18 != null)
+            {
+                model.Batch = Utils.HexStringToString(tag18.ValueStr).Trim();
+            }
+            var tag19 = tlv.ObjectList.FirstOrDefault(r => r.TagStr == "19");
+            if (tag19 != null)
+            {
+                model.Stan = Utils.HexStringToString(tag19.ValueStr).Trim();
+            }
+
+            var tag24 = tlv.ObjectList.FirstOrDefault(r => r.TagStr == "24"); // Batch Track Id
+            if (tag24 != null)
+            {
+                model.BatchTrackId = Utils.HexStringToString(tag24.ValueStr).Trim();
+            }
 
             var tag21 = tlv.ObjectList.FirstOrDefault(r => r.TagStr == "21");
             if (tag21 != null)
                 model.Currency = Utils.HexStringToString(tag21.ValueStr).Trim();
+
+            model.TrackNo = Guid.NewGuid().ToString();
+            model.SecurityCode = CalculateSecurityCode(model);
 
             return model;
         }
@@ -279,7 +244,76 @@ namespace TmsWebAPI.Infrastructure.Email
 
             return template;
         }
+        private string ReplaceTurkishCharacters(string value)
+        {
+            return value.ToLower().Replace("ı", "i").Replace("ö", "o").Replace("ü", "u").Replace("ç", "c").Replace("ş", "s").Replace("ğ", "g");
+        }
+        private string CalculateSecurityCode(EmailTemplateModel model)
+        {
+            var txDate = DateTime.Parse(model.TransactionDateTime).ToString("yyyy-MM-dd");
+            var trackNumber = model.TrackNo;
+            var batch = model.Batch.PadLeft(4, '0');
+            var stan = model.Stan.PadLeft(6, '0');
+            var terminalId = model.TerminalId;
+            var terminalSaleCount = model.TerminalTotal.SaleCount.ToString().PadLeft(6, '0');
+            var terminalSaleAmount = model.TerminalTotal.SaleAmount.ToString().Replace(",", "").Replace(".", "").PadLeft(12, '0');
+            var terminalRefundCount = model.TerminalTotal.RefundCount.ToString().PadLeft(6, '0');
+            var terminalRefundAmount = model.TerminalTotal.RefundAmount.ToString().Replace(",", "").Replace(".", "").PadLeft(12, '0');
 
+            string input = batch + terminalRefundAmount + txDate + terminalRefundCount + stan + terminalId + terminalSaleCount + trackNumber + terminalSaleAmount;
+            string value = ReplaceTurkishCharacters(input);
+
+            var hash = new SHA1Managed().ComputeHash(Encoding.UTF8.GetBytes(value));
+
+            return string.Concat(hash.Select(b => b.ToString("X2")));
+
+        }
+        private string PrepareTransactionDetails(EmailTemplateModel model)
+        {
+            if (model == null)
+                return null;
+
+            List<TransactionDetailModel> transactionList = null;
+
+            string filePath = Path.Combine(Directory.GetCurrentDirectory(), "Templates", string.Format("{0}-{1}.txt", "EOD-Detail", model.Language));
+
+            var template = System.IO.File.ReadAllText(filePath);
+
+          
+            var txnDetailList = _unitOfWork.IsoMessageRepository.GetTransactionDetails(model.DeviceSerialNo, model.BatchTrackId);
+            if (txnDetailList != null)
+            {
+                if(txnDetailList.Any())
+                {
+                    transactionList = txnDetailList;
+                }
+               
+            }
+          
+            if (transactionList == null)
+                return null;
+
+            string details = null;
+
+            foreach (var txn in transactionList)
+            {
+
+                string templateRaw = template.ToString();
+
+                templateRaw = templateRaw.Replace("{Transaction_Name}", string.IsNullOrEmpty(txn.TXN_TYPE) ? "" : txn.TXN_TYPE.Trim())
+                .Replace("{CardNumber}", string.IsNullOrEmpty(txn.CONVERTED_CARD_NO) ? "" : txn.CONVERTED_CARD_NO.Trim())
+                .Replace("{Transaction_Date}", string.IsNullOrEmpty(txn.CONVERTED_DATETIME) ? "" : txn.CONVERTED_DATETIME.Trim())
+                .Replace("{Invoince_Number}", string.IsNullOrEmpty(txn.INVOICE) ? "" : txn.INVOICE.Trim())
+                .Replace("{Amount}", string.IsNullOrEmpty(txn.CONVERTED_AMOUNT) ? "" : txn.CONVERTED_AMOUNT.Trim())
+                .Replace("{Currency}", string.IsNullOrEmpty(txn.CURRENCY) ? "" : txn.CURRENCY.Trim())
+                .Replace("{Authorisation_Code}", string.IsNullOrEmpty(txn.AUTH_NO) ? "" : txn.AUTH_NO.Trim());
+
+                details += templateRaw;
+            }
+
+
+            return details;
+        }
 
         private string PrepareEmailTemplateForEOD(EmailTemplateModel model)
         {
@@ -290,6 +324,13 @@ namespace TmsWebAPI.Infrastructure.Email
 
             var template = File.ReadAllText(filePath);
 
+            var transactionDetails = PrepareTransactionDetails(model);
+
+            if (transactionDetails == null)
+            {
+                transactionDetails = "";
+            }
+
             template = template.Replace("{MerchantName}", model.MerchantName)
                 .Replace("{TransactionDateTime}", model.TransactionDateTime)
                 .Replace("{BatchNumber}", model.Batch)
@@ -299,14 +340,17 @@ namespace TmsWebAPI.Infrastructure.Email
                 .Replace("{TerminalReceivedAmount}", model.TerminalTotal.SaleAmount)
                 .Replace("{TerminalReturnedCount}", model.TerminalTotal.RefundCount.ToString())
                 .Replace("{TerminalReturnedAmount}", model.TerminalTotal.RefundAmount)
+                .Replace("{Currency}", model.Currency)
+                .Replace("{HostResponseMessage}", model.ResponseMessageHost)
+                .Replace("{TrackNumber}", model.TrackNo)
                 .Replace("{HostReceivedCount}", model.HostTotal.SaleCount.ToString())
                 .Replace("{HostReceivedAmount}", model.HostTotal.SaleAmount)
                 .Replace("{HostReturnedCount}", model.HostTotal.RefundCount.ToString())
                 .Replace("{HostReturnedAmount}", model.HostTotal.RefundAmount)
-                .Replace("{Currency}", model.Currency)
-                .Replace("{HostResponseMessage}", model.ResponseMessageHost)
-                .Replace("{TrackNumber}", Guid.NewGuid().ToString())
-                .Replace("{SendingDate}", DateTime.Now.ToString(dateTimeFormat));
+                .Replace("{ResponseMessagePrint}", string.IsNullOrEmpty(model.ResponseMessagePrint) ? "" : "<br/>" + model.ResponseMessagePrint)
+                .Replace("{SendingDate}", DateTime.Now.ToString(dateTimeFormat))
+                .Replace("{SecurityCode}", CalculateSecurityCode(model))
+                .Replace("{Transaction_Details}", transactionDetails);
 
             template = template.Replace("{CardTypesModel}", PrepareCardTypeForEOD(model));
 
@@ -351,14 +395,18 @@ namespace TmsWebAPI.Infrastructure.Email
             template = template.Replace("{MerchantName}", model.MerchantName)
                 .Replace("{TransactionDateTime}", model.TransactionDateTime)
                 .Replace("{TerminalCode}", model.TerminalId)
+                .Replace("{BatchNumber}", model.Batch)
+                .Replace("{ReportNumber}", model.Stan)
                 .Replace("{TerminalReceivedCount}", model.TerminalTotal.SaleCount.ToString())
                 .Replace("{TerminalReceivedAmount}", model.TerminalTotal.SaleAmount)
                 .Replace("{TerminalReturnedCount}", model.TerminalTotal.RefundCount.ToString())
                 .Replace("{TerminalReturnedAmount}", model.TerminalTotal.RefundAmount)
                 .Replace("{Currency}", model.Currency)
                 .Replace("{HostResponseMessage}", model.ResponseMessageHost)
-                .Replace("{TrackNumber}", Guid.NewGuid().ToString())
-                .Replace("{SendingDate}", DateTime.Now.ToString(dateTimeFormat));
+                .Replace("{ResponseMessagePrint}", string.IsNullOrEmpty(model.ResponseMessagePrint) ? "" : "<br/>" + model.ResponseMessagePrint)
+                .Replace("{TrackNumber}", model.TrackNo)
+                .Replace("{SendingDate}", DateTime.Now.ToString(dateTimeFormat))
+                .Replace("{SecurityCode}", CalculateSecurityCode(model));
 
             template = template.Replace("{CardTypesModel}", PrepareCardTypeForSummary(model));
 

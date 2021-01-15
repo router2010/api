@@ -10,7 +10,7 @@ namespace Verisoft.Modules.Services.Issuer.Atom
     {
         public IssuerService(TmsContext stockTrackingEntities) : base(stockTrackingEntities)
         {
-
+            
         } 
 
         public IPagedList<Verisoft.EntityLibrary.Model.Issuer> GetAllIssuer(int pageIndex = 0, int pageSize = Int32.MaxValue, string name = null, string displayName = null, string shortName = null, string issuerCode = null, int? status = null)

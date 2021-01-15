@@ -91,7 +91,7 @@
 		<tr>
             <td class="tg-us36">
                 <b> <span> Card type: </span> </b> <span style="padding-right: 10px;">  {CardType} </span><br />
-                Card: <span style="padding-right: 10px;"><{CardReaderType}>{CardNumber}</span><br />
+                Card: <span style="padding-right: 10px;">[{CardReaderType}]{CardNumber}</span><br />
                 AID: <span style="padding-right: 10px;"> {AID} </span><br />
             </td>
         </tr>

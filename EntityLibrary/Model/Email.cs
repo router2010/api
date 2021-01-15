@@ -21,6 +21,9 @@ namespace Verisoft.EntityLibrary.Model
         public string Bcc { get; set; }
         public string Subject { get; set; }
         public string Content { get; set; }
+
+        public string TraceNo { get; set; }
+        public string SecurityCode { get; set; }
         public int Status { get; set; }
         public string Sendservice { get; set; }
         public DateTime? Senddate { get; set; }

@@ -8,6 +8,7 @@ using Verisoft.Modules.Services.Communication;
 using Verisoft.Modules.Services.Constant;
 using Verisoft.Modules.Services.Currency;
 using Verisoft.Modules.Services.EmvProfile;
+using Verisoft.Modules.Services.IsoMessage;
 using Verisoft.Modules.Services.Issuer;
 using Verisoft.Modules.Services.Log;
 using Verisoft.Modules.Services.Merchant;
@@ -46,6 +47,7 @@ namespace Verisoft.Modules.Services.UnitOfWork
         ICategoryRepository CategoryRepository { get; }
         IProductRepository ProductRepository { get; }
 
+        IIsoMessageRepository IsoMessageRepository { get; }
         IGenericRepository<T> Repository<T>() where T : class;
         ServicePrimitiveResponse Commit(int userId);
     }

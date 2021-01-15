@@ -20,6 +20,8 @@ using Verisoft.Modules.Services.Currency;
 using Verisoft.Modules.Services.Currency.Atom;
 using Verisoft.Modules.Services.EmvProfile;
 using Verisoft.Modules.Services.EmvProfile.Atom;
+using Verisoft.Modules.Services.IsoMessage;
+using Verisoft.Modules.Services.IsoMessage.Atom;
 using Verisoft.Modules.Services.Issuer;
 using Verisoft.Modules.Services.Issuer.Atom;
 using Verisoft.Modules.Services.Log;
@@ -71,11 +73,12 @@ namespace Verisoft.Modules.Services.UnitOfWork
         private IMerchantProductRepository _merchantProductRepository;
         private ICategoryRepository _categoryRepository;
         private IProductRepository _productRepository;
-
+        private IIsoMessageRepository isoMessageRepository;
         //private IPermissionPropertyRepository _permissionPropertyRepository;
         //private IResponseDataRepository _responseDataRepository;
         //private IContactInfoRepository _contactInfoRepository;
 
+        public IIsoMessageRepository IsoMessageRepository { get { return isoMessageRepository ?? (isoMessageRepository = new IsoMessageService(_context)); } }
         public IUserRepository UserRepository { get { return _userRepository ?? (_userRepository = new UserService(_context)); } }
         public IMerchantRepository MerchantRepository { get { return _merchantRepository ?? (_merchantRepository = new MerchantService(_context)); } }
         public ICommissionRepository CommissionRepository { get { return _commissionRepository ?? (_commissionRepository = new CommissionService(_context)); } }
