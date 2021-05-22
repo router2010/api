@@ -227,7 +227,7 @@ namespace TmsWebAPI.Controllers
                     else if (emailTemplateModel.Language.Equals("EN", StringComparison.OrdinalIgnoreCase) && emailTemplateModel.TxType == Enums.EODTransactionType.Summary) // Summary in English
                         emailSubject = "MPOS: Summary";
                     else if (!emailTemplateModel.Language.Equals("EN", StringComparison.OrdinalIgnoreCase) && emailTemplateModel.TxType == Enums.EODTransactionType.Summary)
-                        emailSubject = "MPOS: Medzisúčet";
+                        emailSubject = "MPOS: Priebežná";
                 }
             }
 
