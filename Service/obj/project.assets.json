@@ -3702,23 +3702,19 @@
     ]
   },
   "packageFolders": {
-    "C:\\Users\\dogus.efe\\.nuget\\packages\\": {},
-    "C:\\Program Files\\dotnet\\sdk\\NuGetFallbackFolder": {}
+    "C:\\Users\\efedo\\.nuget\\packages\\": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\dogus.efe\\Desktop\\PROJECTS\\CSOB\\csob-tms-api\\tms-web-api\\Service\\Service.csproj",
+      "projectUniqueName": "C:\\Users\\efedo\\Desktop\\PROJECTS\\CSOB\\tms-web-api\\Service\\Service.csproj",
       "projectName": "Verisoft.Modules.Services",
-      "projectPath": "C:\\Users\\dogus.efe\\Desktop\\PROJECTS\\CSOB\\csob-tms-api\\tms-web-api\\Service\\Service.csproj",
-      "packagesPath": "C:\\Users\\dogus.efe\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\dogus.efe\\Desktop\\PROJECTS\\CSOB\\csob-tms-api\\tms-web-api\\Service\\obj\\",
+      "projectPath": "C:\\Users\\efedo\\Desktop\\PROJECTS\\CSOB\\tms-web-api\\Service\\Service.csproj",
+      "packagesPath": "C:\\Users\\efedo\\.nuget\\packages\\",
+      "outputPath": "C:\\Users\\efedo\\Desktop\\PROJECTS\\CSOB\\tms-web-api\\Service\\obj\\",
       "projectStyle": "PackageReference",
-      "fallbackFolders": [
-        "C:\\Program Files\\dotnet\\sdk\\NuGetFallbackFolder"
-      ],
       "configFilePaths": [
-        "C:\\Users\\dogus.efe\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Users\\efedo\\AppData\\Roaming\\NuGet\\NuGet.Config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
       ],
       "originalTargetFrameworks": [
@@ -3733,11 +3729,11 @@
         "netcoreapp2.2": {
           "targetAlias": "netcoreapp2.2",
           "projectReferences": {
-            "C:\\Users\\dogus.efe\\Desktop\\PROJECTS\\CSOB\\csob-tms-api\\tms-web-api\\CommonType\\CommonType.csproj": {
-              "projectPath": "C:\\Users\\dogus.efe\\Desktop\\PROJECTS\\CSOB\\csob-tms-api\\tms-web-api\\CommonType\\CommonType.csproj"
+            "C:\\Users\\efedo\\Desktop\\PROJECTS\\CSOB\\tms-web-api\\CommonType\\CommonType.csproj": {
+              "projectPath": "C:\\Users\\efedo\\Desktop\\PROJECTS\\CSOB\\tms-web-api\\CommonType\\CommonType.csproj"
             },
-            "C:\\Users\\dogus.efe\\Desktop\\PROJECTS\\CSOB\\csob-tms-api\\tms-web-api\\EntityLibrary\\EntityLibrary.csproj": {
-              "projectPath": "C:\\Users\\dogus.efe\\Desktop\\PROJECTS\\CSOB\\csob-tms-api\\tms-web-api\\EntityLibrary\\EntityLibrary.csproj"
+            "C:\\Users\\efedo\\Desktop\\PROJECTS\\CSOB\\tms-web-api\\EntityLibrary\\EntityLibrary.csproj": {
+              "projectPath": "C:\\Users\\efedo\\Desktop\\PROJECTS\\CSOB\\tms-web-api\\EntityLibrary\\EntityLibrary.csproj"
             }
           }
         }
@@ -3773,7 +3769,7 @@
         ],
         "assetTargetFallback": true,
         "warn": true,
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\5.0.203\\RuntimeIdentifierGraph.json"
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\5.0.201\\RuntimeIdentifierGraph.json"
       }
     }
   }
