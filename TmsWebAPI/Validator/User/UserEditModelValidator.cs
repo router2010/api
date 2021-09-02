@@ -9,8 +9,6 @@ namespace Verisoft.Applications.BackOffice.Validator.User
     {
         public UserEditModelValidator()
         {
-            //var userRepository = DependencyResolver.Current.GetService<IUserRepository>();
-
             RuleFor(r => r.NAME)
                 .NotNull()
                 .WithMessage("Name required.");
@@ -35,10 +33,6 @@ namespace Verisoft.Applications.BackOffice.Validator.User
                 .Length(0, 20)
                 .WithMessage("You max enter 20 character for username.");
 
-            //RuleFor(c => c.USERNAME)
-            //    .Must((model, username) => IsValidUniqueUserName(model, userRepository))
-            //    .WithMessage("This username already exists.");
-
             RuleFor(r => r.PASSWORD)
                 .Length(0, 20)
                 .WithMessage("You max enter 20 character for password.");
@@ -54,10 +48,6 @@ namespace Verisoft.Applications.BackOffice.Validator.User
             RuleFor(r => r.EMAIL)
                 .EmailAddress()
                 .WithMessage("Please enter a valid email.");
-
-            //RuleFor(c => c.EMAIL)
-            //    .Must((model, username) => IsValidUniqueEmail(model, userRepository))
-            //    .WithMessage("This email already exists.");
 
             RuleFor(r => r.USERTYPE_ID)
                 .NotNull()

@@ -1,5 +1,4 @@
-﻿using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using TmsWebAPI.Extensions.Communication;
 using Verisoft.Applications.BackOffice.Models;
 using Verisoft.Applications.BackOffice.Models.Communication;
@@ -10,7 +9,7 @@ using Verisoft.Modules.Services.UnitOfWork;
 namespace TmsWebAPI.Controllers
 {
     [Route("api/[controller]")]
-    [Authorize]
+    //[Authorize]
     public class CommunicationController : BaseController
     {
         private readonly IUnitOfWork _unitOfWork;
@@ -52,10 +51,7 @@ namespace TmsWebAPI.Controllers
                 _unitOfWork.Repository<Communication>().Add(communication);
                 var servicePrimitiveResponse = _unitOfWork.Commit(UserProfile.Current.UserID);
                 if (servicePrimitiveResponse.ResponseCode == ResponseCode.SUCCESSFUL)
-                {
                     return Communication(communication.CommunicationId);
-                }
-
             }
             return BadRequest(model);
         }

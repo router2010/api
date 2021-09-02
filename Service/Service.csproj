@@ -1,18 +1,17 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>netcoreapp2.0</TargetFramework>
+    <TargetFramework>netcoreapp2.2</TargetFramework>
     <AssemblyName>Verisoft.Modules.Services</AssemblyName>
     <RootNamespace>Verisoft.Modules.Services</RootNamespace>
   </PropertyGroup>
 
   <ItemGroup>
     <Compile Remove="Repository\DbContextFactory.cs" />
-    <Compile Remove="Repository\EntityValidationLog.cs" />
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="2.0.2" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="3.0.0-preview.18572.1" />
   </ItemGroup>
 
   <ItemGroup>
@@ -46,6 +45,11 @@
       <AutoGen>True</AutoGen>
       <DependentUpon>SampleModelGeneratorConfig.tt</DependentUpon>
     </Compile>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Log\Model\" />
+    <Folder Include="Sms\" />
   </ItemGroup>
 
 </Project>

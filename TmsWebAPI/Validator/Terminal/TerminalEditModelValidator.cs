@@ -9,7 +9,6 @@ namespace Verisoft.Applications.BackOffice.Validator.Terminal
     {
         public TerminalEditModelValidator()
         {
-            //var terminalRepository = DependencyResolver.Current.GetService<ITerminalRepository>();
 
             RuleFor(r => r.TERMINAL_CODE)
                 .NotNull()
@@ -18,10 +17,6 @@ namespace Verisoft.Applications.BackOffice.Validator.Terminal
             RuleFor(r => r.TERMINAL_CODE)
                 .Length(0, 8)
                 .WithMessage("You max enter 8 character for terminal ID.");
-
-            //RuleFor(c => c.TERMINAL_CODE)
-            //    .Must((model, terminalCode) => IsValidUniqueTerminalCode(model, terminalRepository))
-            //    .WithMessage("This terminal ID already exists.");
 
             RuleFor(r => r.MERCHANT_ID)
                 .NotNull()
@@ -111,14 +106,6 @@ namespace Verisoft.Applications.BackOffice.Validator.Terminal
                 .Length(0, 10)
                 .WithMessage("You max enter 10 character for pass 3.");
 
-            //RuleFor(r => r.PAYMENT_DELAY_TYPE_ID)
-            //    .NotNull()
-            //    .WithMessage("Payment delay required.");
-
-            //RuleFor(r => r.ACCOUNT_NUMBER)
-            //    .Length(0, 50)
-            //    .WithMessage("You max enter 50 character for A/C #.");
-
             RuleFor(r => r.MAX_TRANSACTION_COUNT_IN_BATCH)
                 .NotNull()
                 .WithMessage("Max. Transaction Count in Batch required.");
@@ -126,10 +113,6 @@ namespace Verisoft.Applications.BackOffice.Validator.Terminal
             RuleFor(r => r.AUTOMATIC_EOD)
                 .NotNull()
                 .WithMessage("Automatic End Of Day required.");
-
-            //RuleFor(r => r.AUTOMATIC_EOD_TIME)
-            //    .NotNull()
-            //    .WithMessage("Automatic End Of Day Time required.");
 
             RuleFor(c => c.AUTOMATIC_EOD_TIME)
                 .Must((model, AUTOMATIC_EOD_TIME) => CheckAutomaticEODTime(model))

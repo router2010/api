@@ -3,19 +3,20 @@ using CommonTypes.Page;
 using Verisoft.EntityLibrary;
 using System;
 using System.Linq;
+using Microsoft.EntityFrameworkCore;
 using Verisoft.Modules.Services.Repository;
 using Verisoft.Modules.Services.Terminal.Model;
 
 namespace Verisoft.Modules.Services.Terminal.Atom
 {
-    public class TerminalService : GenericRepository<Verisoft.EntityLibrary.Model.Terminal>, ITerminalRepository
+    public class TerminalService : GenericRepository<EntityLibrary.Model.Terminal>, ITerminalRepository
     {
-        public TerminalService(StockTrackingEntities stockTrackingEntities) : base(stockTrackingEntities)
+        public TerminalService(TmsContext stockTrackingEntities) : base(stockTrackingEntities)
         {
 
         }
 
-        public IPagedList<Verisoft.EntityLibrary.Model.Terminal> GetAllTerminal(int pageIndex = 0, int pageSize = Int32.MaxValue, string terminalCode = null, string serialNo = null, int? merchantId = null, string storeNo = null, string ecrNo = null, int? status = null)
+        public IPagedList<EntityLibrary.Model.Terminal> GetAllTerminal(int pageIndex = 0, int pageSize = Int32.MaxValue, string terminalCode = null, string serialNo = null, int? merchantId = null, string storeNo = null, string ecrNo = null, int? status = null)
         {
             var query = (from terminal in Context.Terminal
                          where
@@ -27,7 +28,7 @@ namespace Verisoft.Modules.Services.Terminal.Atom
                              (!status.HasValue || terminal.Status == status)
                          select terminal).OrderByDescending(r => r.TerminalId);
 
-            return new PagedList<Verisoft.EntityLibrary.Model.Terminal>(query, pageIndex, pageSize);
+            return new PagedList<EntityLibrary.Model.Terminal>(query, pageIndex, pageSize);
         }
 
         public TerminalMerchantModel GetTerminalMerchantModelByTerminalId(int terminalId)
@@ -59,6 +60,74 @@ namespace Verisoft.Modules.Services.Terminal.Atom
                         Terminal = terminal,
                         ContactInfo = contactinfo
                     }).FirstOrDefault();
+        }
+
+        public EntityLibrary.Model.Terminal GetTerminalByTerminalCodeAndSerialNoStatus(string terminalCode, string serialNo,int status)
+        {
+            EntityLibrary.Model.Terminal terminal=null;
+            
+            if(status != (int)Enums.Flag.ACTIVE)
+            {
+               terminal = Context.Terminal
+               .Include(p => p.TerminalDevice)
+               .Where(r => r.TerminalCode == terminalCode && r.SerialNo == serialNo).OrderByDescending(t => t.Insertdate).FirstOrDefault(); 
+            }
+            else
+            {
+                terminal = Context.Terminal
+                               .Include(p => p.TerminalDevice)
+                               .Where(r => r.TerminalCode == terminalCode && r.SerialNo == serialNo && r.Status == status).FirstOrDefault();
+            }
+            
+               
+
+            if (terminal != null)
+            {
+                var terminalAcquirerFirst = Context.TerminalAcquirerMap
+                    .Include(p => p.Acquirer)
+                    .FirstOrDefault(r => r.TerminalId == terminal.TerminalId && r.AcquirerTerminalCode == terminal.TerminalCode);
+
+                if (terminalAcquirerFirst != null)
+                    terminal.TerminalAcquirerMap.Add(terminalAcquirerFirst);
+            }
+
+            return terminal;
+        }
+        public EntityLibrary.Model.Terminal GetTerminalByTerminalCodeAndSerialNo(string terminalCode, string serialNo)
+        {
+            var terminal = Context.Terminal
+                .Include(p => p.TerminalDevice)
+                .Where(r => r.TerminalCode == terminalCode && r.SerialNo == serialNo && r.Status == (int)Enums.Flag.ACTIVE).FirstOrDefault();
+
+            if (terminal != null)
+            {
+                var terminalAcquirerFirst = Context.TerminalAcquirerMap
+                    .Include(p => p.Acquirer)
+                    .FirstOrDefault(r => r.TerminalId == terminal.TerminalId && r.AcquirerTerminalCode == terminal.TerminalCode &&
+                    r.Status == (int)Enums.TerminalAcquirerStatus.Active);
+
+                if (terminalAcquirerFirst != null)
+                    terminal.TerminalAcquirerMap.Add(terminalAcquirerFirst); 
+            }
+             
+            return terminal;
+        }
+
+        public TerminalTokenModel GetTerminalAuthentication(string terminalCode, string DeviceSerial)
+        {
+            return  (from terminal in Context.Terminal
+                             join terminalDevice in Context.TerminalDevice on terminal.TerminalId equals terminalDevice.TerminalId into cc
+                             from terminalDevice in cc.DefaultIfEmpty().Where(r => r.DeviceSerialNo == DeviceSerial)
+                             where terminal.TerminalCode == terminalCode &&
+                             terminal.Status == (int)Enums.Flag.ACTIVE
+                             select new TerminalTokenModel
+                             {
+                                 DeviceSerialNo = terminalDevice.DeviceSerialNo,
+                                 TerminalCode = terminal.TerminalCode,
+                                 TerminalDeviceId = terminalDevice.TerminalDeviceId
+                             }).FirstOrDefault();
+
+
         }
     }
 }

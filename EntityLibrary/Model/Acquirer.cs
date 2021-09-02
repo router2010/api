@@ -22,10 +22,10 @@ namespace Verisoft.EntityLibrary.Model
         public int? LastupdateuserId { get; set; }
         public int Status { get; set; }
 
-        public User Insertuser { get; set; }
-        public User Lastupdateuser { get; set; }
-        public Constant StatusNavigation { get; set; }
-        public ICollection<Bin> Bin { get; set; }
-        public ICollection<TerminalAcquirerMap> TerminalAcquirerMap { get; set; }
+        public virtual User Insertuser { get; set; }
+        public virtual User Lastupdateuser { get; set; }
+        public virtual Constant StatusNavigation { get; set; }
+        public virtual ICollection<Bin> Bin { get; set; }
+        public virtual ICollection<TerminalAcquirerMap> TerminalAcquirerMap { get; set; }
     }
 }

@@ -1,4 +1,7 @@
-﻿namespace Verisoft.EntityLibrary.Model
+﻿using System;
+using System.Collections.Generic;
+
+namespace Verisoft.EntityLibrary.Model
 {
     public partial class ResponseCodes
     {

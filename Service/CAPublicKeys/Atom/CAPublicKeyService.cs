@@ -9,7 +9,7 @@ namespace Verisoft.Modules.Services.CAPublicKeys.Atom
 {
     public class CAPublicKeyService : GenericRepository<CaPublicKeys>, ICAPublicKeyRepository
     {
-        public CAPublicKeyService(StockTrackingEntities stockTrackingEntities) : base(stockTrackingEntities)
+        public CAPublicKeyService(TmsContext stockTrackingEntities) : base(stockTrackingEntities)
         {
 
         }
@@ -20,8 +20,8 @@ namespace Verisoft.Modules.Services.CAPublicKeys.Atom
                          where
                              (string.IsNullOrEmpty(name) || acquirer.Name.Contains(name)) &&
                              (string.IsNullOrEmpty(rid) || acquirer.CapkRid == rid) &&
-                             (string.IsNullOrEmpty(index) || acquirer.CapkRid == index) &&
-                             (string.IsNullOrEmpty(exponent) || acquirer.CapkRid == exponent) &&
+                             (string.IsNullOrEmpty(index) || acquirer.CapkIndex == index) &&
+                             (string.IsNullOrEmpty(exponent) || acquirer.CapkExponent == exponent) &&
                              (!status.HasValue || acquirer.Status == status)
                          select acquirer).OrderByDescending(r => r.CaPublicKeysId);
 

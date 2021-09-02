@@ -9,7 +9,7 @@ namespace Verisoft.Modules.Services.Merchant.Atom
 {
     public class MerchantService : GenericRepository<Verisoft.EntityLibrary.Model.Merchant>, IMerchantRepository
     {
-        public MerchantService(StockTrackingEntities stockTrackingEntities) : base(stockTrackingEntities)
+        public MerchantService(TmsContext stockTrackingEntities) : base(stockTrackingEntities)
         {
 
         } 

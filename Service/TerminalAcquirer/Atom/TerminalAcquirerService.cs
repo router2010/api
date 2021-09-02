@@ -9,7 +9,7 @@ namespace Verisoft.Modules.Services.TerminalAcquirer.Atom
 {
     public class TerminalAcquirerService : GenericRepository<TerminalAcquirerMap>, ITerminalAcquirerRepository
     {
-        public TerminalAcquirerService(StockTrackingEntities stockTrackingEntities) : base(stockTrackingEntities)
+        public TerminalAcquirerService(TmsContext stockTrackingEntities) : base(stockTrackingEntities)
         {
 
         } 

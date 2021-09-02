@@ -12,7 +12,7 @@ namespace Verisoft.EntityLibrary.Model
         public short? RiskLevel { get; set; }
         public int Status { get; set; }
 
-        public MerchantCategoryGroup MerchantCategoryGroup { get; set; }
-        public Constant StatusNavigation { get; set; }
+        public virtual MerchantCategoryGroup MerchantCategoryGroup { get; set; }
+        public virtual Constant StatusNavigation { get; set; }
     }
 }

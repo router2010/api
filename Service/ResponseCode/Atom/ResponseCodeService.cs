@@ -6,7 +6,7 @@ namespace Verisoft.Modules.Services.ResponseCode.Atom
 {
     public class ResponseCodeService : GenericRepository<ResponseCodes>, IResponseCodeRepository
     {
-        public ResponseCodeService(StockTrackingEntities stockTrackingEntities) : base(stockTrackingEntities)
+        public ResponseCodeService(TmsContext stockTrackingEntities) : base(stockTrackingEntities)
         {
 
         }

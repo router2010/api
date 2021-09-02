@@ -1,0 +1,9 @@
+﻿{TransactionType}: {TransactionAmount} {Currency} \n
+{MerchantName} \n
+{TownOfMerchant} \n
+{ResponseResult} \n
+{CardType}<{CardReaderType}>{CardNumber} \n
+{TransactionDateTime} \n
+AuthCode:{AuthCode} \n
+RC{ResponseCode}
+\nVS:{InvoiceNumber}

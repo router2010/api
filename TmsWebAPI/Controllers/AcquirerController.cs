@@ -5,7 +5,7 @@ using Verisoft.Modules.Services.UnitOfWork;
 using Verisoft.CommonModules.CommonTypes;
 using Verisoft.EntityLibrary.Model;
 using TmsWebAPI.Extensions.Acquirer;
-using System.Linq;
+using System;
 using Microsoft.AspNetCore.Authorization;
 
 namespace TmsWebAPI.Controllers
@@ -24,9 +24,7 @@ namespace TmsWebAPI.Controllers
         [HttpGet]
         public IActionResult Acquirer(DataSourceRequest command, AcquirerSearchModel model)
         {
-            //var user = User;
-            //var username = user.Identity.Name;
-            //var userId = int.Parse(user.Claims.FirstOrDefault(x => x.Type == "MembershipId").Value);
+            //throw new Exception("Exception");
 
             var acquirers = _unitOfWork.AcquirerRepository.GetAllAcquirer(
                 pageIndex: command.Page - 1,
@@ -40,18 +38,21 @@ namespace TmsWebAPI.Controllers
             return Ok(acquirers.ToGridModel());
         }
 
-
         [HttpGet("{id:int}")]
+        [ProducesResponseType(200, Type = typeof(Acquirer))]
+        [ProducesResponseType(404)]
         public IActionResult Acquirer(int id)
         {
             var acquirer = _unitOfWork.AcquirerRepository.FindFirstBy(r => r.AcquirerId == id);
             if (acquirer == null)
                 return BadRequest();
-            
+
             return Ok(acquirer);
         }
 
         [HttpPost]
+        [ProducesResponseType(201, Type = typeof(Acquirer))]
+        [ProducesResponseType(400)]
         public IActionResult Create([FromBody] AcquirerEditModel model)
         {
             if (ModelState.IsValid)
@@ -61,10 +62,7 @@ namespace TmsWebAPI.Controllers
 
                 var servicePrimitiveResponse = _unitOfWork.Commit(UserProfile.Current.UserID);
                 if (servicePrimitiveResponse.ResponseCode == ResponseCode.SUCCESSFUL)
-                {
                     return Acquirer(acquirer.AcquirerId);
-                }
-                //ErrorNotification(servicePrimitiveResponse.InnerException.Message);
             }
             return BadRequest(model);
         }
@@ -74,16 +72,15 @@ namespace TmsWebAPI.Controllers
         {
             var acquirerEdit = _unitOfWork.Repository<Acquirer>().FindFirstBy(r => r.AcquirerId == id);
             if (acquirerEdit == null)
-                return BadRequest();
+                return NoContent();
 
             var acquirer = model.ToEntity(acquirerEdit);
             _unitOfWork.Repository<Acquirer>().Edit(acquirer);
 
             var servicePrimitiveResponse = _unitOfWork.Commit(UserProfile.Current.UserID);
             if (servicePrimitiveResponse.ResponseCode == ResponseCode.SUCCESSFUL)
-            {
-                return Acquirer(acquirer.AcquirerId);
-            }
+                //return Acquirer(acquirer.AcquirerId);
+                return Created(Url.RouteUrl(acquirer.AcquirerId), acquirer.AcquirerId);
 
             return BadRequest(model);
         }

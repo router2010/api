@@ -1,53 +1,60 @@
 ﻿using AutoMapper;
-using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using Microsoft.IdentityModel.Tokens;
-using Security.Bearer.Helpers;
-using System;
-using System.Threading.Tasks;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Serialization;
+using Microsoft.AspNetCore.Mvc;
+using TmsWebAPI.Configurations;
 using TmsWebAPI.Infrastructure;
-using Verisoft.Modules.Services;
-using Verisoft.Modules.Services.Acquirer.Atom;
-using Verisoft.Modules.Services.BIN_;
-using Verisoft.Modules.Services.BIN_.Atom;
-using Verisoft.Modules.Services.CAPublicKeys;
-using Verisoft.Modules.Services.CAPublicKeys.Atom;
-using Verisoft.Modules.Services.Commission;
-using Verisoft.Modules.Services.Commission.Atom;
-using Verisoft.Modules.Services.Communication;
-using Verisoft.Modules.Services.Communication.Atom;
-using Verisoft.Modules.Services.Constant;
-using Verisoft.Modules.Services.Constant.Atom;
-using Verisoft.Modules.Services.ContactInfo;
-using Verisoft.Modules.Services.ContactInfo.Atom;
-using Verisoft.Modules.Services.Currency;
-using Verisoft.Modules.Services.Currency.Atom;
-using Verisoft.Modules.Services.EmvProfile;
-using Verisoft.Modules.Services.EmvProfile.Atom;
-using Verisoft.Modules.Services.Issuer;
-using Verisoft.Modules.Services.Issuer.Atom;
-using Verisoft.Modules.Services.Merchant;
-using Verisoft.Modules.Services.Merchant.Atom;
-using Verisoft.Modules.Services.NetworkMessage;
-using Verisoft.Modules.Services.NetworkMessage.Atom;
-using Verisoft.Modules.Services.Permission;
-using Verisoft.Modules.Services.Permission.Atom;
-using Verisoft.Modules.Services.ResponseCode;
-using Verisoft.Modules.Services.ResponseCode.Atom;
-using Verisoft.Modules.Services.ResponseData;
-using Verisoft.Modules.Services.ResponseData.Atom;
-using Verisoft.Modules.Services.UnitOfWork;
+using Verisoft.EntityLibrary;
+using Serilog.Events;
+using Serilog;
+using System.IO;
 
 namespace TmsWebAPI
 {
     public class Startup
     {
-        public Startup(IConfiguration configuration)
+        private readonly int? _httpsPort;
+
+        public Startup(IConfiguration configuration, IHostingEnvironment env)
         {
             Configuration = configuration;
+
+            if (env.IsDevelopment())
+            {
+                var launchJsonConfig = new ConfigurationBuilder()
+                    .SetBasePath(env.ContentRootPath)
+                    .AddJsonFile("Properties\\launchsettings.json")
+                    .Build();
+
+                _httpsPort = launchJsonConfig.GetValue<int>("iisSettings:iisExpress:sslPort");
+            }
+
+            var appConfig = new ConfigurationBuilder()
+           .SetBasePath(Directory.GetCurrentDirectory())
+           .AddJsonFile(path: "appsettings.json", optional: false, reloadOnChange: true)
+           .Build();
+
+            int? countLimit = null;
+            if (!string.Equals(configuration.GetSection("SeriLogger")["retainedFileCountLimit"], "null", System.StringComparison.OrdinalIgnoreCase))
+                countLimit = int.Parse(configuration.GetSection("SeriLogger")["retainedFileCountLimit"]);
+
+          
+            
+            Log.Logger = new LoggerConfiguration()
+                    .ReadFrom.Configuration(appConfig)
+                   .Enrich.FromLogContext()
+                   .Enrich.WithProperty(configuration.GetSection("SeriLogger")["Project"], configuration.GetSection("SeriLogger")["ProjectName"])
+                   .MinimumLevel.Override("Microsoft", LogEventLevel.Information)
+                   .MinimumLevel.Override("System", LogEventLevel.Information)
+                   .MinimumLevel.Override("Microsoft.EntityFrameworkCore.Database.Command", Serilog.Events.LogEventLevel.Warning)
+                   .WriteTo.RollingFile(configuration.GetSection("SeriLogger")["LocalBufferBaseFilename"], LogEventLevel.Information, retainedFileCountLimit: countLimit)
+                 
+                  .CreateLogger();
         }
 
         public IConfiguration Configuration { get; }
@@ -55,90 +62,75 @@ namespace TmsWebAPI
         // This method gets called by the runtime. Use this method to add services to the container.
         public void ConfigureServices(IServiceCollection services)
         {
-            //services.AddDbContext<StockTrackingEntities>(options => options.UseSqlServer(Configuration.GetConnectionString("DefaultConnection")));
-            services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
-                   .AddJwtBearer(options =>
-                   {
-                       options.TokenValidationParameters = new TokenValidationParameters
-                       {
-                           ValidateIssuer = true,
-                           ValidateAudience = true,
-                           ValidateLifetime = true,
-                           ValidateIssuerSigningKey = true,
+            services.AddDbContext<TmsContext>(options => options.UseSqlServer(Configuration.GetConnectionString("DefaultConnection")));
 
-                           ValidIssuer = "TmsWebAPI",
-                           ValidAudience = "TmsWebAPI",
-                           IssuerSigningKey = JwtSecurityKey.Create("wdcpr5Ff5YahZdc4gfubb7pDasU9yb78")
-                       };
+            services.AddAuthentication(Configuration);
 
-                       options.Events = new JwtBearerEvents
-                       {
-                           OnAuthenticationFailed = context =>
-                           {
-                               Console.WriteLine("OnAuthenticationFailed: " + context.Exception.Message);
-                               return Task.CompletedTask;
-                           },
-                           OnTokenValidated = context =>
-                           {
-                               Console.WriteLine("OnTokenValidated: " + context.SecurityToken);
-                               return Task.CompletedTask;
-                           }
-                       };
-                   });
+            services.AddRouting(opt => opt.LowercaseUrls = true);
 
             services.AddAuthorization(options =>
             {
-                options.AddPolicy("Member",
-                    policy => policy.RequireClaim("MembershipId"));
+                options.AddPolicy("Member", policy => policy.RequireClaim("MembershipId"));
             });
 
-            services.AddMvc();
+            services.AddMvc(opt =>
+            {
+                opt.SslPort = _httpsPort;
+                // Force the clients for https
+                opt.Filters.Add(typeof(RequireHttpsAttribute));
 
+            }).AddJsonOptions(options =>
+            {
+                options.SerializerSettings.NullValueHandling = NullValueHandling.Ignore;
+                options.SerializerSettings.ContractResolver = new DefaultContractResolver();
+            });
+
+            services.AddOptions();
+
+            services.Configure<ApplicationSettings>(Configuration.GetSection("ApplicationSettings"));
+            services.Configure<SmtpSettings>(Configuration.GetSection("SmtpSettings"));
+            services.Configure<BearerTokenInfo>(Configuration.GetSection("BearerTokenInfo"));
 
             services.AddAutoMapper();
+
+            // Register the Swagger generator, defining 1 or more Swagger documents
+            services.AddSwagger();
+
             AutoMapperConfiguration.Init();
 
-            services.AddScoped<IUnitOfWork, UnitOfWork>();
-            services.AddScoped<IAcquirerRepository, AcquirerService>();
-            services.AddScoped<IBinRepository, BinService>();
-            services.AddScoped<ICAPublicKeyRepository, CAPublicKeyService>();
-            services.AddScoped<ICommissionRepository, CommissionService>();
-            services.AddScoped<ICommunicationRepository, CommunicationService>();
-            services.AddScoped<IConstantRepository, ConstantService>();
-            services.AddScoped<IContactInfoRepository, ContactInfoService>();
-            services.AddScoped<ICurrencyRepository, CurrencyService>();
-            services.AddScoped<IEmvProfileRepository, EmvProfileService>();
-            services.AddScoped<IIssuerRepository, IssuerService>();
-            services.AddScoped<IMerchantRepository, MerchantService>();
-            services.AddScoped<INetworkMessageRespository, NetworkMessageService>();  //TODO:isim düzeltme yapılacak.
-            services.AddScoped<IPermissionRepository, PermissionService>();
-            services.AddScoped<IResponseCodeRepository, ResponseCodeService>();
-            services.AddScoped<IResponseDataRepository, ResponseDataService>();
-
+            services.AddDependencies();
         }
 
-
         // This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
-        public void Configure(IApplicationBuilder app, IHostingEnvironment env)
+        public void Configure(IApplicationBuilder app, IHostingEnvironment env, Microsoft.Extensions.Logging.ILoggerFactory loggerFactory)
         {
             if (env.IsDevelopment())
             {
                 app.UseDeveloperExceptionPage();
             }
-            //using (var serviceScope = app.ApplicationServices.GetService<IServiceScopeFactory>().CreateScope())
-            //{
-            //    var context = serviceScope.ServiceProvider.GetRequiredService<StockTrackingEntities>();
-            //    context.Database.EnsureCreated();
-            //}
 
+            app.UseMiddleware<SerilogRequestLogger>();
+            loggerFactory.AddSerilog();//serilog servisini eklediğimiz yer
 
             app.UseStaticFiles();
+
             app.UseAuthentication();
 
-            app.UseMvc(routes =>
+            //app.UseCors("EnableCors");
+
+            // Enable middleware to serve generated Swagger as a JSON endpoint.
+            app.UseSwagger();
+
+            // Enable middleware to serve swagger-ui (HTML, JS, CSS, etc.), 
+            // specifying the Swagger JSON endpoint.
+            app.UseSwaggerUI(c =>
             {
-                routes.MapRoute("default", "{controller=Terminal}/{action=Index}/{id?}");
+                c.SwaggerEndpoint("/swagger/v1/swagger.json", "My API V1");
             });
+
+
+          
+            app.UseMvc();
         }
     }
 }

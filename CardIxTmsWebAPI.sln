@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio 15
-VisualStudioVersion = 15.0.27428.2002
+# Visual Studio Version 16
+VisualStudioVersion = 16.0.29709.97
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "TmsWebAPI", "TmsWebAPI\TmsWebAPI.csproj", "{9DF56090-6463-4193-8178-C34AF8073F6C}"
 EndProject
@@ -19,7 +19,7 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "CommonType", "CommonType\Co
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Authentication", "Authentication", "{1B01B0D1-9559-4E8D-92EC-4DC597763533}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Security.Bearer.Helpers", "Security.Bearer.Helpers\Security.Bearer.Helpers.csproj", "{0F6E0A87-87B1-46F5-9C0C-4021A55505B0}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Security.Bearer.Helpers", "Security.Bearer.Helpers\Security.Bearer.Helpers.csproj", "{0F6E0A87-87B1-46F5-9C0C-4021A55505B0}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

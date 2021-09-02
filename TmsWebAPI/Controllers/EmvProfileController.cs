@@ -1,5 +1,4 @@
 ﻿using CommonTypes;
-using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using TmsWebAPI.Extensions.EmvProfile;
 using TmsWebAPI.Extensions.ResponseData.VEMVCON;
@@ -13,7 +12,7 @@ using Verisoft.Modules.Services.UnitOfWork;
 namespace TmsWebAPI.Controllers
 {
     [Route("api/[controller]")]
-    [Authorize]
+    //[Authorize]
     public class EmvProfileController : BaseController
     {
         private readonly IUnitOfWork _unitOfWork;
@@ -88,7 +87,5 @@ namespace TmsWebAPI.Controllers
             }
             return BadRequest();
         }
-
-
     }
 }

@@ -1,4 +1,5 @@
-﻿using CommonTypes;
+﻿using CommonModules.CommonType;
+using CommonTypes;
 using CommonTypes.Page;
 using System;
 using System.Collections.Generic;
@@ -47,7 +48,7 @@ namespace TmsWebAPI.Extensions.User
             else
                 user.UsertypeId = (int)Enums.UserType.Normal;
             if (!string.IsNullOrEmpty(model.PASSWORD))
-                user.Password = model.PASSWORD;
+                user.Password = PasswordHash.HashPassword(model.PASSWORD);
 
             return user;
         }

@@ -6,13 +6,13 @@ namespace Verisoft.Modules.Services.Permission.Atom
 {
     public class PermissionPropertyService : GenericRepository<PermissionProperty>, IPermissionPropertyRepository
     {
-        public PermissionPropertyService(StockTrackingEntities stockTrackingEntities) : base(stockTrackingEntities)
+        public PermissionPropertyService(TmsContext stockTrackingEntities) : base(stockTrackingEntities)
         {
 
         }
-        public StockTrackingEntities container
+        public TmsContext container
         {
-            get { return Context as StockTrackingEntities; }
+            get { return Context as TmsContext; }
         }
     }
 }

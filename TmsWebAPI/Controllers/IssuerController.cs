@@ -1,5 +1,4 @@
-﻿using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using TmsWebAPI.Models.Issuer;
 using Verisoft.Applications.BackOffice.Extensions.Issuer;
 using Verisoft.Applications.BackOffice.Models;
@@ -10,7 +9,7 @@ using Verisoft.Modules.Services.UnitOfWork;
 namespace TmsWebAPI.Controllers
 {
     [Route("api/[controller]")]
-    [Authorize]
+    //[Authorize]
     public class IssuerController : BaseController
     {
         private readonly IUnitOfWork _unitOfWork;
@@ -56,9 +55,7 @@ namespace TmsWebAPI.Controllers
 
                 var servicePrimitiveResponse = _unitOfWork.Commit(UserProfile.Current.UserID);
                 if (servicePrimitiveResponse.ResponseCode == ResponseCode.SUCCESSFUL)
-                {
                     return Issuer(issuer.IssuerId);
-                }
             }
             return BadRequest(model);
         }
@@ -76,9 +73,8 @@ namespace TmsWebAPI.Controllers
 
             var servicePrimitiveResponse = _unitOfWork.Commit(UserProfile.Current.UserID);
             if (servicePrimitiveResponse.ResponseCode == ResponseCode.SUCCESSFUL)
-            {
                 return Issuer(issuer.InsertuserId);
-            }
+
             return BadRequest();
         }
     }

@@ -1,5 +1,4 @@
-﻿using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using TmsWebAPI.Extensions.User;
 using Verisoft.Applications.BackOffice.Models;
 using Verisoft.Applications.BackOffice.Models.User;
@@ -10,14 +9,14 @@ using Verisoft.Modules.Services.UnitOfWork;
 namespace TmsWebAPI.Controllers
 {
     [Route("api/[controller]")]
-    [Authorize]
+    //[Authorize]
     public class UserController : BaseController
     {
         private readonly IUnitOfWork _unitOfWork;
+       
         public UserController(IUnitOfWork unitOfWork)
         {
-            _unitOfWork = unitOfWork;
-
+            _unitOfWork = unitOfWork;       
         }
 
         [HttpGet]
@@ -38,6 +37,8 @@ namespace TmsWebAPI.Controllers
 
 
         [HttpGet("{id:int}")]
+        [ProducesResponseType(200, Type = typeof(Acquirer))]
+        [ProducesResponseType(404)]
         public IActionResult Users(int id)
         {
             var user = _unitOfWork.UserRepository.FindFirstBy(r => r.UserId == id);
@@ -48,6 +49,8 @@ namespace TmsWebAPI.Controllers
         }
 
         [HttpPost]
+        [ProducesResponseType(201, Type = typeof(Acquirer))]
+        [ProducesResponseType(400)]
         public IActionResult Create([FromBody] UserEditModel model)
         {
             if (ModelState.IsValid)
@@ -81,7 +84,5 @@ namespace TmsWebAPI.Controllers
             }
             return BadRequest(model);
         }
-
-
     }
 }

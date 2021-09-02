@@ -15,9 +15,9 @@ namespace Verisoft.EntityLibrary.Model
         public DateTime Eventdateutc { get; set; }
         public string Eventtype { get; set; }
         public string Typefullname { get; set; }
-        public string PrimaryKeyId { get; set; }
+        public long PrimaryKeyId { get; set; }
 
-        public User User { get; set; }
-        public ICollection<AuditLogDetail> AuditLogDetail { get; set; }
+        public virtual User User { get; set; }
+        public virtual ICollection<AuditLogDetail> AuditLogDetail { get; set; }
     }
 }

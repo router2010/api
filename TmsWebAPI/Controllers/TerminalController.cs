@@ -1,5 +1,4 @@
 ﻿using CommonTypes;
-using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using TmsWebAPI.Extensions.Commission;
 using TmsWebAPI.Extensions.ContactInfo;
@@ -16,8 +15,8 @@ using Verisoft.Modules.Services.UnitOfWork;
 
 namespace TmsWebAPI.Controllers
 {
-    [Route("api/[controller]")]
-    [Authorize]
+    [Route("api/[controller]/")]
+    //[Authorize]
     public class TerminalController : BaseController
     {
         private readonly IUnitOfWork _unitOfWork;
@@ -39,11 +38,12 @@ namespace TmsWebAPI.Controllers
                 storeNo: model.STORE_NO,
                 ecrNo: model.ECR_NO,
                 status: model.STATUS);
+            
             return Ok(terminals);
         }
 
-        [HttpGet]
-        public IActionResult Terminal(int id)
+        [HttpGet("{id:int}")]
+        public IActionResult Terminal( int id)
         {
             var terminal = _unitOfWork.TerminalRepository.FindFirstBy(r => r.TerminalId == id);
             if (terminal == null)

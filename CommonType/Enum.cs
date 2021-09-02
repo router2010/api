@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace CommonTypes
+﻿namespace CommonTypes
 {
     public static class Enums
     {
@@ -62,12 +56,25 @@ namespace CommonTypes
             Active = 2041,
             Passive = 2043
         }
-    }
 
-    public enum NotifyType
-    {
-        Success,
-        Error,
-        Warning
+        public enum DeviceType
+        {
+            Android = 3094,
+            Iphone = 3095,
+            Flypos = 3111,
+            Sp121 = 5148
+        }
+        public enum NotifyType
+        {
+            Success,
+            Error,
+            Warning
+        }
+
+        public enum EODTransactionType
+        {
+            Summary = 0,
+            EOD = 1,
+        }
     }
 }

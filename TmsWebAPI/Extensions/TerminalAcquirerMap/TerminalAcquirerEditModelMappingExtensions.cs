@@ -83,8 +83,7 @@ namespace Verisoft.Applications.BackOffice.Extensions.TerminalAcquirerMap
             if (string.IsNullOrEmpty(model.TAXOFFICE))
                 model.TAXOFFICE = terminalMerchantModel.MerchantContactInfo.Taxnumber != string.Empty ? terminalMerchantModel.MerchantContactInfo.Taxnumber : terminalMerchantModel.TerminalContactInfo.Taxnumber;
 
-            //if (model.MCG > 0)
-              //  model.MCC_LIST.AddRange(SelectListHelper.GetMerchantCategoryCodeList(unitOfWork.MerchantCategoryCodeRepository, model.MCG.Value));
+           
               // TODO: SelectListHelper classı eksik.
             
             var acquirers = unitOfWork.AcquirerRepository.GetAcquirerNotInTerminalAcquirerMapByTerminalId(terminalId, model.TERMINAL_ACQUIRER_MAP_ID);

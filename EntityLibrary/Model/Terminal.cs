@@ -7,8 +7,11 @@ namespace Verisoft.EntityLibrary.Model
     {
         public Terminal()
         {
+            Email = new HashSet<Email>();
             ResponseData = new HashSet<ResponseData>();
+            Sms = new HashSet<Sms>();
             TerminalAcquirerMap = new HashSet<TerminalAcquirerMap>();
+            TerminalDevice = new HashSet<TerminalDevice>();
         }
 
         public int TerminalId { get; set; }
@@ -80,21 +83,30 @@ namespace Verisoft.EntityLibrary.Model
         public int? WaitingTimeAfterManualEod { get; set; }
         public string TmkIdPrefix { get; set; }
         public string TmkIdSeq { get; set; }
+        public string PosApplicationVersion { get; set; }
         public DateTime Insertdate { get; set; }
         public int InsertuserId { get; set; }
         public DateTime? Lastupdatedate { get; set; }
         public int? LastupdateuserId { get; set; }
         public int Status { get; set; }
+        public string ApkVersion { get; set; }
+        public DateTime? DateOfInitialization { get; set; }
+        public DateTime? LastParameterDownload { get; set; }
+        public DateTime? DateOfDeactivation { get; set; }
+        public DateTime? LastEodDate { get; set; }
 
-        public Communication Communication { get; set; }
-        public User Insertuser { get; set; }
-        public User Lastupdateuser { get; set; }
-        public MerchantCategoryGroup McgNavigation { get; set; }
-        public Merchant Merchant { get; set; }
-        public Constant Model { get; set; }
-        public Constant PaymentDelayType { get; set; }
-        public Constant StatusNavigation { get; set; }
-        public ICollection<ResponseData> ResponseData { get; set; }
-        public ICollection<TerminalAcquirerMap> TerminalAcquirerMap { get; set; }
+        public virtual Communication Communication { get; set; }
+        public virtual User Insertuser { get; set; }
+        public virtual User Lastupdateuser { get; set; }
+        public virtual MerchantCategoryGroup McgNavigation { get; set; }
+        public virtual Merchant Merchant { get; set; }
+        public virtual Constant Model { get; set; }
+        public virtual Constant PaymentDelayType { get; set; }
+        public virtual Constant StatusNavigation { get; set; }
+        public virtual ICollection<Email> Email { get; set; }
+        public virtual ICollection<ResponseData> ResponseData { get; set; }
+        public virtual ICollection<Sms> Sms { get; set; }
+        public virtual ICollection<TerminalAcquirerMap> TerminalAcquirerMap { get; set; }
+        public virtual ICollection<TerminalDevice> TerminalDevice { get; set; }
     }
 }

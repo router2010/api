@@ -6,7 +6,7 @@ namespace Verisoft.Modules.Services.ResponseData.Atom
 {
     public class ResponseDataService : GenericRepository<Verisoft.EntityLibrary.Model.ResponseData>, IResponseDataRepository
     {
-        public ResponseDataService(StockTrackingEntities stockTrackingEntities) : base(stockTrackingEntities)
+        public ResponseDataService(TmsContext stockTrackingEntities) : base(stockTrackingEntities)
         {
 
         }

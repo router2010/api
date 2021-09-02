@@ -9,7 +9,7 @@ namespace Verisoft.Modules.Services.Acquirer.Atom
 {
     public class AcquirerService : GenericRepository<EntityLibrary.Model.Acquirer>, IAcquirerRepository
     {
-        public AcquirerService(StockTrackingEntities dbContextFactory) : base(dbContextFactory)
+        public AcquirerService(TmsContext dbContextFactory) : base(dbContextFactory)
         {
 
         } 

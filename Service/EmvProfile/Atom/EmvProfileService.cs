@@ -8,7 +8,7 @@ namespace Verisoft.Modules.Services.EmvProfile.Atom
 {
     public class EmvProfileService : GenericRepository<Verisoft.EntityLibrary.Model.EmvProfile>, IEmvProfileRepository
     {
-        public EmvProfileService(StockTrackingEntities stockTrackingEntities) : base(stockTrackingEntities)
+        public EmvProfileService(TmsContext stockTrackingEntities) : base(stockTrackingEntities)
         {
         }
 

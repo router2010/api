@@ -6,9 +6,9 @@ using Verisoft.Modules.Services.Repository;
 
 namespace Verisoft.Modules.Services.Commission.Atom
 {
-    public class CommissionService : GenericRepository<Verisoft.EntityLibrary.Model.Commission>, ICommissionRepository
+    public class CommissionService : GenericRepository<EntityLibrary.Model.Commission>, ICommissionRepository
     {
-        public CommissionService(StockTrackingEntities stockTrackingEntities) : base(stockTrackingEntities)
+        public CommissionService(TmsContext stockTrackingEntities) : base(stockTrackingEntities)
         {
 
         }

@@ -8,4 +8,5 @@ namespace Verisoft.Modules.Services.Terminal.Model
 
         public Contactinfo ContactInfo { get; set; }
     }
+
 }

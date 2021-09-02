@@ -32,9 +32,9 @@ namespace Verisoft.EntityLibrary.Model
         public DateTime? Lastupdatedate { get; set; }
         public int? LastupdateuserId { get; set; }
 
-        public Constant Contactinfotype { get; set; }
-        public User Insertuser { get; set; }
-        public User Lastupdateuser { get; set; }
-        public Constant Objecttype { get; set; }
+        public virtual Constant Contactinfotype { get; set; }
+        public virtual User Insertuser { get; set; }
+        public virtual User Lastupdateuser { get; set; }
+        public virtual Constant Objecttype { get; set; }
     }
 }

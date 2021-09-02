@@ -9,9 +9,9 @@ namespace TmsWebAPI.Extensions.Acquirer
 {
     public static class AcquirerEditModelMappingExtensions
     {
-        public static PagedList<AcquirerGridModel> ToGridModel(this IPagedList<Verisoft.EntityLibrary.Model.Acquirer> entity)
+        public static IEnumerable<AcquirerGridModel> ToGridModel(this IPagedList<Verisoft.EntityLibrary.Model.Acquirer> entity)
         {
-            return entity.MapTo<IPagedList<Verisoft.EntityLibrary.Model.Acquirer>, PagedList<AcquirerGridModel>>();
+            return entity.MapTo<IEnumerable<Verisoft.EntityLibrary.Model.Acquirer>, IEnumerable<AcquirerGridModel>>();
         }
 
         public static AcquirerEditModel ToModel(this Verisoft.EntityLibrary.Model.Acquirer entity)

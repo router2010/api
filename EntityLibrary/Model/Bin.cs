@@ -18,16 +18,16 @@ namespace Verisoft.EntityLibrary.Model
         public int InsertuserId { get; set; }
         public DateTime? Lastupdatedate { get; set; }
         public int? LastupdateuserId { get; set; }
-        public int? Status { get; set; }
+        public int Status { get; set; }
 
-        public Acquirer Acquirer { get; set; }
-        public Constant Brand { get; set; }
-        public Constant BrandShareNavigation { get; set; }
-        public Constant CardType { get; set; }
-        public User Insertuser { get; set; }
-        public Issuer Issuer { get; set; }
-        public User Lastupdateuser { get; set; }
-        public Constant SharedBrand { get; set; }
-        public Constant StatusNavigation { get; set; }
+        public virtual Acquirer Acquirer { get; set; }
+        public virtual Constant Brand { get; set; }
+        public virtual Constant BrandShareNavigation { get; set; }
+        public virtual Constant CardType { get; set; }
+        public virtual User Insertuser { get; set; }
+        public virtual Issuer Issuer { get; set; }
+        public virtual User Lastupdateuser { get; set; }
+        public virtual Constant SharedBrand { get; set; }
+        public virtual Constant StatusNavigation { get; set; }
     }
 }

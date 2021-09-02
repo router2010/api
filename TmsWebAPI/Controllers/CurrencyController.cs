@@ -1,5 +1,4 @@
-﻿using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using TmsWebAPI.Extensions.Currency;
 using Verisoft.Applications.BackOffice.Models;
 using Verisoft.Applications.BackOffice.Models.Currency;
@@ -10,7 +9,7 @@ using Verisoft.Modules.Services.UnitOfWork;
 namespace TmsWebAPI.Controllers
 {
     [Route("api/[controller]")]
-    [Authorize]
+    //[Authorize]
     public class CurrencyController : BaseController
     {
         private readonly IUnitOfWork _unitOfWork;
@@ -44,7 +43,6 @@ namespace TmsWebAPI.Controllers
             return Ok(currency);
         }
 
-
         [HttpPost]
         public IActionResult Create([FromBody] CurrencyEditModel model)
         {
@@ -54,9 +52,7 @@ namespace TmsWebAPI.Controllers
                 _unitOfWork.Repository<Currency>().Add(currency);
                 var servicePrimitiveResponse = _unitOfWork.Commit(UserProfile.Current.UserID);
                 if (servicePrimitiveResponse.ResponseCode == ResponseCode.SUCCESSFUL)
-                {
                     return Currency(currency.CurrencyId);
-                }
             }
             return BadRequest(model);
         }
@@ -74,9 +70,8 @@ namespace TmsWebAPI.Controllers
 
             var servicePrimitiveResponse = _unitOfWork.Commit(UserProfile.Current.UserID);
             if (servicePrimitiveResponse.ResponseCode == ResponseCode.SUCCESSFUL)
-            {
                 return Currency(currency.CurrencyId);
-            }
+
             return BadRequest(model);
         }
     }

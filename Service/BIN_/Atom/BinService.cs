@@ -9,7 +9,7 @@ namespace Verisoft.Modules.Services.BIN_.Atom
 {
     public class BinService : GenericRepository<Bin>, IBinRepository
     {
-        public BinService(StockTrackingEntities stockTrackingEntities) : base(stockTrackingEntities)
+        public BinService(TmsContext stockTrackingEntities) : base(stockTrackingEntities)
         {
 
         } 

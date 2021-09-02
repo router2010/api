@@ -22,12 +22,12 @@ namespace Verisoft.EntityLibrary.Model
         public int? LastupdateuserId { get; set; }
         public int Status { get; set; }
 
-        public User Insertuser { get; set; }
-        public User Lastupdateuser { get; set; }
-        public Constant Objecttype { get; set; }
-        public Constant PermissionType { get; set; }
-        public Constant StatusNavigation { get; set; }
-        public ICollection<PermissionData> PermissionData { get; set; }
-        public ICollection<PermissionProperty> PermissionProperty { get; set; }
+        public virtual User Insertuser { get; set; }
+        public virtual User Lastupdateuser { get; set; }
+        public virtual Constant Objecttype { get; set; }
+        public virtual Constant PermissionType { get; set; }
+        public virtual Constant StatusNavigation { get; set; }
+        public virtual ICollection<PermissionData> PermissionData { get; set; }
+        public virtual ICollection<PermissionProperty> PermissionProperty { get; set; }
     }
 }

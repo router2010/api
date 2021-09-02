@@ -6,7 +6,7 @@ namespace Verisoft.Modules.Services.ContactInfo.Atom
 {
     public class ContactInfoService : GenericRepository<Contactinfo>, IContactInfoRepository
     {
-        public ContactInfoService(StockTrackingEntities stockTrackingEntities) : base(stockTrackingEntities)
+        public ContactInfoService(TmsContext stockTrackingEntities) : base(stockTrackingEntities)
         {
 
         }

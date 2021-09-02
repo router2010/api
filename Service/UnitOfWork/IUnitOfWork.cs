@@ -1,17 +1,21 @@
 ﻿using CommonTypes.Response;
 using System;
-using Verisoft.Modules.Services.Acquirer;
 using Verisoft.Modules.Services.BIN_;
 using Verisoft.Modules.Services.CAPublicKeys;
+using Verisoft.Modules.Services.Category;
 using Verisoft.Modules.Services.Commission;
 using Verisoft.Modules.Services.Communication;
 using Verisoft.Modules.Services.Constant;
 using Verisoft.Modules.Services.Currency;
 using Verisoft.Modules.Services.EmvProfile;
+using Verisoft.Modules.Services.IsoMessage;
 using Verisoft.Modules.Services.Issuer;
+using Verisoft.Modules.Services.Log;
 using Verisoft.Modules.Services.Merchant;
+using Verisoft.Modules.Services.MerchantProduct;
 using Verisoft.Modules.Services.NetworkMessage;
 using Verisoft.Modules.Services.Permission;
+using Verisoft.Modules.Services.Product;
 using Verisoft.Modules.Services.Repository;
 using Verisoft.Modules.Services.Terminal;
 using Verisoft.Modules.Services.TerminalAcquirer;
@@ -35,14 +39,15 @@ namespace Verisoft.Modules.Services.UnitOfWork
         ICommunicationRepository CommunicationRepository { get; }
         IEmvProfileRepository EmvProfileRepository { get; }
         IMerchantCategoryCodeRepository MerchantCategoryCodeRepository { get; }
-        INetworkMessageRespository NetworkMessageRespository { get; }
+        INetworkMessageRepository NetworkMessageRepository { get; }
         ICAPublicKeyRepository CaPublicKeyRepository { get; }
         ICurrencyRepository CurrencyRepository { get; }
+        ILogRepository LogRepository { get; }
+        IMerchantProductRepository MerchantProductRepository { get; }
+        ICategoryRepository CategoryRepository { get; }
+        IProductRepository ProductRepository { get; }
 
-        //IPermissionPropertyRepository PermissionPropertyRepository { get; }
-        //IResponseDataRepository ResponseDataRepository { get; }
-        //IContactInfoRepository ContactInfoRepository { get; }
-
+        IIsoMessageRepository IsoMessageRepository { get; }
         IGenericRepository<T> Repository<T>() where T : class;
         ServicePrimitiveResponse Commit(int userId);
     }

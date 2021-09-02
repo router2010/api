@@ -8,7 +8,7 @@ namespace Verisoft.Modules.Services.Constant.Atom
 {
     public class ConstantService : GenericRepository<Verisoft.EntityLibrary.Model.Constant>, IConstantRepository
     {
-        public ConstantService(StockTrackingEntities stockTrackingEntities) : base(stockTrackingEntities)
+        public ConstantService(TmsContext stockTrackingEntities) : base(stockTrackingEntities)
         {
         }
 

@@ -11,6 +11,6 @@ namespace Verisoft.EntityLibrary.Model
         public string Originalvalue { get; set; }
         public string Newvalue { get; set; }
 
-        public AuditLog AuditLog { get; set; }
+        public virtual AuditLog AuditLog { get; set; }
     }
 }

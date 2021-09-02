@@ -7,7 +7,7 @@ namespace Verisoft.EntityLibrary.Model
     {
         public int NlogHistoryId { get; set; }
         public string CallSite { get; set; }
-        public string Date { get; set; }
+        public DateTime Date { get; set; }
         public string Exception { get; set; }
         public string Level { get; set; }
         public string Logger { get; set; }

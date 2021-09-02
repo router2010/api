@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
-using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using Verisoft.Applications.BackOffice.Models;
 using Verisoft.Applications.BackOffice.Models.NetworkMessage;
 using Verisoft.Modules.Services.UnitOfWork;
@@ -11,7 +6,7 @@ using Verisoft.Modules.Services.UnitOfWork;
 namespace TmsWebAPI.Controllers
 {
     [Route("api/[controller]")]
-    [Authorize]
+    //[Authorize]
     public class NetworkMessageController : BaseController
     {
         private readonly IUnitOfWork _unitOfWork;
@@ -24,7 +19,7 @@ namespace TmsWebAPI.Controllers
         [HttpGet]
         public IActionResult NetworkMessage(DataSourceRequest command, NetworkMessageSearchModel model)
         {
-            var networkMessagess = _unitOfWork.NetworkMessageRespository.GetAllNetworkMessagess(
+            var networkMessagess = _unitOfWork.NetworkMessageRepository.GetAllNetworkMessagess(
                 pageIndex: command.Page - 1,
                 pageSize: command.PageSize,
                 mti: model.MTI,
@@ -42,7 +37,7 @@ namespace TmsWebAPI.Controllers
         [HttpGet("{id:int}")]
         public IActionResult NetworkMessage(int id)
         {
-            var networkmessage = _unitOfWork.NetworkMessageRespository.FindFirstBy(r => r.NetworkMessagesId == id);
+            var networkmessage = _unitOfWork.NetworkMessageRepository.FindFirstBy(r => r.NetworkMessagesId == id);
             if (networkmessage == null)
                 return BadRequest();
 

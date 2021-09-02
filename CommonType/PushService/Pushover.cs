@@ -1,18 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Collections.Specialized;
-using System.Linq;
-using System.Net;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Net;
 
 namespace CommonTypes.PushService
 {
     public class Pushover : IPushService
     {
-        
-        public object ConfigManager { get; private set; }
-
         public void ClientOnUploadValuesCompleted(object sender, UploadValuesCompletedEventArgs uploadValuesCompletedEventArgs)
         {
             //var result = Encoding.ASCII.GetString(uploadValuesCompletedEventArgs.Result);

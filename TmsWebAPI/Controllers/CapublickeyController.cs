@@ -1,5 +1,4 @@
 ﻿using CommonTypes;
-using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using TmsWebAPI.Extensions.CAPublicKey;
 using TmsWebAPI.Extensions.ResponseData.VEMVCAK;
@@ -13,7 +12,7 @@ using Verisoft.Modules.Services.UnitOfWork;
 namespace TmsWebAPI.Controllers
 {
     [Route("api/[controller]")]
-    [Authorize]
+    //[Authorize]
     public class CapublickeyController : BaseController
     {
         private readonly IUnitOfWork _unitOfWork;
@@ -69,7 +68,6 @@ namespace TmsWebAPI.Controllers
 
             }
             return BadRequest(model);
-
         }
 
         [HttpPut("{id:int}")]
@@ -94,7 +92,6 @@ namespace TmsWebAPI.Controllers
 
             }
             return BadRequest(model);
-
         }
     }
 }

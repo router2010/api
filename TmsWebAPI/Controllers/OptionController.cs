@@ -1,5 +1,4 @@
 ﻿using CommonTypes;
-using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using TmsWebAPI.Extensions.Permission;
 using TmsWebAPI.Extensions.PermissionProperty;
@@ -12,7 +11,7 @@ using Verisoft.Modules.Services.UnitOfWork;
 namespace TmsWebAPI.Controllers
 {
     [Route("api/[controller]")]
-    [Authorize]
+    //[Authorize]
     public class OptionController : BaseController
     {
         private readonly IUnitOfWork _unitOfWork;
@@ -94,6 +93,5 @@ namespace TmsWebAPI.Controllers
             }
             return BadRequest(model);
         }
-        //TODO: GetConstantDetailForObject Metodu?
     }
 }

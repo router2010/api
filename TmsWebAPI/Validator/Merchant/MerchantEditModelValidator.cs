@@ -9,8 +9,6 @@ namespace Verisoft.Applications.BackOffice.Validator.Merchant
     {
         public MerchantEditModelValidator()
         {
-            //var merchantRepository = DependencyResolver.Current.GetService<IMerchantRepository>();
-
             RuleFor(r => r.MERCHANT_CODE)
                 .NotNull()
                 .WithMessage("Merchant ID required.");
@@ -18,10 +16,6 @@ namespace Verisoft.Applications.BackOffice.Validator.Merchant
             RuleFor(r => r.MERCHANT_CODE)
                 .Length(0, 15)
                 .WithMessage("You max enter 15 character for merchant ID.");
-
-            //RuleFor(c => c.MERCHANT_CODE)
-            //    .Must((model, merchantCode) => IsValidUniqueMerchantCode(model, merchantRepository))
-            //    .WithMessage("This merchant ID already exists.");
 
             RuleFor(r => r.NAME)
                 .NotNull()

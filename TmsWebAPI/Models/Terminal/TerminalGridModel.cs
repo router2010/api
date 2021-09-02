@@ -2,7 +2,7 @@
 {
     public class TerminalGridModel
     {
-        public int TERMINAL_ID { get; set; }
+        public int TerminalId { get; set; }
 
         public string TERMINAL_CODE { get; set; }
 
@@ -10,9 +10,9 @@
 
         public string MERCHANT_NAME { get; set; }
 
-        public string STORE_NO { get; set; }
+        public string StoreNo { get; set; }
 
-        public string ECR_NO { get; set; }
+        public string EcrNo { get; set; }
 
         public string STATUS { get; set; }
     }

@@ -9,8 +9,6 @@ namespace Verisoft.Applications.BackOffice.Validator.Issuer
     {
         public IssuerEditModelValidator()
         {
-            //var issuerRepository = DependencyResolver.Current.GetService<IIssuerRepository>();
-
             RuleFor(r => r.NAME)
                 .NotNull()
                 .WithMessage("Name required.");
@@ -18,10 +16,6 @@ namespace Verisoft.Applications.BackOffice.Validator.Issuer
             RuleFor(r => r.NAME)
                 .Length(0, 50)
                 .WithMessage("You max enter 50 character for name.");
-
-            //RuleFor(c => c.NAME)
-            //    .Must((model, name) => IsValidUniqueIssuerName(model, issuerRepository))
-            //    .WithMessage("This name already exists.");
 
             RuleFor(r => r.DISPLAY_NAME)
                 .NotNull()
@@ -51,9 +45,6 @@ namespace Verisoft.Applications.BackOffice.Validator.Issuer
                 .Matches("^[0-9]+$")
                 .WithMessage("This code must be numeric.");
 
-            //RuleFor(c => c.ISSUER_CODE)
-            //    .Must((model, issuerCode) => IsValidUniqueIssuerCode(model, issuerRepository))
-            //    .WithMessage("This code already exists.");
 
             RuleFor(r => r.STATUS)
                 .NotNull()
