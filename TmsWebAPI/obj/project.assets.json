@@ -15938,7 +15938,7 @@
     "C:\\Users\\efedo\\.nuget\\packages\\": {}
   },
   "project": {
-    "version": "1.0.6-alpha1",
+    "version": "1.0.6",
     "restore": {
       "projectUniqueName": "C:\\Users\\efedo\\Desktop\\PROJECTS\\CSOB\\tms-web-api\\TmsWebAPI\\TmsWebAPI.csproj",
       "projectName": "TmsWebAPI",
