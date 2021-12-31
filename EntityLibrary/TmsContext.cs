@@ -45,6 +45,7 @@ namespace Verisoft.EntityLibrary
         public virtual DbSet<MigrationHistory> MigrationHistory { get; set; }
         public virtual DbSet<NetworkMessages> NetworkMessages { get; set; }
         public virtual DbSet<NlogHistory> NlogHistory { get; set; }
+        public virtual DbSet<OTPToken> OTPToken { get; set; }
         public virtual DbSet<Page> Page { get; set; }
         public virtual DbSet<PagePermission> PagePermission { get; set; }
         public virtual DbSet<ParamTableRelations> ParamTableRelations { get; set; }
@@ -2346,6 +2347,31 @@ namespace Verisoft.EntityLibrary
                     .HasColumnName("USER_NAME")
                     .HasMaxLength(500);
             });
+
+            modelBuilder.Entity<OTPToken>(entity =>
+            {
+                entity.ToTable("OTP_TOKEN", "CARDIX");
+
+                entity.Property(e => e.OtpTokenId).HasColumnName("OTP_TOKEN_ID");
+
+                entity.Property(e => e.Code).HasColumnName("CODE");
+
+                entity.Property(e => e.Expiry)
+                    .HasColumnName("EXPIRY")
+                    .HasColumnType("datetime");
+
+                //entity.Property(e => e.InsertuserId).HasColumnName("INSERTUSER_ID");
+
+                //entity.Property(e => e.Lastupdatedate)
+                //    .HasColumnName("LASTUPDATEDATE")
+                //    .HasColumnType("datetime");
+
+                //entity.Property(e => e.LastupdateuserId).HasColumnName("LASTUPDATEUSER_ID");
+
+                entity.Property(e => e.Status).HasColumnName("STATUS");
+
+            });
+
 
             modelBuilder.Entity<Page>(entity =>
             {

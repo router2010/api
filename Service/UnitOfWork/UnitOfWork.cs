@@ -106,6 +106,7 @@ namespace Verisoft.Modules.Services.UnitOfWork
 
         public IProductRepository ProductRepository { get { return _productRepository ?? (_productRepository = new ProductService(_context)); } }
 
+
         public UnitOfWork(TmsContext context)
         {
             _context = context;

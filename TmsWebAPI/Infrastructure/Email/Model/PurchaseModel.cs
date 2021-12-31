@@ -10,6 +10,7 @@
         public string TerminalCode { get; set; }
         public string ResponseMessage { get; set; }
         public string Amount { get; set; }
+        public string TIPAmount { get; set; }
         public string Currency { get; set; }
         public string InvoiceNumber { get; set; }
         public string CardNumber { get; set; }

@@ -29,7 +29,7 @@ namespace TmsWebAPI.Infrastructure.Email
             if (tlv == null || tlv.ObjectList.Count == 0)
                 return null;
 
-            var model = ParseTLVToSmsTemplateMode(tlv, eodModel);
+            var model = ParseTLVToTemplateModel(tlv, eodModel);
             if (model == null)
                 return null;
 
@@ -37,7 +37,7 @@ namespace TmsWebAPI.Infrastructure.Email
 
         }
 
-        private EmailTemplateModel ParseTLVToSmsTemplateMode(TLV.TLV tlv, EODModel eodModel)
+        private EmailTemplateModel ParseTLVToTemplateModel(TLV.TLV tlv, EODModel eodModel)
         {
             #region TAGS
             /*
@@ -59,6 +59,7 @@ namespace TmsWebAPI.Infrastructure.Email
           PDS 15 – LOCAL SUMMARY / HOST SUMMARY
           PDS 16 – LOCAL SUMMARY
           PDS 17 – Card Totals
+          PDS 26 – TIP Amount
        */
             #endregion
 
@@ -113,9 +114,9 @@ namespace TmsWebAPI.Infrastructure.Email
             if (tag14 != null)
             {
                 model.ResponseMessagePrint = Encoding.UTF8.GetString(Utils.HexStringToByteArray(tag14.ValueStr, false)).Trim();
-               // model.ResponseMessageHost = Encoding.UTF8.GetString(Utils.HexStringToByteArray(tag14.ValueStr, false)).Trim();
+                // model.ResponseMessageHost = Encoding.UTF8.GetString(Utils.HexStringToByteArray(tag14.ValueStr, false)).Trim();
             }
-                
+
 
             model.Batch = eodModel.Batch;
             model.Stan = eodModel.Stan;
@@ -124,6 +125,12 @@ namespace TmsWebAPI.Infrastructure.Email
             {
                 model.TerminalTotal.SaleCount = eodModel.TerminalTotal.SaleCount;
                 model.TerminalTotal.SaleAmount = eodModel.TerminalTotal.SaleAmount;
+
+                var tag26 = tlv.ObjectList.FirstOrDefault(r => r.TagStr == "26");
+                if (tag26 != null)
+                {
+                    model.TerminalTotal.TIPAmount = (decimal.Parse(Utils.HexStringToString(tag26.ValueStr).Trim()) / 100).ToString("#,##0.00");
+                }
 
                 model.TerminalTotal.VoidCount = eodModel.TerminalTotal.VoidCount;
                 model.TerminalTotal.VoidAmount = eodModel.TerminalTotal.VoidAmount;
@@ -279,17 +286,17 @@ namespace TmsWebAPI.Infrastructure.Email
 
             var template = System.IO.File.ReadAllText(filePath);
 
-          
+
             var txnDetailList = _unitOfWork.IsoMessageRepository.GetTransactionDetails(model.DeviceSerialNo, model.BatchTrackId);
             if (txnDetailList != null)
             {
-                if(txnDetailList.Any())
+                if (txnDetailList.Any())
                 {
                     transactionList = txnDetailList;
                 }
-               
+
             }
-          
+
             if (transactionList == null)
                 return null;
 
@@ -303,7 +310,8 @@ namespace TmsWebAPI.Infrastructure.Email
                 templateRaw = templateRaw.Replace("{Transaction_Name}", string.IsNullOrEmpty(txn.TXN_TYPE) ? "" : txn.TXN_TYPE.Trim())
                 .Replace("{CardNumber}", string.IsNullOrEmpty(txn.CONVERTED_CARD_NO) ? "" : txn.CONVERTED_CARD_NO.Trim())
                 .Replace("{Transaction_Date}", string.IsNullOrEmpty(txn.CONVERTED_DATETIME) ? "" : txn.CONVERTED_DATETIME.Trim())
-                .Replace("{Invoince_Number}", string.IsNullOrEmpty(txn.INVOICE) ? "" : txn.INVOICE.Trim())
+                .Replace("{Invoice_Number}", string.IsNullOrEmpty(txn.INVOICE) ? "" : "VS " + txn.INVOICE.Trim())
+                .Replace("{TIP_Amount}", string.IsNullOrEmpty(txn.TIP_AMOUNT)||decimal.Parse(txn.TIP_AMOUNT.Trim())<=0 ? "" : "TIP " + (decimal.Parse(txn.TIP_AMOUNT.Trim()) / 100).ToString("#,##0.00") + " "+txn.CURRENCY.Trim())
                 .Replace("{Amount}", string.IsNullOrEmpty(txn.CONVERTED_AMOUNT) ? "" : txn.CONVERTED_AMOUNT.Trim())
                 .Replace("{Currency}", string.IsNullOrEmpty(txn.CURRENCY) ? "" : txn.CURRENCY.Trim())
                 .Replace("{Authorisation_Code}", string.IsNullOrEmpty(txn.AUTH_NO) ? "" : txn.AUTH_NO.Trim());
@@ -353,6 +361,13 @@ namespace TmsWebAPI.Infrastructure.Email
                 .Replace("{Transaction_Details}", transactionDetails);
 
             template = template.Replace("{CardTypesModel}", PrepareCardTypeForEOD(model));
+
+            string tipAmountHtmlTemplate = $"TIP:<span style='float: right; padding - right: 10px; '> {model.TerminalTotal.TIPAmount} {model.Currency}</span><br />";
+
+            if (!string.IsNullOrEmpty(model.TerminalTotal.TIPAmount))
+                template = template.Replace("{TerminalReceivedTIP}", tipAmountHtmlTemplate);
+            else
+                template = template.Replace("{TerminalReceivedTIP}", string.Empty);
 
             return template;
         }
@@ -409,6 +424,13 @@ namespace TmsWebAPI.Infrastructure.Email
                 .Replace("{SecurityCode}", CalculateSecurityCode(model));
 
             template = template.Replace("{CardTypesModel}", PrepareCardTypeForSummary(model));
+
+            string tipAmountHtmlTemplate = $"TIP:<span style='float: right; padding - right: 10px; '> {model.TerminalTotal.TIPAmount} {model.Currency}</span><br />";
+
+            if (!string.IsNullOrEmpty(model.TerminalTotal.TIPAmount))
+                template = template.Replace("{TerminalReceivedTIP}", tipAmountHtmlTemplate);
+            else
+                template = template.Replace("{TerminalReceivedTIP}", string.Empty);
 
             return template;
         }

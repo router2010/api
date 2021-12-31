@@ -46,7 +46,6 @@ namespace Verisoft.Modules.Services.UnitOfWork
         IMerchantProductRepository MerchantProductRepository { get; }
         ICategoryRepository CategoryRepository { get; }
         IProductRepository ProductRepository { get; }
-
         IIsoMessageRepository IsoMessageRepository { get; }
         IGenericRepository<T> Repository<T>() where T : class;
         ServicePrimitiveResponse Commit(int userId);

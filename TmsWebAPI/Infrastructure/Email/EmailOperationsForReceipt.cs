@@ -22,7 +22,7 @@ namespace TmsWebAPI.Infrastructure.Email
             if (tlv == null || tlv.ObjectList.Count == 0)
                 return null;
 
-            var model = ParseTLVToSmsTemplateMode(tlv, transactionModel);
+            var model = ParseTLVToTemplateModel(tlv, transactionModel);
             if (model == null)
                 return null;
 
@@ -30,7 +30,7 @@ namespace TmsWebAPI.Infrastructure.Email
 
         }
 
-        private PurchaseModel ParseTLVToSmsTemplateMode(TLV.TLV tlv, TransactionModel transactionModel)
+        private PurchaseModel ParseTLVToTemplateModel(TLV.TLV tlv, TransactionModel transactionModel)
         {
             #region TAGS
 
@@ -108,11 +108,16 @@ namespace TmsWebAPI.Infrastructure.Email
             {
                 model.ResponseMessage = Encoding.UTF8.GetString(Utils.HexStringToByteArray(tag14.ValueStr, false)).Trim();
             }
-                
+
 
             var tag21 = tlv.ObjectList.FirstOrDefault(r => r.TagStr == "21");
             if (tag21 != null)
                 model.Currency = Utils.HexStringToString(tag21.ValueStr).Trim();
+
+            var tag26 = tlv.ObjectList.FirstOrDefault(r => r.TagStr == "26");
+            if (tag26 != null)
+                model.TIPAmount = (decimal.Parse(Utils.HexStringToString(tag26.ValueStr).Trim()) / 100).ToString("#,##0.00");
+
 
             return model;
         }
@@ -144,6 +149,7 @@ namespace TmsWebAPI.Infrastructure.Email
                 .Replace("{TransactionType}", model.TransactionType)
                 .Replace("{ResponseMessage}", model.ResponseMessage)
                 .Replace("{Amount}", model.Amount)
+                .Replace("{TIPAmount}", model.TIPAmount)
                 .Replace("{Currency}", model.Currency)
                 .Replace("{CardType}", model.CardType)
                 .Replace("{CardReaderType}", model.CardReaderType)

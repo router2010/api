@@ -1,6 +1,4 @@
-﻿using CommonTypes.Page;
-using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
 using Verisoft.EntityLibrary;
 using Verisoft.Modules.Services.IsoMessage.Model;
@@ -19,7 +17,7 @@ namespace Verisoft.Modules.Services.IsoMessage.Atom
             if(string.IsNullOrEmpty(deviceSerialNo) || string.IsNullOrEmpty(batchTrackId))
               return null;
 
-            string tag11 = "11", tag01 = "01", tag02 = "02", tag04 = "04", tag12 = "12",tag18="18", tag19 = "19";
+            string tag11 = "11", tag01 = "01", tag02 = "02", tag04 = "04", tag12 = "12",tag18="18", tag19 = "19", tag26 = "26";
 
             var query = (from isoMessageDetail in Context.IsoMessageDetail
 
@@ -45,10 +43,13 @@ namespace Verisoft.Modules.Services.IsoMessage.Atom
                          join txn7 in Context.IsoMessageF63Detail on new { dIsoMessageId = isoMessageDetail.IsoMessageId, Tags = tag19 } equals new { dIsoMessageId = txn7.IsoMessageId, Tags = txn7.Tag } into traceList
                          from trace in traceList.DefaultIfEmpty()
 
+                         join txn8 in Context.IsoMessageF63Detail on new { dIsoMessageId = isoMessageDetail.IsoMessageId, Tags = tag26 } equals new { dIsoMessageId = txn8.IsoMessageId, Tags = txn8.Tag } into tipAmountList
+                         from tipAmount in tipAmountList.DefaultIfEmpty()
 
                          join currency in Context.Currency on isoMessageDetail.F49 equals currency.Numericcode
                       
                          from constant in Context.Constant
+                         
                          where (
                                constant.ConstantName == "PROC_CODE" && constant.ConstantValue == isoMessageDetail.F03 &&
                                isoMessageDetail.F39 == "00" &&
@@ -56,19 +57,23 @@ namespace Verisoft.Modules.Services.IsoMessage.Atom
                                isoMessageDetail.F42 == deviceSerialNo &&
                                isoMessageDetail.Mti != "0400"
                           )
-                    orderby trace,batch,isoMessageDetail.F03 ascending
                          select new TransactionDetailModel
                          {
+                             BATCH = batch.Value,
+                             TRACE = trace.Value,
+                             PROC_CODE = isoMessageDetail.F03.Substring(1, 4) + "00",
                              AMOUNT = isoMessageDetail.F04,
                              AUTH_NO = string.IsNullOrEmpty(authNo.Value) ? "" : authNo.Value,
                              CARD_NO = isoMessageDetail.F02,
                              TRAN_DATE = tranDate.Value,
                              INVOICE = string.IsNullOrEmpty(invoinceNo.Value) ? "" : invoinceNo.Value,
+                             TIP_AMOUNT = string.IsNullOrEmpty(tipAmount.Value) ? "" : tipAmount.Value,
                              TRAN_TIME = tranTime.Value,
                              CURRENCY = currency.Alphabeticcode,
-                             TXN_TYPE = string.IsNullOrEmpty(txName.Value) ? "" : txName.Value
+                             TXN_TYPE = string.IsNullOrEmpty(txName.Value) ? "" : txName.Value.Replace("*KÓPIA*","").Replace("*COPY*", "")
 
                          }).Distinct().ToList();
+            
             /*
                         var query = (from isoMessageDetail in Context.IsoMessageDetail
                                      join txnName in Context.IsoMessageF63Detail on isoMessageDetail.IsoMessageId equals txnName.IsoMessageId where txnName.Tag == "01"
