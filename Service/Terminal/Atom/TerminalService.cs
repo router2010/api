@@ -62,24 +62,35 @@ namespace Verisoft.Modules.Services.Terminal.Atom
                     }).FirstOrDefault();
         }
 
-        public EntityLibrary.Model.Terminal GetTerminalByTerminalCodeAndSerialNoStatus(string terminalCode, string serialNo,int status)
+        public EntityLibrary.Model.Terminal GetTerminalByTerminalCodeAndSerialNoStatus(string terminalCode, string serialNo, int status)
         {
-            EntityLibrary.Model.Terminal terminal=null;
-            
-            if(status != (int)Enums.Flag.ACTIVE)
+            EntityLibrary.Model.Terminal terminal = null;
+
+            if (terminalCode == "UNKNWTID")
             {
-               terminal = Context.Terminal
-               .Include(p => p.TerminalDevice)
-               .Where(r => r.TerminalCode == terminalCode && r.SerialNo == serialNo).OrderByDescending(t => t.Insertdate).FirstOrDefault(); 
+                terminal = (from t in Context.Terminal
+                            join c in Context.Constant on t.Status equals c.ConstantId
+                            where c.ConstantName == "FLAG"
+                            && t.SerialNo == serialNo && c.ConstantValue == "S"
+                            select t).FirstOrDefault();
             }
             else
             {
-                terminal = Context.Terminal
-                               .Include(p => p.TerminalDevice)
-                               .Where(r => r.TerminalCode == terminalCode && r.SerialNo == serialNo && r.Status == status).FirstOrDefault();
+                if (status != (int)Enums.Flag.ACTIVE)
+                {
+                    terminal = Context.Terminal
+                    .Include(p => p.TerminalDevice)
+                    .Where(r => r.TerminalCode == terminalCode && r.SerialNo == serialNo).OrderByDescending(t => t.Insertdate).FirstOrDefault();
+                }
+                else
+                {
+                    terminal = Context.Terminal
+                    .Include(p => p.TerminalDevice)
+                    .Where(r => r.TerminalCode == terminalCode && r.SerialNo == serialNo && r.Status == status).FirstOrDefault();
+                }
             }
-            
-               
+
+
 
             if (terminal != null)
             {
@@ -107,25 +118,25 @@ namespace Verisoft.Modules.Services.Terminal.Atom
                     r.Status == (int)Enums.TerminalAcquirerStatus.Active);
 
                 if (terminalAcquirerFirst != null)
-                    terminal.TerminalAcquirerMap.Add(terminalAcquirerFirst); 
+                    terminal.TerminalAcquirerMap.Add(terminalAcquirerFirst);
             }
-             
+
             return terminal;
         }
 
         public TerminalTokenModel GetTerminalAuthentication(string terminalCode, string DeviceSerial)
         {
-            return  (from terminal in Context.Terminal
-                             join terminalDevice in Context.TerminalDevice on terminal.TerminalId equals terminalDevice.TerminalId into cc
-                             from terminalDevice in cc.DefaultIfEmpty().Where(r => r.DeviceSerialNo == DeviceSerial)
-                             where terminal.TerminalCode == terminalCode &&
-                             terminal.Status == (int)Enums.Flag.ACTIVE
-                             select new TerminalTokenModel
-                             {
-                                 DeviceSerialNo = terminalDevice.DeviceSerialNo,
-                                 TerminalCode = terminal.TerminalCode,
-                                 TerminalDeviceId = terminalDevice.TerminalDeviceId
-                             }).FirstOrDefault();
+            return (from terminal in Context.Terminal
+                    join terminalDevice in Context.TerminalDevice on terminal.TerminalId equals terminalDevice.TerminalId into cc
+                    from terminalDevice in cc.DefaultIfEmpty().Where(r => r.DeviceSerialNo == DeviceSerial)
+                    where terminal.TerminalCode == terminalCode &&
+                    terminal.Status == (int)Enums.Flag.ACTIVE
+                    select new TerminalTokenModel
+                    {
+                        DeviceSerialNo = terminalDevice.DeviceSerialNo,
+                        TerminalCode = terminal.TerminalCode,
+                        TerminalDeviceId = terminalDevice.TerminalDeviceId
+                    }).FirstOrDefault();
 
 
         }
