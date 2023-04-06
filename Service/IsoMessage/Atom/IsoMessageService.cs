@@ -83,10 +83,8 @@ namespace Verisoft.Modules.Services.IsoMessage.Atom
 
         public List<IsoMessageFinancialModel> GetTransactionListByBatchTrackId(string batchTrackId, string terminalCode, string terminalSerialNo)
         {
-            terminalCode = "UATMPO12";
-            terminalSerialNo = "PP2210000218";
-
-
+            //terminalCode = "UATMPO12";
+            //terminalSerialNo = "PP2210000218";
             var result = (from id in Context.IsoMessageDetail
                           join id63_02 in Context.IsoMessageF63Detail on new { isoMessageId = id.IsoMessageId, Tags = "02" } equals new { isoMessageId  = id63_02.IsoMessageId, Tags = id63_02.Tag } into gj02
                           from subId63_02 in gj02.DefaultIfEmpty()
