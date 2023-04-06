@@ -69,6 +69,7 @@ namespace Verisoft.Modules.Services.Terminal.Atom
             if (terminalCode == "UNKNWTID")
             {
                 terminal = (from t in Context.Terminal
+                            .Include(p => p.TerminalDevice)
                             join c in Context.Constant on t.Status equals c.ConstantId
                             where c.ConstantName == "FLAG"
                             && t.SerialNo == serialNo && c.ConstantValue == "S"
