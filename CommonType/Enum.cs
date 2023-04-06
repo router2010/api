@@ -4,6 +4,7 @@
     {
         public enum Flag
         {
+            ANY = 0,
             ACTIVE = 1,
             PASSIVE = 2,
             INACTIVE = 1035

@@ -1,2 +1,0 @@
-C:\Users\emineelif.cinar\source\repos\CardIxTmsWebAPI\Services\obj\Debug\Services.csprojResolveAssemblyReference.cache
-C:\Users\emineelif.cinar\source\repos\CardIxTmsWebAPI\Services\obj\Debug\Services.csproj.CoreCompileInputs.cache

@@ -26,7 +26,7 @@ namespace TmsWebAPI.Controllers
 
             if (terminal == null)
             {
-                terminal = _unitOfWork.TerminalRepository.GetTerminalByTerminalCodeAndSerialNoStatus(terminalCode, serialNo, 0);
+                terminal = _unitOfWork.TerminalRepository.GetTerminalByTerminalCodeAndSerialNoStatus(terminalCode, serialNo, (int)Enums.Flag.ANY);
             }
 
             if (terminal == null)
@@ -53,7 +53,7 @@ namespace TmsWebAPI.Controllers
 
             var constant = _unitOfWork.ConstantRepository.FindFirstBy(r => r.ConstantId == terminal.Status && r.ConstantName == Verisoft.CommonModules.CommonTypes.Constant.Flag);
 
-         
+
             VTermModelStatus vtermModel = new VTermModelStatus
             {
                 RFU = "3132333435363738",
@@ -65,7 +65,7 @@ namespace TmsWebAPI.Controllers
             };
 
             if (terminal.TerminalAcquirerMap.Any())
-            { 
+            {
                 foreach (var item in terminal.TerminalAcquirerMap)
                 {
                     vtermModel.TerminalAcquirerModels.Add(new TerminalAcquirerModel
@@ -100,6 +100,6 @@ namespace TmsWebAPI.Controllers
             return Ok(vtermModel);
         }
 
-       
+
     }
 }
