@@ -13,6 +13,7 @@ namespace TmsWebAPI.Models.VTermModel
         public string BATCHNO { get; set; }
         public string STAN { get; set; }
         public string EMAIL { get; set; }
+        public string POST_CODE { get; set; }
         public DateTime? LAST_EOD_DATE { get; set; }
 
 
@@ -30,6 +31,7 @@ namespace TmsWebAPI.Models.VTermModel
         public string BATCHNO { get; set; }
         public string STAN { get; set; }
         public string EMAIL { get; set; }
+        public string POST_CODE { get; set; }
         public DateTime? LAST_EOD_DATE { get; set; }
         public string STATUS { get; set; }
         public IList<TerminalAcquirerModel> TerminalAcquirerModels { get; set; }
