@@ -1,4 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using System.Threading;
 using Verisoft.EntityLibrary.Model;
 
 namespace Verisoft.EntityLibrary
@@ -3389,6 +3390,10 @@ namespace Verisoft.EntityLibrary
                     .IsRequired()
                     .HasColumnName("MERCHANT_PHONE")
                     .HasMaxLength(20);
+
+                entity.Property(e => e.PostCode)
+                    .HasColumnName("POST_CODE")
+                    .HasMaxLength(10);
 
                 entity.Property(e => e.MerchantSlipAddress)
                     .IsRequired()
