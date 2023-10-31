@@ -75,6 +75,10 @@ namespace Verisoft.Applications.BackOffice.Validator.TerminalAcquirer
                 .Length(0, 10)
                 .WithMessage("You max enter 10 character for merchant phone.");
 
+            RuleFor(r => r.POST_CODE)
+                .Length(0, 10)
+                .WithMessage("You max enter 10 characters for post code.");
+
             RuleFor(r => r.MCG)
                 .NotNull()
                 .WithMessage("MCG required.");

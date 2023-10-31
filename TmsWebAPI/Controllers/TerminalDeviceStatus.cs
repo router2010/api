@@ -94,7 +94,7 @@ namespace TmsWebAPI.Controllers
                         DOKTOR_POS_STOPAJ_ORANI = item.DoktorPosStopajOrani,
                         OFFLINE_SURCHARGE_ORANI = item.OfflineSurchargeOrani,
                         DEFAULT_CURRENCY = item.DefaultCurrency,
-                        POST_CODE = item?.PostCode,
+                        POST_CODE = item.PostCode,
                     });
                 }
             }
