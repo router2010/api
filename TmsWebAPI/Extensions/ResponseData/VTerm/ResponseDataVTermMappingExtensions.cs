@@ -198,6 +198,8 @@ namespace Verisoft.Applications.BackOffice.Extensions.ResponseData.VTERM
                     //vTerm.AcquirerIdTermIdExtendedData = ConfigManager.GetConfigValue<string>("VtermAcquirerTermIdExtendedDataElements");
                     // TODO: ConfigManager ??
                     vTerm.AcquirerIdTermIdExtendedDataLen = Encode.Pack(vTerm.AcquirerIdTermIdExtendedData).Count();
+                    vTerm.PostCodeLen = (!string.IsNullOrWhiteSpace(terminalAcquirer.PostCode) ? terminalAcquirer.PostCode.Length : 1);
+                    vTerm.PostCode = (!string.IsNullOrWhiteSpace(terminalAcquirer.PostCode) ? terminalAcquirer.PostCode : " ");
                     vTerms.Add(vTerm);
                 }
 
@@ -264,6 +266,8 @@ namespace Verisoft.Applications.BackOffice.Extensions.ResponseData.VTERM
                 dataArray.Add(vTerm.Permission10);
                 dataArray.AddRange(BitConverter.IsLittleEndian ? BitConverter.GetBytes((byte)vTerm.AcquirerIdTermIdExtendedDataLen).Reverse() : BitConverter.GetBytes((byte)vTerm.AcquirerIdTermIdExtendedDataLen));
                 dataArray.AddRange(Encode.Pack(vTerm.AcquirerIdTermIdExtendedData));
+                dataArray.Add((byte)vTerm.PostCodeLen);
+                dataArray.AddRange(Encode.GetAsciiBytes(vTerm.PostCode));
             }
 
             return dataArray;

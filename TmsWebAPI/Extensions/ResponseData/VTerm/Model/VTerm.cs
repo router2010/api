@@ -18,6 +18,8 @@
         public int MerchantCityLen { get; set; }
         public string MerchantCity { get; set; }
         public string MerchantPhone { get; set; }
+        public int PostCodeLen { get; set; }
+        public string PostCode { get; set; }
         public string MCC { get; set; }
         public string TCC { get; set; }
         public string TerminalSupportPhone { get; set; }

@@ -51,7 +51,6 @@ namespace TmsWebAPI.Controllers
                 BATCHNO = string.IsNullOrEmpty(terminal.Bat) ? "000000" : terminal.Bat.PadLeft(6, '0'),
                 STAN = string.IsNullOrEmpty(terminal.Stan) ? "000000" : terminal.Stan.PadLeft(6, '0'),
                 EMAIL = terminalContactInfo?.Email,
-                POST_CODE = terminalContactInfo?.Postcode,
                 LAST_EOD_DATE = terminal.LastEodDate
             };
 
@@ -86,6 +85,7 @@ namespace TmsWebAPI.Controllers
                         DOKTOR_POS_STOPAJ_ORANI = item.DoktorPosStopajOrani,
                         OFFLINE_SURCHARGE_ORANI = item.OfflineSurchargeOrani,
                         DEFAULT_CURRENCY = item.DefaultCurrency,
+                        POST_CODE = item.PostCode,
                     });
                 }
             }

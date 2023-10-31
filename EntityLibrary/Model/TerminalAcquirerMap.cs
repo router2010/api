@@ -16,6 +16,7 @@ namespace Verisoft.EntityLibrary.Model
         public string MerchantSlipAddress { get; set; }
         public string MerchantCity { get; set; }
         public string MerchantPhone { get; set; }
+        public string PostCode { get; set; }
         public int Mcg { get; set; }
         public string Mcc { get; set; }
         public string Tcc { get; set; }

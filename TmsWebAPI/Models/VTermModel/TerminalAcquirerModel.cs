@@ -14,6 +14,7 @@
         public string MERCHANT_SLIP_ADDRESS { get; set; }
         public string MERCHANT_CITY { get; set; }
         public string MERCHANT_PHONE { get; set; }       //3
+        public string POST_CODE { get; set; }
         public string MCC { get; set; }
         public string TCC { get; set; }                     //4
         public string TERMINAL_SUPPORT_PHONE { get; set; }
