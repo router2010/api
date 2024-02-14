@@ -362,7 +362,7 @@ namespace TmsWebAPI.Infrastructure.Email
 
             template = template.Replace("{CardTypesModel}", PrepareCardTypeForEOD(model));
 
-            string tipAmountHtmlTemplate = $"TIP:<span style='float: right; padding - right: 10px; '> {model.TerminalTotal.TIPAmount} {model.Currency}</span><br />";
+            string tipAmountHtmlTemplate = $"TIP:<span style='float: right; padding-right: 10px; '> {model.TerminalTotal.TIPAmount} {model.Currency}</span><br />";
 
             if (!string.IsNullOrEmpty(model.TerminalTotal.TIPAmount))
                 template = template.Replace("{TerminalReceivedTIP}", tipAmountHtmlTemplate);
@@ -425,7 +425,7 @@ namespace TmsWebAPI.Infrastructure.Email
 
             template = template.Replace("{CardTypesModel}", PrepareCardTypeForSummary(model));
 
-            string tipAmountHtmlTemplate = $"TIP:<span style='float: right; padding - right: 10px; '> {model.TerminalTotal.TIPAmount} {model.Currency}</span><br />";
+            string tipAmountHtmlTemplate = $"TIP:<span style='float: right; padding-right: 10px; '> {model.TerminalTotal.TIPAmount} {model.Currency}</span><br />";
 
             if (!string.IsNullOrEmpty(model.TerminalTotal.TIPAmount))
                 template = template.Replace("{TerminalReceivedTIP}", tipAmountHtmlTemplate);
