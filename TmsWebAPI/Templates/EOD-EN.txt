@@ -119,7 +119,7 @@
 			<td class="tg-yw4l">
 				<b> <span> Response Message<br /> </span></b>
 				Authorization Host: <span style="float: right; padding-right: 10px;"> {HostResponseMessage} {ResponseMessagePrint}</span><br />
-				<!--Terminal : <span style="float: right; padding - right: 10px;"> SÚČTY NESÚHLASIA </span><br />-->
+				<!--Terminal : <span style="float: right; padding-right: 10px;"> SÚČTY NESÚHLASIA </span><br />-->
 			</td>
 		</tr>
 
