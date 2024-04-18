@@ -79,9 +79,9 @@
 				</b>
 			</td>
 		</tr>
-		<tr style="border:none !important">
-		   <td style="border:none !important">
-			<table class="tg" style="border:none !important" >
+		<tr>
+		   <td>
+			<table class="tg">
 			     <thead>
 			       {Transaction_Details}
 			     </thead>
