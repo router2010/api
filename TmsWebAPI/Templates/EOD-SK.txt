@@ -103,7 +103,7 @@
 			    Suma: <span style="float: right; padding-right: 10px;"> {TerminalReturnedAmount} {Currency}</span>
 			</td>
 		</tr>
-<tr>
+<!--<tr>
 			<td class="tg-yw4l">
 				<b> <span> Autorizačná centrála  <br /> </span></b>
 			    PRIJATÉ<br />
@@ -114,7 +114,7 @@
 			    Počet: <span style="float: right; padding-right: 10px;"> {HostReturnedCount} </span><br />
 			    Suma: <span style="float: right; padding-right: 10px;"> {HostReturnedAmount} {Currency}</span>
 			</td>
-		</tr>
+		</tr>-->
 	
 
 		<tr>
