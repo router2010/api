@@ -77,6 +77,7 @@ namespace TmsWebAPI.Controllers
                     smsTemplateModel.TownOfMerchant = terminalContactInfo.State;
                     smsTemplateModel.TransactionAmount = model.txAmount;
                     smsTemplateModel.CardNumber = string.Format("**** **** **** {0}", model.pan.Substring(model.pan.Length - 4));
+                    smsTemplateModel.ResponseCode = model.ResponseCode;
 
                     var currency = _unitOfWork.Repository<Currency>().FindFirstBy(r => r.Numericcode == smsTemplateModel.CurrencyCode);
                     if (currency != null)

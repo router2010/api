@@ -89,9 +89,9 @@ namespace TmsWebAPI.Infrastructure.Sms
             if (tag04 != null)
                 model.InvoiceNumber = Utils.HexStringToString(tag04.ValueStr).Trim();
 
-            var tag05 = tlv.ObjectList.FirstOrDefault(r => r.TagStr == "05");
-            if (tag05 != null)
-                model.ResponseCode = Utils.HexStringToString(tag05.ValueStr).Trim();
+            //var tag05 = tlv.ObjectList.FirstOrDefault(r => r.TagStr == "05");
+            //if (tag05 != null)
+            //    model.ResponseCode = Utils.HexStringToString(tag05.ValueStr).Trim();
 
             var tag06 = tlv.ObjectList.FirstOrDefault(r => r.TagStr == "06");
             if (tag06 != null)
@@ -101,11 +101,11 @@ namespace TmsWebAPI.Infrastructure.Sms
 
             var tag08 = tlv.ObjectList.FirstOrDefault(r => r.TagStr == "08");
 
-            if ((tag07 != null && tag08 != null) && tag08.ValueStr != tag07.ValueStr)
-            {
-                model.ResponseCode = Utils.HexStringToString(tag07.ValueStr).Trim();
-                model.ResponseResult = Encoding.UTF8.GetString(Utils.HexStringToByteArray(tag08.ValueStr, false)).Trim();
-            }
+            //if ((tag07 != null && tag08 != null) && tag08.ValueStr != tag07.ValueStr)
+            //{
+            //    model.ResponseCode = Utils.HexStringToString(tag07.ValueStr).Trim();
+            //    model.ResponseResult = Encoding.UTF8.GetString(Utils.HexStringToByteArray(tag08.ValueStr, false)).Trim();
+            //}
 
             string date = null;
             var tag11 = tlv.ObjectList.FirstOrDefault(r => r.TagStr == "11");
