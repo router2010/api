@@ -1,5 +1,6 @@
 ﻿using AutoMapper;
 using TmsWebAPI.Models.Issuer;
+using TmsWebAPI.Models.TransactionHost;
 using Verisoft.Applications.BackOffice.Models.Acquirer;
 using Verisoft.Applications.BackOffice.Models.Bins;
 using Verisoft.Applications.BackOffice.Models.CAPublicKey;
@@ -89,6 +90,8 @@ namespace TmsWebAPI.Infrastructure
 
                 cfg.CreateMap<CaPublicKeys, CAPublicKeyEditModel>().ReverseMap();
                 cfg.CreateMap<CaPublicKeys, CAPublicKeyGridModel>().ForMember(r => r.STATUS, des => des.MapFrom(r => r.StatusNavigation.ConstantDisplay));
+                cfg.CreateMap<TransactionHost, TransactionHostModel>().ReverseMap();
+                cfg.CreateMap<TransactionHost, TransactionHostModel>();
 
             });
             _mapper = _mapperConfiguration.CreateMapper();

@@ -15,7 +15,7 @@ namespace Verisoft.EntityLibrary.Model
         public int InsertuserId { get; set; }
         public DateTime? Lastupdatedate { get; set; }
         public int? LastupdateuserId { get; set; }
-
+        public bool IS_NEW_CERTIFICATE { get; set; }
         public virtual User Insertuser { get; set; }
         public virtual User Lastupdateuser { get; set; }
         public virtual Constant TableType { get; set; }

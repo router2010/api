@@ -65,6 +65,8 @@ namespace Verisoft.EntityLibrary.Model
             TerminalLastupdateuser = new HashSet<Terminal>();
             UserRoleInsertuser = new HashSet<UserRole>();
             UserRoleLastupdateuser = new HashSet<UserRole>();
+            TransactionHost = new HashSet<TransactionHost>();
+            LastUpdatedTransactionHosts = new HashSet<TransactionHost>();
         }
 
         public int UserId { get; set; }
@@ -144,5 +146,7 @@ namespace Verisoft.EntityLibrary.Model
         public virtual ICollection<Terminal> TerminalLastupdateuser { get; set; }
         public virtual ICollection<UserRole> UserRoleInsertuser { get; set; }
         public virtual ICollection<UserRole> UserRoleLastupdateuser { get; set; }
+        public virtual ICollection<TransactionHost> TransactionHost { get; set; }
+        public ICollection<TransactionHost> LastUpdatedTransactionHosts { get; set; }
     }
 }

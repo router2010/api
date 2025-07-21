@@ -68,6 +68,7 @@ namespace Verisoft.EntityLibrary
         public virtual DbSet<UserRole> UserRole { get; set; }
         public virtual DbSet<UserRolePageMap> UserRolePageMap { get; set; }
         public virtual DbSet<IsoMessageF63Detail> IsoMessageF63Detail { get; set; }
+        public virtual DbSet<TransactionHost> TransactionHost { get; set; }
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.HasAnnotation("ProductVersion", "2.2.0-preview3-35497");
@@ -598,6 +599,7 @@ namespace Verisoft.EntityLibrary
                 entity.Property(e => e.LastupdateuserId).HasColumnName("LASTUPDATEUSER_ID");
 
                 entity.Property(e => e.Status).HasColumnName("STATUS");
+                entity.Property(e => e.IS_NEW_CERTIFICATE).HasColumnName("IS_NEW_CERTIFICATE");
 
                 entity.HasOne(d => d.CertificateTypeNavigation)
                     .WithMany(p => p.CertificatesCertificateTypeNavigation)
@@ -2782,6 +2784,7 @@ namespace Verisoft.EntityLibrary
                 entity.Property(e => e.LastupdateuserId).HasColumnName("LASTUPDATEUSER_ID");
 
                 entity.Property(e => e.Part).HasColumnName("PART");
+                entity.Property(e => e.IS_NEW_CERTIFICATE).HasColumnName("IS_NEW_CERTIFICATE");
 
                 entity.Property(e => e.TableTypeId).HasColumnName("TABLE_TYPE_ID");
 
@@ -2810,7 +2813,31 @@ namespace Verisoft.EntityLibrary
                     .HasConstraintName("FK_RESPONSE_DATA_TERMINAL");
             });
 
-            modelBuilder.Entity<Sms>(entity =>
+            modelBuilder.Entity<TransactionHost>(entity =>
+            {
+                entity.ToTable("TRANSACTION_HOST", "CARDIX");
+                entity.Property(e => e.PARAM_IP).HasColumnName("PARAM_IP");
+                entity.Property(e => e.PARAM_PORT).HasColumnName("PARAM_PORT");
+                entity.Property(e => e.FIRST_TRANSACTION_IP).HasColumnName("FIRST_TRANSACTION_IP");
+                entity.Property(e => e.FIRST_TRANSACTION_PORT).HasColumnName("FIRST_TRANSACTION_PORT");
+                entity.Property(e => e.SECOND_TRANSACTION_IP).HasColumnName("SECOND_TRANSACTION_IP");
+                entity.Property(e => e.SECOND_TRANSACTION_PORT).HasColumnName("SECOND_TRANSACTION_PORT");
+                entity.Property(e => e.INSERTDATE).HasColumnName("INSERTDATE");
+                entity.Property(e => e.INSERTUSER_ID).HasColumnName("INSERTUSER_ID");
+                entity.Property(e => e.LASTUPDATEDATE).HasColumnName("LASTUPDATEDATE");
+                entity.Property(e => e.LASTUPDATEUSER_ID).HasColumnName("LASTUPDATEUSER_ID");
+
+                entity.HasOne(d => d.Insertuser)
+                .WithMany(p => p.TransactionHost)
+                .HasForeignKey(d => d.INSERTUSER_ID)
+                .HasConstraintName("FK_TRANSACTION_HOST_USER");
+
+                entity.HasOne(d => d.Lastupdateuser)
+                    .WithMany(p => p.LastUpdatedTransactionHosts)
+                    .HasForeignKey(d => d.LASTUPDATEUSER_ID)
+                    .HasConstraintName("FK_TRANSACTION_HOST_USER1");
+            });
+                modelBuilder.Entity<Sms>(entity =>
             {
                 entity.ToTable("SMS", "NOTIFICATION");
 

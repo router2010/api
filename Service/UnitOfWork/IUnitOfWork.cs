@@ -19,6 +19,7 @@ using Verisoft.Modules.Services.Product;
 using Verisoft.Modules.Services.Repository;
 using Verisoft.Modules.Services.Terminal;
 using Verisoft.Modules.Services.TerminalAcquirer;
+using Verisoft.Modules.Services.TransactionHost;
 using Verisoft.Modules.Services.User;
 
 namespace Verisoft.Modules.Services.UnitOfWork
@@ -47,6 +48,7 @@ namespace Verisoft.Modules.Services.UnitOfWork
         ICategoryRepository CategoryRepository { get; }
         IProductRepository ProductRepository { get; }
         IIsoMessageRepository IsoMessageRepository { get; }
+        ITransactionHostRepository TransactionHostRepository { get; }
         IGenericRepository<T> Repository<T>() where T : class;
         ServicePrimitiveResponse Commit(int userId);
     }

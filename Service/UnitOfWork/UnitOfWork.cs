@@ -41,6 +41,8 @@ using Verisoft.Modules.Services.Terminal;
 using Verisoft.Modules.Services.Terminal.Atom;
 using Verisoft.Modules.Services.TerminalAcquirer;
 using Verisoft.Modules.Services.TerminalAcquirer.Atom;
+using Verisoft.Modules.Services.TransactionHost;
+using Verisoft.Modules.Services.TransactionHost.Atom;
 using Verisoft.Modules.Services.User;
 using Verisoft.Modules.Services.User.Atom;
 
@@ -74,6 +76,7 @@ namespace Verisoft.Modules.Services.UnitOfWork
         private ICategoryRepository _categoryRepository;
         private IProductRepository _productRepository;
         private IIsoMessageRepository isoMessageRepository;
+        private ITransactionHostRepository _transactionHostRepository;
         //private IPermissionPropertyRepository _permissionPropertyRepository;
         //private IResponseDataRepository _responseDataRepository;
         //private IContactInfoRepository _contactInfoRepository;
@@ -105,7 +108,9 @@ namespace Verisoft.Modules.Services.UnitOfWork
         public ICategoryRepository CategoryRepository { get { return _categoryRepository ?? (_categoryRepository = new CategoryService(_context)); } }
 
         public IProductRepository ProductRepository { get { return _productRepository ?? (_productRepository = new ProductService(_context)); } }
+        public ITransactionHostRepository TransactionHostRepository { get { return _transactionHostRepository ?? (_transactionHostRepository = new TransactionHostService(_context)); } }
 
+        
 
         public UnitOfWork(TmsContext context)
         {
